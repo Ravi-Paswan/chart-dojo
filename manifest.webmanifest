@@ -1,0 +1,17 @@
+{
+  "name": "Chart Dojo: learn ICT & SMC",
+  "short_name": "Chart Dojo",
+  "description": "Learn ICT and Smart Money Concepts by playing: fresh charts, tap-to-answer drills, a trade simulator, XP and streaks.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7e8",
+  "theme_color": "#fff7e8",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

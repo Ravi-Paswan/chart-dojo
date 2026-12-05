@@ -1,0 +1,242 @@
+// Chart Dojo — SVG candlestick chart with annotations and tap-to-select.
+//
+// const ch = drawChart(host, { candles, ann, inst, tap: 'candle'|'point'|'zone'|null, onSelect, show })
+//   ann: [{t:'hline', p, label, color, dash, from}, {t:'box', i1, i2, p1, p2, color, label},
+//         {t:'zone', id, i1, i2, p1, p2}, {t:'region', i1, i2, color, label}, {t:'label', i, p, text, color, pos},
+//         {t:'mark', i, color}, {t:'dot', i, p, color}]
+//   ch.setAnn(list)  ch.addAnn(list)  ch.show(n) (reveal only the first n candles)  ch.nudge(dx, dy)  ch.selection
+
+const NS = 'http://www.w3.org/2000/svg';
+const W = 400;
+const AXIS = 50;
+const COLORS = {
+  bull: 'var(--bull)',
+  bear: 'var(--bear)',
+  gold: 'var(--gold)',
+  blue: 'var(--blue)',
+  violet: 'var(--violet)',
+  muted: 'var(--muted)',
+  text: 'var(--text)',
+};
+const col = (c) => COLORS[c] || c || COLORS.gold;
+
+function el(name, attrs = {}, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+export function drawChart(host, opts) {
+  const { candles, inst, tap = null, onSelect = () => {}, height = 250 } = opts;
+  let ann = opts.ann || [];
+  let shown = opts.show ?? candles.length;
+  const H = height;
+  const n = candles.length;
+  const plotW = W - AXIS;
+  const step = plotW / (n + 1);
+  const cw = Math.max(2, Math.min(11, step * 0.66));
+  const x = (i) => step * (i + 0.8);
+
+  // price range: candles + annotation levels (+ any extra levels the caller wants visible)
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const c of candles) {
+    lo = Math.min(lo, c.l);
+    hi = Math.max(hi, c.h);
+  }
+  for (const p of opts.levels || []) {
+    lo = Math.min(lo, p);
+    hi = Math.max(hi, p);
+  }
+  const padP = (hi - lo) * 0.1 || 1;
+  lo -= padP;
+  hi += padP;
+  const TOP = 22;
+  const BOT = 8;
+  const y = (p) => TOP + ((hi - p) / (hi - lo)) * (H - TOP - BOT);
+  const invY = (py) => hi - ((py - TOP) / (H - TOP - BOT)) * (hi - lo);
+
+  host.innerHTML = '';
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': `${inst.name} price chart` }, host);
+  if (tap) svg.classList.add('is-tappable');
+  const gGrid = el('g', { class: 'ch-grid' }, svg);
+  const gBack = el('g', { class: 'ch-back' }, svg);
+  const gCandles = el('g', { class: 'ch-candles' }, svg);
+  const gFront = el('g', { class: 'ch-front' }, svg);
+  const gSel = el('g', { class: 'ch-sel' }, svg);
+
+  // grid + price axis
+  for (let k = 0; k <= 4; k++) {
+    const p = lo + ((hi - lo) * (k + 0.5)) / 5;
+    el('line', { x1: 0, x2: plotW, y1: y(p), y2: y(p) }, gGrid);
+    const t = el('text', { x: W - 4, y: y(p) + 3, 'text-anchor': 'end', class: 'ch-axis' }, gGrid);
+    t.textContent = inst.fmt(p);
+  }
+  const title = el('text', { x: 6, y: 14, class: 'ch-title' }, gGrid);
+  title.textContent = `${inst.name} · ${inst.tf}`;
+
+  function drawCandles() {
+    gCandles.innerHTML = '';
+    for (let i = 0; i < Math.min(shown, n); i++) {
+      const c = candles[i];
+      const cls = c.c >= c.o ? 'up' : 'dn';
+      el('line', { x1: x(i), x2: x(i), y1: y(c.h), y2: y(c.l), class: `wick ${cls}` }, gCandles);
+      const top = y(Math.max(c.o, c.c));
+      const bh = Math.max(1, y(Math.min(c.o, c.c)) - top);
+      el('rect', { x: x(i) - cw / 2, y: top, width: cw, height: bh, class: `body ${cls}`, rx: 0.6 }, gCandles);
+    }
+  }
+
+  function xr(i1, i2) {
+    const a = i1 == null ? 0 : x(i1) - step / 2;
+    const b = i2 == null || i2 === 'end' ? plotW : x(i2) + step / 2;
+    return [a, Math.max(a + 2, b)];
+  }
+
+  function drawAnn() {
+    gBack.innerHTML = '';
+    gFront.innerHTML = '';
+    for (const a of ann) {
+      const c = col(a.color);
+      if (a.t === 'box' || a.t === 'zone') {
+        const [x1, x2] = xr(a.i1, a.i2);
+        const y1 = y(Math.max(a.p1, a.p2));
+        const y2 = y(Math.min(a.p1, a.p2));
+        const g = el('g', a.t === 'zone' ? { class: 'ch-zone', 'data-zone': a.id, tabindex: 0, role: 'button', 'aria-label': `Zone ${a.id}` } : {}, a.t === 'zone' ? gFront : gBack);
+        el('rect', { x: x1, y: y1, width: x2 - x1, height: Math.max(3, y2 - y1), fill: c, 'fill-opacity': a.op ?? (a.t === 'zone' ? 0.12 : 0.18), stroke: c, 'stroke-opacity': 0.7, 'stroke-width': a.t === 'zone' ? 1.2 : 0.6, 'stroke-dasharray': a.t === 'zone' ? '4 3' : null, rx: 2 }, g);
+        const label = a.t === 'zone' ? a.id : a.label;
+        if (label) {
+          const t = el('text', { x: a.t === 'zone' ? (x1 + x2) / 2 : x1 + 3, y: a.t === 'zone' ? (y1 + y2) / 2 + 5 : y1 - 3, class: a.t === 'zone' ? 'ch-zone-id' : 'ch-label', 'text-anchor': a.t === 'zone' ? 'middle' : 'start', fill: c }, a.t === 'zone' ? g : gFront);
+          t.textContent = label;
+        }
+      } else if (a.t === 'region') {
+        const [x1, x2] = xr(a.i1, a.i2);
+        el('rect', { x: x1, y: TOP - 4, width: x2 - x1, height: H - TOP - BOT + 4, fill: c, 'fill-opacity': a.op ?? 0.1, rx: 3 }, gBack);
+        if (a.label) {
+          const t = el('text', { x: (x1 + x2) / 2, y: H - BOT - 3, class: 'ch-label', 'text-anchor': 'middle', fill: c }, gFront);
+          t.textContent = a.label;
+        }
+      } else if (a.t === 'hline') {
+        const x1 = a.from == null ? 0 : x(a.from);
+        const x2 = a.to == null ? plotW : x(a.to);
+        el('line', { x1, x2, y1: y(a.p), y2: y(a.p), stroke: c, 'stroke-width': 1, 'stroke-dasharray': a.dash === false ? null : '5 3' }, gFront);
+        if (a.label) {
+          const t = el('text', { x: x2 - 2, y: y(a.p) - 3, class: 'ch-label', 'text-anchor': 'end', fill: c }, gFront);
+          t.textContent = a.label;
+        }
+      } else if (a.t === 'label') {
+        const below = a.pos === 'below';
+        const t = el('text', { x: x(a.i), y: below ? y(a.p) + 11 : y(a.p) - 4, class: 'ch-label ch-tag', 'text-anchor': 'middle', fill: c }, gFront);
+        t.textContent = a.text;
+      } else if (a.t === 'mark') {
+        const cd = candles[a.i];
+        if (!cd) continue;
+        el('rect', { x: x(a.i) - cw / 2 - 2.5, y: y(cd.h) - 3, width: cw + 5, height: y(cd.l) - y(cd.h) + 6, fill: 'none', stroke: c, 'stroke-width': 1.6, rx: 3 }, gFront);
+      } else if (a.t === 'dot') {
+        el('circle', { cx: x(a.i), cy: y(a.p), r: 3.2, fill: c }, gFront);
+      } else if (a.t === 'arrow') {
+        // small pointer at the right edge: "price is here"
+        const yy = y(a.p);
+        el('path', { d: `M${plotW + 1} ${yy} l6 -4 v8 z`, fill: c }, gFront);
+        if (a.label) {
+          const t = el('text', { x: plotW - 2, y: yy - 4, class: 'ch-label', 'text-anchor': 'end', fill: c }, gFront);
+          t.textContent = a.label;
+        }
+      }
+    }
+  }
+
+  // --- selection (tap, then nudge, then Check)
+  let selection = null;
+  function drawSel() {
+    gSel.innerHTML = '';
+    if (!selection) return;
+    if (tap === 'candle') {
+      const cd = candles[selection.i];
+      el('rect', { x: x(selection.i) - step / 2, y: TOP - 4, width: step, height: H - TOP - BOT + 4, class: 'ch-sel-col' }, gSel);
+      el('rect', { x: x(selection.i) - cw / 2 - 3, y: y(cd.h) - 4, width: cw + 6, height: y(cd.l) - y(cd.h) + 8, class: 'ch-sel-box', rx: 3 }, gSel);
+    } else if (tap === 'point') {
+      el('line', { x1: 0, x2: plotW, y1: y(selection.p), y2: y(selection.p), class: 'ch-sel-line' }, gSel);
+      el('circle', { cx: x(selection.i), cy: y(selection.p), r: 5, class: 'ch-sel-dot' }, gSel);
+      const t = el('text', { x: W - 4, y: y(selection.p) + 3, 'text-anchor': 'end', class: 'ch-sel-price' }, gSel);
+      t.textContent = inst.fmt(selection.p);
+    }
+  }
+  function setSelection(s, fire = true) {
+    selection = s;
+    drawSel();
+    svg.querySelectorAll('.ch-zone').forEach((z) => z.classList.toggle('is-selected', !!s && s.zone === z.dataset.zone));
+    if (fire) onSelect(s);
+  }
+
+  function toSvg(evt) {
+    const pt = svg.createSVGPoint();
+    pt.x = evt.clientX;
+    pt.y = evt.clientY;
+    const m = svg.getScreenCTM();
+    return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
+  }
+  const clampI = (i) => Math.max(0, Math.min(Math.min(shown, n) - 1, i));
+
+  if (tap) {
+    svg.addEventListener('click', (evt) => {
+      if (svg.classList.contains('is-locked')) return;
+      const z = evt.target.closest && evt.target.closest('[data-zone]');
+      if (tap === 'zone') {
+        if (z) setSelection({ zone: z.dataset.zone });
+        return;
+      }
+      const p = toSvg(evt);
+      if (p.x > plotW + 4) return;
+      const i = clampI(Math.round(p.x / step - 0.8));
+      if (tap === 'candle') setSelection({ i });
+      else setSelection({ i, p: Math.max(lo, Math.min(hi, invY(p.y))) });
+    });
+    svg.addEventListener('keydown', (evt) => {
+      const z = evt.target.closest && evt.target.closest('[data-zone]');
+      if (z && (evt.key === 'Enter' || evt.key === ' ')) {
+        evt.preventDefault();
+        setSelection({ zone: z.dataset.zone });
+      }
+    });
+  }
+
+  drawAnn();
+  drawCandles();
+
+  return {
+    svg,
+    get selection() {
+      return selection;
+    },
+    select: setSelection,
+    /** Move the selection by whole candles (dx) and by small price steps (dy, in tenths of the visible range / 20). */
+    nudge(dx, dy) {
+      if (!selection || selection.zone) return;
+      const s = { ...selection, i: clampI(selection.i + dx) };
+      if (tap === 'point') s.p = Math.max(lo, Math.min(hi, s.p + (dy * (hi - lo)) / 60));
+      setSelection(s);
+    },
+    lock() {
+      svg.classList.add('is-locked');
+    },
+    setAnn(list) {
+      ann = list;
+      drawAnn();
+      setSelection(selection, false);
+    },
+    addAnn(list) {
+      ann = ann.concat(list);
+      drawAnn();
+      setSelection(selection, false);
+    },
+    show(k) {
+      shown = k;
+      drawCandles();
+    },
+    get range() {
+      return { lo, hi };
+    },
+  };
+}

@@ -1,0 +1,277 @@
+// Chart Dojo — progress, XP, levels, streaks, badges. Saved in this browser (localStorage).
+//
+// Counters are kept per device (xp[device][day], mastery[device][concept]) so combining two devices is exact:
+// union the devices, take the max of each counter. Lesson stars merge by max, badges by union.
+// Moving devices: exportCode() gives a text code; importCode() on the other device merges it in.
+
+import { LESSONS, UNITS } from './curriculum.js';
+
+const KEY = 'chartdojo.v1';
+const DEV_KEY = 'chartdojo.device';
+
+export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+function deviceId() {
+  let id = localStorage.getItem(DEV_KEY);
+  if (!id) {
+    id = Math.random().toString(36).slice(2, 10);
+    localStorage.setItem(DEV_KEY, id);
+  }
+  return id;
+}
+export const DEVICE = deviceId();
+
+function blank() {
+  return {
+    v: 1,
+    lessons: {}, // id → {stars, at}
+    tests: {}, // unit id → {score, at}
+    xp: {}, // device → {day: xp}
+    mastery: {}, // device → {concept: {r, w}}
+    arcade: {}, // device → {speed, survival, simR (sum), simN, simDecisions, simCorrect}
+    badges: {}, // id → first earned at
+    daily: {}, // day → true when the daily challenge is done
+    settings: { sound: true, haptics: true, goal: 50, unlockAll: false, updatedAt: 0 },
+    updatedAt: 0,
+  };
+}
+
+let state = load();
+const listeners = new Set();
+export const onChange = (fn) => listeners.add(fn);
+const emit = () => listeners.forEach((fn) => fn(state));
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.v === 1) return { ...blank(), ...s, settings: { ...blank().settings, ...(s.settings || {}) } };
+  } catch {
+    /* corrupt → fresh */
+  }
+  return blank();
+}
+function save() {
+  state.updatedAt = Date.now();
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    /* storage full / blocked */
+  }
+  emit();
+}
+export const get = () => state;
+
+// --------------------------------------------------------------------------------------------- derived
+
+export function totalXp(s = state) {
+  let t = 0;
+  for (const dev of Object.values(s.xp)) for (const v of Object.values(dev)) t += v;
+  return t;
+}
+export function xpOn(day, s = state) {
+  let t = 0;
+  for (const dev of Object.values(s.xp)) t += dev[day] || 0;
+  return t;
+}
+export function streak(s = state) {
+  const d = new Date();
+  if (!xpOn(today(d), s)) d.setDate(d.getDate() - 1); // today not started yet: streak still counts until midnight
+  let n = 0;
+  while (xpOn(today(d), s) > 0) {
+    n++;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+export function mastery(concept, s = state) {
+  let r = 0;
+  let w = 0;
+  for (const dev of Object.values(s.mastery)) {
+    r += dev[concept]?.r || 0;
+    w += dev[concept]?.w || 0;
+  }
+  return { r, w, pct: r + w ? r / (r + w) : null };
+}
+export function arcadeSum(key, s = state) {
+  return Object.values(s.arcade).reduce((t, a) => t + (a[key] || 0), 0);
+}
+/** Simulator P&L in R. Gains and losses are stored separately so every counter only grows (exact merges). */
+export const simR = (s = state) => Math.round((arcadeSum('simGain', s) - arcadeSum('simLoss', s)) * 10) / 10;
+export function arcadeMax(key, s = state) {
+  return Object.values(s.arcade).reduce((t, a) => Math.max(t, a[key] || 0), 0);
+}
+
+const TITLES = ['Fresh Account', 'Chart Watcher', 'Candle Reader', 'Swing Spotter', 'Structure Mapper', 'Liquidity Seeker', 'Gap Hunter', 'Block Builder', 'Killzone Regular', 'Model Trader', 'Smart Money Sensei'];
+export const levelStart = (L) => 50 * L * (L - 1);
+export function level(xp = totalXp()) {
+  let L = 1;
+  while (xp >= levelStart(L + 1)) L++;
+  const from = levelStart(L);
+  const to = levelStart(L + 1);
+  const title = L <= TITLES.length ? TITLES[L - 1] : `${TITLES[TITLES.length - 1]} ${L - TITLES.length + 1}`;
+  return { L, title, from, to, pct: (xp - from) / (to - from) };
+}
+
+export function lessonUnlocked(id) {
+  if (state.settings.unlockAll) return true;
+  const idx = LESSONS.findIndex((l) => l.id === id);
+  return idx <= 0 || !!state.lessons[LESSONS[idx - 1].id];
+}
+export function testUnlocked(unitId) {
+  if (state.settings.unlockAll) return true;
+  return UNITS.find((u) => u.id === unitId).lessons.every((l) => state.lessons[l.id]);
+}
+export function nextLesson() {
+  return LESSONS.find((l) => !state.lessons[l.id]) || null;
+}
+
+// --------------------------------------------------------------------------------------------- writes
+
+export function addXp(n) {
+  const day = today();
+  const mine = (state.xp[DEVICE] ||= {});
+  const before = level();
+  mine[day] = (mine[day] || 0) + n;
+  save();
+  const after = level();
+  return after.L > before.L ? after : null;
+}
+export function record(concept, ok) {
+  if (!concept) return;
+  const mine = (state.mastery[DEVICE] ||= {});
+  const m = (mine[concept] ||= { r: 0, w: 0 });
+  if (ok) m.r++;
+  else m.w++;
+  save();
+}
+export function finishLesson(id, stars) {
+  const prev = state.lessons[id];
+  state.lessons[id] = { stars: Math.max(stars, prev?.stars || 0), at: prev?.at || Date.now() };
+  save();
+}
+export function finishTest(unitId, score) {
+  const prev = state.tests[unitId];
+  if (!prev || score > prev.score) state.tests[unitId] = { score, at: Date.now() };
+  save();
+}
+export function arcadeRecord(patch) {
+  const mine = (state.arcade[DEVICE] ||= {});
+  for (const [k, v] of Object.entries(patch)) {
+    if (k === 'speed' || k === 'survival') mine[k] = Math.max(mine[k] || 0, v);
+    else mine[k] = Math.round(((mine[k] || 0) + v) * 100) / 100;
+  }
+  save();
+}
+export function markDaily() {
+  state.daily[today()] = true;
+  save();
+}
+export function setSetting(k, v) {
+  state.settings[k] = v;
+  state.settings.updatedAt = Date.now();
+  save();
+}
+export function resetAll() {
+  const keepSettings = state.settings;
+  state = blank();
+  state.settings = keepSettings;
+  // a reset must also win when an older export code is imported later
+  state.resetAt = Date.now();
+  save();
+}
+
+// ---------------------------------------------------------------------------------------------- badges
+
+export const BADGES = [
+  { id: 'first', icon: '🎓', name: 'First Candle', desc: 'Finish your first lesson', test: (s) => Object.keys(s.lessons).length >= 1 },
+  { id: 'perfect', icon: '💎', name: 'Flawless', desc: 'Finish a lesson with 3 stars', test: (s) => Object.values(s.lessons).some((l) => l.stars >= 3) },
+  { id: 'streak3', icon: '🔥', name: 'On Fire', desc: '3-day streak', test: (s) => streak(s) >= 3 },
+  { id: 'streak7', icon: '📅', name: 'Weekly Ritual', desc: '7-day streak', test: (s) => streak(s) >= 7 },
+  { id: 'streak30', icon: '🏆', name: 'Unbreakable', desc: '30-day streak', test: (s) => streak(s) >= 30 },
+  { id: 'gaps', icon: '🕳️', name: 'Gap Hunter', desc: 'Spot 25 fair value gaps', test: (s) => mastery('fvg', s).r >= 25 },
+  { id: 'sweeps', icon: '🧹', name: 'Stop Hunter', desc: 'Identify 20 liquidity sweeps', test: (s) => mastery('sweep', s).r >= 20 },
+  { id: 'ote', icon: '🎯', name: 'Sniper', desc: '15 correct OTE entries', test: (s) => mastery('ote', s).r >= 15 },
+  { id: 'units', icon: '🗺️', name: 'Map Maker', desc: 'Pass 3 unit tests', test: (s) => Object.values(s.tests).filter((t) => t.score >= 0.8).length >= 3 },
+  { id: 'graduate', icon: '🥋', name: 'Dojo Graduate', desc: 'Pass every unit test', test: (s) => UNITS.every((u) => (s.tests[u.id]?.score || 0) >= 0.8) },
+  { id: 'sim10', icon: '📈', name: 'In the Green', desc: 'Reach +10R total in the Trade Simulator', test: (s) => simR(s) >= 10 },
+  { id: 'patience', icon: '🧘', name: 'Patience Pays', desc: 'Correctly wait on 10 no-trade setups', test: (s) => arcadeSum('simWaits', s) >= 10 },
+  { id: 'speed15', icon: '⚡', name: 'Quick Eyes', desc: 'Score 15 in Speed Spot', test: (s) => arcadeMax('speed', s) >= 15 },
+  { id: 'survive20', icon: '❤️', name: 'Survivor', desc: 'Reach 20 in Survival', test: (s) => arcadeMax('survival', s) >= 20 },
+  { id: 'xp1000', icon: '⭐', name: 'Grinder', desc: 'Earn 1,000 XP', test: (s) => totalXp(s) >= 1000 },
+  { id: 'xp5000', icon: '🌟', name: 'Obsessed', desc: 'Earn 5,000 XP', test: (s) => totalXp(s) >= 5000 },
+];
+
+/** Award any newly-earned badges; returns the new ones. */
+export function checkBadges() {
+  const fresh = [];
+  for (const b of BADGES) {
+    if (!state.badges[b.id] && b.test(state)) {
+      state.badges[b.id] = Date.now();
+      fresh.push(b);
+    }
+  }
+  if (fresh.length) save();
+  return fresh;
+}
+
+// --------------------------------------------------------------------------------------- export / import
+
+function merge(a, b) {
+  const out = blank();
+  // a reset on one device wipes everything earned before it
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+  const srcs = [a, b].filter((x) => (x.resetAt || 0) >= resetAt);
+  if (resetAt) out.resetAt = resetAt;
+  for (const s of srcs) {
+    for (const [id, l] of Object.entries(s.lessons || {})) {
+      const p = out.lessons[id];
+      out.lessons[id] = { stars: Math.max(l.stars, p?.stars || 0), at: Math.min(l.at || Infinity, p?.at || Infinity) };
+    }
+    for (const [id, t] of Object.entries(s.tests || {})) if (!out.tests[id] || t.score > out.tests[id].score) out.tests[id] = t;
+    for (const [dev, days] of Object.entries(s.xp || {})) {
+      const o = (out.xp[dev] ||= {});
+      for (const [d, v] of Object.entries(days)) o[d] = Math.max(o[d] || 0, v);
+    }
+    for (const [dev, cs] of Object.entries(s.mastery || {})) {
+      const o = (out.mastery[dev] ||= {});
+      for (const [c, m] of Object.entries(cs)) o[c] = { r: Math.max(o[c]?.r || 0, m.r), w: Math.max(o[c]?.w || 0, m.w) };
+    }
+    for (const [dev, ar] of Object.entries(s.arcade || {})) {
+      const o = (out.arcade[dev] ||= {});
+      for (const [k, v] of Object.entries(ar)) o[k] = Math.max(o[k] || 0, v);
+    }
+    for (const [id, at] of Object.entries(s.badges || {})) out.badges[id] = Math.min(out.badges[id] || Infinity, at);
+    Object.assign(out.daily, s.daily || {});
+  }
+  const newer = (a.settings?.updatedAt || 0) >= (b.settings?.updatedAt || 0) ? a : b;
+  out.settings = { ...blank().settings, ...newer.settings };
+  return out;
+}
+
+/** A copy-paste code holding all progress (base64 of the JSON, prefixed so we can recognise it). */
+export function exportCode() {
+  const json = JSON.stringify(state);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return `DOJO1:${btoa(bin)}`;
+}
+
+/** Merge a code from another device into this one. Returns true on success. */
+export function importCode(code) {
+  const m = String(code || '').trim().match(/^DOJO1:([A-Za-z0-9+/=\s]+)$/);
+  if (!m) return false;
+  try {
+    const bin = atob(m[1].replace(/\s+/g, ''));
+    const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+    if (!data || data.v !== 1) return false;
+    state = merge(state, data);
+    save();
+    checkBadges();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export const _test = { merge, blank };
