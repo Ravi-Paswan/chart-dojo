@@ -26,7 +26,7 @@ PYTHONUTF8=1 python scripts/validate.py   # schema, ids, answers, source refs
 
 ## Fonts
 
-Titles use Spectral and the interface uses Inter, both bundled in `fonts/` so the app works offline. Both are licensed under the SIL Open Font License 1.1.
+Headings use Plus Jakarta Sans and the interface uses Inter, both bundled in `fonts/` so the app works offline. Both are licensed under the SIL Open Font License 1.1.
 
 ## Run locally
 

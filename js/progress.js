@@ -46,7 +46,7 @@ function blank() {
     days: {}, // Trade the Day results: id → {at, template, setup, dir, decision, r, score, …}
     journal: {}, // id → entry {…, updatedAt}; deleted entries stay as {deleted: true, updatedAt}
     tools: {}, // remembered tool inputs: {size, stop, drawdown, updatedAt}
-    settings: { sound: false, haptics: true, goal: 50, unlockAll: false, theme: 'system', zone: '', updatedAt: 0 },
+    settings: { sound: false, haptics: true, goal: 50, unlockAll: false, theme: 'dark', look: 2, zone: '', updatedAt: 0 },
     updatedAt: 0,
   };
 }
@@ -77,7 +77,13 @@ function migrateV1(s) {
 }
 
 function normalize(s) {
-  return { ...blank(), ...s, settings: { ...blank().settings, ...(s.settings || {}) } };
+  const out = { ...blank(), ...s, settings: { ...blank().settings, ...(s.settings || {}) } };
+  // the glass look made dark the default: an untouched 'match device' from before moves to dark once
+  if (!s.settings?.look) {
+    if (out.settings.theme === 'system') out.settings.theme = 'dark';
+    out.settings.look = 2;
+  }
+  return out;
 }
 
 let state = load();

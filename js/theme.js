@@ -1,12 +1,10 @@
-// Light / dark / match device. The root gets data-theme="light"|"dark", or nothing for the device setting.
+// Dark (the default) / light / match device. The root always gets the resolved data-theme="light"|"dark".
 import { get } from './progress.js';
 
 export function applyTheme() {
-  const t = get().settings.theme || 'system';
-  const root = document.documentElement;
-  if (t === 'light' || t === 'dark') root.dataset.theme = t;
-  else delete root.dataset.theme;
-  const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0d0e18' : '#ffffff');
+  const t = get().settings.theme || 'dark';
+  const light = t === 'light' || (t === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', light ? '#eef1f8' : '#070a14');
 }
-matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applyTheme);
