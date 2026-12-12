@@ -129,6 +129,47 @@ V1_STATE = {
 }
 
 
+DAY_FUZZ = r"""
+async (seeds) => {
+  const G = await import('./js/daygen.js');
+  const M = await import('./js/market.js');
+  const bad = [];
+  let n = 0, splitOk = true, noSetup = 0, rnd = 0;
+  for (const id of G.TEMPLATE_IDS) for (let s = 1; s <= seeds; s++) {
+    let d;
+    try { d = G.dayGen(s * 7717 + 11, id); } catch (e) { bad.push(`${id} s${s}: ${e.message}`); continue; }
+    n++;
+    if (d.m5.length !== G.BARS || d.m1.length !== G.MINUTES) bad.push(`${id} s${s}: lengths`);
+    const re = M.resample(d.m1, 5);
+    if (re.some((c, i) => Math.abs(c.o - d.m5[i].o) + Math.abs(c.c - d.m5[i].c) + Math.abs(c.h - d.m5[i].h) + Math.abs(c.l - d.m5[i].l) > 1e-9)) splitOk = false;
+    if (d.m1.some((c) => !(c.h >= Math.max(c.o, c.c) - 1e-9 && c.l <= Math.min(c.o, c.c) + 1e-9))) bad.push(`${id} s${s}: bad bar`);
+    const plan = { bias: d.bias, draw: d.draw, window: d.window[0] };
+    let t = null;
+    if (d.setup === true) {
+      const sg = d.dir === 'long' ? 1 : -1;
+      const z = G.entryZones(d)[0];
+      const at = (d.ev.dispEnd + 1) * 5;
+      t = new G.Ticket({ side: d.dir, entry: sg > 0 ? z.hi : z.lo, stop: z.stopMin - sg * 0.05, targets: d.targets.map((x) => x.p), placedAt: at }, d.m1[at - 1].c);
+      for (let m = at; m < G.MINUTES; m++) t.tick(d.m1[m], m);
+      t.closeAt(G.MINUTES, d.m1[G.MINUTES - 1].c);
+      // the wrong side must not score the decision
+      const g2 = G.grade(d, plan, new G.Ticket({ side: d.dir === 'long' ? 'short' : 'long', type: 'market', stop: d.m1[at].c + sg * 3, targets: [], placedAt: at }, d.m1[at].c));
+      if (g2.score > 30) bad.push(`${id} s${s}: wrong side scored ${g2.score}`);
+    }
+    const g = G.grade(d, plan, t);
+    if (g.score !== 100 || (t && !(g.R > 0))) bad.push(`${id} s${s} mirror ${d.mirror}: score ${g.score}, R ${g.R}`);
+    if (d.setup === false) {
+      const g3 = G.grade(d, plan, new G.Ticket({ side: 'long', type: 'market', stop: d.m1[1000].c - 3, targets: [], placedAt: 1000 }, d.m1[1000].c));
+      if (g3.score > 30) bad.push(`${id} s${s}: trading a no-setup day scored ${g3.score}`);
+    }
+  }
+  for (let s = 1; s <= 300; s++) { if (G.dayGen(s * 31 + 5).setup === false) noSetup++; rnd++; }
+  const a = G.dayGen(424242), z = G.dayGen(424242);
+  const determinism = a.id === z.id && a.m1.every((c, i) => c.c === z.m1[i].c);
+  return { bad, n, templates: G.TEMPLATE_IDS.length, splitOk, determinism, noSetupShare: noSetup / rnd };
+}
+"""
+
 def answer_all(p, wrong_at=None, limit=40):
     """Answer every question in the current quiz (solve, except index wrong_at); return how many were answered."""
     n = 0
@@ -420,6 +461,51 @@ def main():
             check("dark background", bg == "rgb(13, 14, 24)", bg)
             p.evaluate("() => window.dojo.P.setSetting('theme', 'system')")
             p.evaluate("async () => (await import('./js/theme.js')).applyTheme()")
+
+            print("11. Trade the Day: every template plays and grades")
+            res = p.evaluate(DAY_FUZZ, max(10, SEEDS // 5))
+            for line in res["bad"][:12]:
+                print("     " + line)
+            check(f"{res['n']} days across {res['templates']} templates: model trade scores 100 with R > 0, no-setup days reward standing aside", not res["bad"], f"{len(res['bad'])} problems")
+            check("1m bars add back up to the 5m bars", res["splitOk"])
+            check("same seed, same day", res["determinism"])
+            check("no-setup share is about a quarter", 0.15 <= res["noSetupShare"] <= 0.4, res["noSetupShare"])
+            # a full session through the UI: plan, play to the setup, place the model order, finish, journal
+            p.evaluate("() => { location.hash = '#/day/two-fvg'; }")
+            p.wait_for_selector("[data-act=start]")
+            D = p.evaluate("() => { const d = window.dojo._day.D; return { bias: d.bias, draw: d.draw, window: d.window[0], dir: d.dir, disp: d.ev.dispEnd, fvg: d.ev.fvg, sb: d.stopBeyond, t: d.targets.map((x) => x.p) }; }")
+            for k in ("bias", "draw", "window"):
+                p.click(f'[data-pick="{k}:{D[k]}"]')
+            p.click("[data-act=start]")
+            p.wait_for_selector("#ch-live svg")
+            check("session view renders the live chart", p.locator("#ch-live svg rect.body").count() > 20)
+            p.evaluate("(m) => window.dojo._day.advance(m - window.dojo._day.st.m)", (D["disp"] + 1) * 5)
+            p.click(f"[data-side={D['dir']}]")
+            sg = 1 if D["dir"] == "long" else -1
+            entry = D["fvg"]["hi"] if sg > 0 else D["fvg"]["lo"]
+            stop = (D["sb"] if D["sb"] is not None else D["fvg"]["c1"]) - sg * 0.05
+            p.evaluate("([e, s, t]) => { const k = window.dojo._day; k.setField('entry', e); k.setField('stop', s); k.setField('t1', t[0]); if (t[1] != null) k.setField('t2', t[1]); }", [entry, stop, D["t"]])
+            p.click("[data-act=place]")
+            check("order is working", p.evaluate("() => window.dojo._day.ticket && window.dojo._day.ticket.state") in ("pending", "open"))
+            p.click("[data-act=finish]")
+            p.wait_for_selector(".day-score")
+            rv = p.evaluate("() => window.dojo._day.review")
+            check("on-model session scores 100 with a positive R", rv["score"] == 100 and rv["R"] > 0, rv)
+            check("result recorded", p.evaluate("() => Object.values(window.dojo.P.get().days).some((d) => d.template === 'two-fvg' && d.score === 100)"))
+            p.fill("#jn-note", "I expected the run below the lows, then the shift and the stab into the second gap.")
+            p.click("[data-act=save]")
+            check("journal entry saved from the session", p.evaluate("() => window.dojo.P.journalList().some((e) => e.source === 'day' && e.day.template === 'two-fvg' && e.note.startsWith('I expected'))"))
+            # a no-setup day: standing aside is the winning decision
+            p.evaluate("() => { location.hash = '#/day/no-displacement'; }")
+            p.wait_for_selector("[data-act=start]")
+            D2 = p.evaluate("() => { const d = window.dojo._day.D; return { bias: d.bias, draw: d.draw, window: d.window[0] }; }")
+            for k in ("bias", "draw", "window"):
+                p.click(f'[data-pick="{k}:{D2[k]}"]')
+            p.click("[data-act=start]")
+            p.wait_for_selector("[data-act=notrade]")
+            p.click("[data-act=notrade]")
+            p.wait_for_selector(".day-score")
+            check("no trade on a no-setup day scores 100", p.evaluate("() => window.dojo._day.review.score") == 100)
 
             ctx.close()
             b.close()

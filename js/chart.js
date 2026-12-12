@@ -7,7 +7,7 @@
 //   ch.setAnn(list)  ch.addAnn(list)  ch.show(n) (reveal only the first n candles)  ch.nudge(dx, dy)  ch.selection
 
 const NS = 'http://www.w3.org/2000/svg';
-const W = 400;
+const W0 = 400; // viewBox width; opts.width widens it for big charts so labels keep their size
 const AXIS = 50;
 const COLORS = {
   bull: 'var(--bull)',
@@ -32,6 +32,7 @@ export function drawChart(host, opts) {
   let ann = opts.ann || [];
   let shown = opts.show ?? candles.length;
   const H = height;
+  const W = opts.width || W0;
   const n = candles.length;
   const slots = Math.max(n, opts.xSlots || 0); // playback: keep spacing fixed while candles appear
   const plotW = W - AXIS;
@@ -84,7 +85,7 @@ export function drawChart(host, opts) {
     const ticks = hourly.length >= 3 ? hourly.filter((_, k) => k % Math.max(1, Math.ceil(hourly.length / 7)) === 0) : times.map((_, i) => i).filter((i) => i % every === 0);
     for (const i of ticks) {
       el('line', { x1: x(i), x2: x(i), y1: TOP, y2: H - BOT, class: 'ch-vgrid' }, gGrid);
-      const t = el('text', { x: x(i), y: H - 6, 'text-anchor': 'middle', class: 'ch-axis' }, gGrid);
+      const t = el('text', { x: Math.max(x(i), 2), y: H - 6, 'text-anchor': x(i) < 14 ? 'start' : 'middle', class: 'ch-axis' }, gGrid);
       t.textContent = times[i];
     }
   }

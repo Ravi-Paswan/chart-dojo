@@ -126,7 +126,10 @@ export function toast(html, kind = '') {
   setTimeout(() => t.remove(), 3300);
 }
 
-export const fmtR = (r) => `${r > 0 ? '+' : r < 0 ? '−' : ''}${Math.abs(r).toFixed(1)}R`;
+export const fmtR = (r) => {
+  const v = Math.round(r * 10) / 10;
+  return `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}R`;
+};
 export const plural = (n, w, ws = w + 's') => `${n} ${n === 1 ? w : ws}`;
 export const pageHead = (title, sub = '', actions = '') => `<header class="page-head"><div><h1>${title}</h1>${sub ? `<p class="lede">${sub}</p>` : ''}</div>${actions}</header>`;
 
