@@ -120,7 +120,7 @@ export function today() {
         <header class="panel-h"><h2>Practice</h2><a href="#/practice" class="muted small">Everything ${icon('chevron')}</a></header>
         <a class="link-row" href="#/day">${icon('day')}<span class="grow"><b>Trade the Day</b><span class="muted small">A full session, candle by candle</span></span>${icon('chevron')}</a>
         <a class="link-row" href="#/sim">${icon('practice')}<span class="grow"><b>Setup simulator</b><span class="muted small">Long, short or no trade · scored in R</span></span>${icon('chevron')}</a>
-        <a class="link-row" href="#/journal">${icon('journal')}<span class="grow"><b>Journal</b><span class="muted small">${plural(Object.keys(s.journal || {}).length, 'entry', 'entries')}</span></span>${icon('chevron')}</a>
+        <a class="link-row" href="#/journal">${icon('journal')}<span class="grow"><b>Journal</b><span class="muted small">${plural(P.journalList().filter((e) => e.kind !== 'week').length, 'entry', 'entries')}</span></span>${icon('chevron')}</a>
       </section>
     </div>
 

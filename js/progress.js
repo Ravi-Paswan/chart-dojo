@@ -326,7 +326,7 @@ export const BADGES = [
   { id: 'day1', icon: 'day', name: 'First session', desc: 'Finish a Trade the Day session', test: (s) => Object.keys(s.days || {}).length >= 1 },
   { id: 'day20', icon: 'day', name: 'Twenty sessions', desc: 'Finish 20 Trade the Day sessions', test: (s) => Object.keys(s.days || {}).length >= 20 },
   { id: 'standaside', icon: 'pause', name: 'Patience pays', desc: 'Correctly stand aside on 5 no-setup days', test: (s) => Object.values(s.days || {}).filter((d) => !d.setup && d.decision === 'none').length + arcadeSum('simWaits', s) / 2 >= 5 },
-  { id: 'journal5', icon: 'journal', name: 'Record keeper', desc: 'Write 5 journal entries', test: (s) => Object.values(s.journal || {}).filter((e) => !e.deleted).length >= 5 },
+  { id: 'journal5', icon: 'journal', name: 'Record keeper', desc: 'Write 5 journal entries', test: (s) => Object.values(s.journal || {}).filter((e) => !e.deleted && e.kind !== 'week').length >= 5 },
   { id: 'sim10', icon: 'trend', name: 'In the green', desc: 'Reach +10R total in the simulators', test: (s) => simR(s) + daySum('r', s) >= 10 },
   { id: 'speed15', icon: 'bolt', name: 'Quick eyes', desc: 'Score 15 in Speed spot', test: (s) => arcadeMax('speed', s) >= 15 },
   { id: 'survive20', icon: 'heart', name: 'Survivor', desc: 'Reach 20 in Survival', test: (s) => arcadeMax('survival', s) >= 20 },

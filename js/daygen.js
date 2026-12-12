@@ -707,7 +707,8 @@ function flipZone(z) {
 /** Build one day. tplId forces a template; otherwise ~27% of days are no-setup days (4 of 15 templates). */
 export function dayGen(seed, tplId = null) {
   const r0 = makeRng(seed);
-  const id = tplId && S[tplId] ? tplId : r0.pick(TEMPLATE_IDS);
+  const picked = r0.pick(TEMPLATE_IDS); // drawn either way, so dayGen(seed, its template) replays a random day exactly
+  const id = tplId && S[tplId] ? tplId : picked;
   const mirror = r0.chance(0.5);
   const T = S[id];
   const tpl = SCENARIOS.find((t) => t.id === id);

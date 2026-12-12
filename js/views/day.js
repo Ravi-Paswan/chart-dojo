@@ -15,10 +15,11 @@ const SPEEDS = [1, 4, 15];
 const VIEW = { 1: { n: 75, slots: 90 }, 5: { n: 72, slots: 84 }, 15: { n: 88, slots: 88 } };
 const SESSIONS = [['02:00', '05:00', 'London'], ['08:30', '11:00', 'NY AM'], ['12:00', '13:00', 'lunch'], ['13:30', '16:00', 'NY PM']];
 
-export function day(arg = '') {
+export function day(arg = '', arg2 = '') {
   setChrome('focus');
-  const seed = /^\d+$/.test(arg) ? Number(arg) : rnd();
-  const D = dayGen(seed, TEMPLATE_IDS.includes(arg) ? arg : null);
+  const tplArg = TEMPLATE_IDS.includes(arg) ? arg : null;
+  const seed = /^\d+$/.test(arg) ? Number(arg) : /^\d+$/.test(arg2) ? Number(arg2) : rnd();
+  const D = dayGen(seed, tplArg);
   const inst = D.inst;
   const unitsOf = (s) => {
     const v = parseFloat(String(s).replace(/,/g, ''));
@@ -52,7 +53,7 @@ export function day(arg = '') {
   // ---------------------------------------------------------------------------------------- pre-market
   function pre() {
     const h1 = resample(D.m1.slice(0, minuteOf(D.start)), 60);
-    const lv = levelAnn(0, null);
+    const lv = levelAnn(0, 60); // only what is known at the pre-market time
     host.innerHTML = `
       <div class="focus day">
         ${top('Pre-market', `${D.start} New York`)}
@@ -570,6 +571,7 @@ export function day(arg = '') {
       date: P.today(),
       source: 'day',
       day: { seed: D.seed, template: D.id, mirror: D.mirror },
+      weekday: D.weekday,
       instrument: inst.name,
       bias: name(BIAS, st.plan.bias),
       draw: name(DRAW, st.plan.draw),
