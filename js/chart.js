@@ -3,7 +3,7 @@
 // const ch = drawChart(host, { candles, ann, inst, tap: 'candle'|'point'|'zone'|null, onSelect, show })
 //   ann: [{t:'hline', p, label, color, dash, from}, {t:'box', i1, i2, p1, p2, color, label},
 //         {t:'zone', id, i1, i2, p1, p2}, {t:'region', i1, i2, color, label}, {t:'label', i, p, text, color, pos},
-//         {t:'mark', i, color}, {t:'dot', i, p, color}]
+//         {t:'mark', i, color}, {t:'dot', i, p, color}, {t:'vline', i, label}, {t:'series', ps:[p per candle], label}]
 //   ch.setAnn(list)  ch.addAnn(list)  ch.show(n) (reveal only the first n candles)  ch.nudge(dx, dy)  ch.selection
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -152,6 +152,15 @@ export function drawChart(host, opts) {
         el('rect', { x: x(a.i) - cw / 2 - 2.5, y: y(cd.h) - 3, width: cw + 5, height: y(cd.l) - y(cd.h) + 6, fill: 'none', stroke: c, 'stroke-width': 1.6, rx: 3 }, gFront);
       } else if (a.t === 'dot') {
         el('circle', { cx: x(a.i), cy: y(a.p), r: 3.2, fill: c }, gFront);
+      } else if (a.t === 'series') {
+        // a second market drawn as a line on the same scale (TradingView's compare tool)
+        const pts = a.ps.map((p, i) => (p == null || i >= shown ? null : `${x(i).toFixed(1)},${y(p).toFixed(1)}`)).filter(Boolean);
+        el('polyline', { points: pts.join(' '), fill: 'none', stroke: c, 'stroke-width': 1.4, 'stroke-linejoin': 'round', opacity: 0.9 }, gFront);
+        if (a.label && pts.length) {
+          const last = a.ps.slice(0, shown).reduce((k, p, i) => (p == null ? k : i), 0);
+          const t = el('text', { x: x(last) - 2, y: y(a.ps[last]) + (a.below ? 11 : -5), class: 'ch-label', 'text-anchor': 'end', fill: c }, gFront);
+          t.textContent = a.label;
+        }
       } else if (a.t === 'vline') {
         el('line', { x1: x(a.i), x2: x(a.i), y1: TOP - 4, y2: H - BOT, stroke: c, 'stroke-width': 0.8, 'stroke-dasharray': '2 2' }, gBack);
         if (a.label) {

@@ -192,3 +192,13 @@ export function pickInstrument(r, { names, tfs } = {}) {
   const list = names ? INSTRUMENTS.filter((x) => names.includes(x.name)) : INSTRUMENTS.filter((x) => x.name !== 'DXY');
   return instrument(r.pick(list).name, r.pick(tfs || TIMEFRAMES));
 }
+
+/** Merge every k consecutive candles into one (5 one-minute candles → one 5-minute candle). */
+export function resample(c, k) {
+  const out = [];
+  for (let i = 0; i < c.length; i += k) {
+    const g = c.slice(i, i + k);
+    out.push({ o: g[0].o, c: g[g.length - 1].c, h: Math.max(...g.map((x) => x.h)), l: Math.min(...g.map((x) => x.l)) });
+  }
+  return out;
+}

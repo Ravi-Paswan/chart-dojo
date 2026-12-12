@@ -7,12 +7,13 @@ import { makeRng } from './market.js';
 import * as P from './progress.js';
 import { toast, esc, icon } from './ui.js';
 import { sound } from './fx.js';
+import { deviceZone } from './time.js';
 
 export const rnd = () => (Math.random() * 2 ** 31) >>> 0;
 export const hasDrill = (d) => typeof DRILLS[d] === 'function';
 
 export function makeQ(spec, seed = rnd()) {
-  const q = spec.quiz ? quizQ(spec.quiz, seed, spec.lesson.concept) : DRILLS[spec.d](seed, spec.args || {});
+  const q = spec.quiz ? quizQ(spec.quiz, seed, spec.lesson.concept) : DRILLS[spec.d](seed, spec.d === 'tzConvert' ? { zone: (P.get().settings || {}).zone || deviceZone(), ...(spec.args || {}) } : spec.args || {});
   if (spec.lesson && !q.concept) q.concept = spec.lesson.concept;
   if (spec._retry) q._retry = true; // second tries don't count twice in the review queue
   return q;

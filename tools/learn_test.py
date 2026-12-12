@@ -60,7 +60,7 @@ async (N) => {
     if (q.kind === 'choice' && new Set(q.options.map((o) => o.label)).size !== q.options.length) problems.push(`${tag}: duplicate option labels`);
     if (q.kind === 'zone' && !q.zones.includes(good.zone)) problems.push(`${tag}: zone answer missing`);
     if ((q.kind === 'candle' || q.kind === 'point') && (good.i < 0 || good.i >= q.candles.length)) problems.push(`${tag}: answer index out of range`);
-    if (name !== 'quiz' && /choch|change of character|silver bullet|70\.5|consequent encroachment/i.test(q.prompt + ' ' + (q.why || '') + ' ' + JSON.stringify(q.reveal || []) + JSON.stringify(q.options || []))) problems.push(`${tag}: off-playlist wording`);
+    if (name !== 'quiz' && /choch|change of character|silver bullet|(?<![\d,])70\.5(?!\d)|consequent encroachment/i.test(q.prompt + ' ' + (q.why || '') + ' ' + JSON.stringify(q.reveal || []) + JSON.stringify(q.options || []))) problems.push(`${tag}: off-playlist wording`);
     // semantic spot-checks with the detectors
     if (name === 'fvgTap' && !fvgs(q.candles, 0.08).some((f) => f.dir === args.dir && Math.abs(f.i - good.i) <= 1)) problems.push(`${tag}: no real FVG at answer`);
     if (name === 'swingTap') { const sw = swings(q.candles, 2); if (!(args.type === 'H' ? sw.hi : sw.lo).includes(good.i)) problems.push(`${tag}: answer not a swing`); }

@@ -10,84 +10,14 @@
 // Selections: choice {choice}, zone {zone}, candle {i}, point {i, p}.
 // Optional: times (NY 'HH:MM' per candle, drawn on the x-axis), src ('ep@minute' source for the explanation).
 
-import { makeRng, Builder, mirrorCandles, swings, fvgs, structureLabels, pickInstrument, isBear, isBull } from './market.js';
+import { makeRng, Builder, swings, fvgs, pickInstrument, isBear, isBull } from './market.js';
+import { start, fin, choiceQ, zoneQ, pivotTags, upTrend, firstClose } from './drillkit.js';
+import { setupTry, MODEL } from './drills-model.js';
+import { STRUCTURE } from './drills-structure.js';
+import { TIMEDRILLS } from './drills-time.js';
 import { TIME } from './content.js';
 import { inline } from './md.js';
 import { fromMin, toMin } from './time.js';
-
-const LETTERS = ['A', 'B', 'C', 'D'];
-
-function start(seed) {
-  const r = makeRng(seed);
-  return { r, inst: pickInstrument(r) };
-}
-
-function fin(b, mir) {
-  const c = b.finish();
-  if (!mir) return { candles: c, piv: b.piv.map((p) => ({ ...p })) };
-  return { candles: mirrorCandles(c), piv: b.piv.map((p) => ({ i: p.i, type: p.type === 'H' ? 'L' : 'H', p: -p.p })) };
-}
-
-function choiceQ(r, options, answer, extra) {
-  const opts = r.shuffle(options);
-  return {
-    kind: 'choice',
-    options: opts,
-    check: (s) => ({ ok: !!s && s.choice === answer }),
-    solve: () => ({ choice: answer }),
-    wrong: () => ({ choice: opts.find((o) => o.id !== answer).id }),
-    answerLabel: options.find((o) => o.id === answer).label,
-    ...extra,
-  };
-}
-
-/** zones: [{good, p1, p2, i1, i2}] → letters assigned in a random order. */
-function zoneQ(r, zones, extra) {
-  const z = r.shuffle(zones).map((zz, k) => ({ ...zz, id: LETTERS[k] }));
-  const good = z.find((zz) => zz.good).id;
-  return {
-    kind: 'zone',
-    zones: z.map((zz) => zz.id),
-    zoneList: z,
-    zoneAnn: z.map((zz) => ({ t: 'zone', id: zz.id, i1: zz.i1, i2: zz.i2, p1: zz.p1, p2: zz.p2, color: 'blue' })),
-    check: (s) => ({ ok: !!s && s.zone === good }),
-    solve: () => ({ zone: good }),
-    wrong: () => ({ zone: z.find((zz) => !zz.good).id }),
-    answerLabel: `Zone ${good}`,
-    ...extra,
-  };
-}
-
-function pivotTags(piv) {
-  return structureLabels(piv).map((p) => ({ t: 'label', i: p.i, p: p.p, text: p.label, pos: p.type === 'H' ? 'above' : 'below', color: 'muted' }));
-}
-
-// ------------------------------------------------------------------------------------- shared scenes
-
-/** Rising structure: L0, H1, L1, H2 … Each pullback stays above the previous low (higher lows). */
-function upTrend(b, r, legs, { endOnHigh = true, style = 'n' } = {}) {
-  b.seg(r.int(3, 4), -r.range(1.5, 2.5));
-  const pv = [b.pivot('L')];
-  let lastL = pv[0].p;
-  let lastH = null;
-  for (let k = 0; k < legs; k++) {
-    const H = lastH == null ? lastL + r.range(4, 6) : lastH + r.range(1.5, 3);
-    b.seg(r.int(3, 5), H - b.p, style);
-    pv.push(b.pivot('H'));
-    lastH = pv[pv.length - 1].p;
-    if (k === legs - 1 && endOnHigh) break;
-    const nl = Math.min(lastL + r.range(1.3, 2.8), lastH - 2);
-    b.seg(r.int(3, 4), nl - b.p, 'n', { floor: lastL + 0.3 });
-    pv.push(b.pivot('L'));
-    lastL = pv[pv.length - 1].p;
-  }
-  return pv;
-}
-
-function firstClose(c, from, pred) {
-  for (let i = from; i < c.length; i++) if (pred(c[i])) return i;
-  return -1;
-}
 
 // ---------------------------------------------------------------------------------------- generators
 
@@ -760,130 +690,11 @@ export const DRILLS = {
     }
     throw new Error('setupMC: no scene');
   },
-};
 
-function setupTry(seed, forceKind, hints) {
-  const { r, inst } = start(seed);
-  const roll = r();
-  const kind = forceKind || (roll < 0.55 ? 'valid' : roll < 0.8 ? 'noMSS' : 'premium');
-  const mir = r.chance(0.5);
-  const b = new Builder(r, 6);
-  b.seg(3, 1.5);
-  const HT = b.pivot('H');
-  b.seg(r.int(4, 5), -r.range(4.5, 5.5));
-  const L1 = b.pivot('L');
-  b.seg(4, r.range(2.2, 3));
-  const H1 = b.pivot('H');
-  b.seg(r.int(3, 4), L1.p + 0.6 - b.p, 'n', { floor: L1.p + 0.2, ceil: H1.p });
-  const o = b.p;
-  const c = o + r.range(0.1, 0.4);
-  b.candle(o, c + 0.15, L1.p - r.range(0.6, 1.0), c);
-  const sweepI = b.i;
-  const sweepLow = b.last.l;
-  let entry = null;
-  let mssI = null;
-  let gap = null;
-  let mid50 = null;
-  let legStart = null;
-  if (kind === 'valid' || kind === 'premium') {
-    const d = H1.p - b.p + r.range(1.4, 2.2);
-    legStart = b.i + 1;
-    // where the energy is decides where the gap forms: early → low in the leg (discount), late → high (premium)
-    if (kind === 'valid') {
-      b.seg(2, d * 0.62, 'i');
-      b.seg(2, d * 0.38, 'n');
-    } else {
-      // slow, overlapping first half; then one fast three-candle gap high in the leg
-      b.seg(4, d * 0.5, 'n');
-      const o1 = b.p;
-      b.candle(o1, o1 + 0.35, o1 - 0.15, o1 + 0.25);
-      const c1h = b.last.h;
-      const big = d * 0.42;
-      b.candle(b.p, b.p + big + 0.05, b.p - 0.05, b.p + big);
-      const o3 = b.p;
-      b.candle(o3, o3 + 0.3, Math.max(c1h + 0.25, o3 - 0.25), o3 + 0.15);
-    }
-    let legHigh = -Infinity;
-    for (let i = legStart; i <= b.i; i++) legHigh = Math.max(legHigh, b.c[i].h);
-    mid50 = (sweepLow + legHigh) / 2;
-    const fs = fvgs(b.c, 0.15).filter((f) => f.dir === 'bull' && f.i >= legStart && f.i <= b.i);
-    if (!fs.length) return null;
-    if (kind === 'valid') {
-      gap = fs.filter((f) => f.hi <= mid50).reduce((a, f) => (!a || f.size > a.size ? f : a), null);
-    } else {
-      if (fs.some((f) => f.lo < mid50)) return null;
-      gap = fs.reduce((a, f) => (!a || f.size > a.size ? f : a), null);
-    }
-    if (!gap) return null;
-    for (let i = legStart; i < b.c.length; i++) if (b.c[i].c > H1.p) {
-      mssI = i;
-      break;
-    }
-    if (mssI == null) return null;
-    b.seg(2, (gap.lo + gap.hi) / 2 - b.p, 'n', { floor: gap.lo - 0.05 });
-    entry = (gap.lo + gap.hi) / 2;
-  } else {
-    b.seg(5, H1.p - 0.8 - b.p, 'c', { ceil: H1.p - 0.3, floor: sweepLow + 0.3 });
-    b.seg(2, -0.8, 'n', { floor: sweepLow + 0.3, ceil: H1.p - 0.3 });
-    entry = b.p;
-  }
-  const decision = b.i;
-  const stop = sweepLow - 0.35;
-  const target = HT.p;
-  if (kind === 'valid' && target - entry < 1.2 * (entry - stop)) return null; // a valid setup needs room to the target
-  // future: valid setups reach the target ~68% of the time; off-model ones are a coin flip at best
-  const win = r.chance(kind === 'valid' ? 0.68 : 0.45);
-  if (win) {
-    b.seg(r.int(2, 4), r.range(0.4, 1.2), 'n', { floor: stop + 0.3 });
-    b.seg(r.int(3, 5), target + r.range(0.6, 1.2) - b.p, kind === 'valid' ? 'i' : 'n');
-    b.seg(3, -r.range(0.5, 1.2));
-  } else {
-    b.seg(r.int(2, 3), r.range(0.3, 0.8), 'n', { ceil: target - 0.5 });
-    b.seg(r.int(3, 4), stop - r.range(0.8, 1.5) - b.p, 'n');
-    b.seg(3, r.range(-0.6, 0.6));
-  }
-  const { candles } = fin(b, mir);
-  const M = (p) => (mir ? -p : p);
-  const answer = kind === 'valid' ? (mir ? 'short' : 'long') : 'wait';
-  const options = [
-    { id: 'long', label: 'Go long at the FVG' },
-    { id: 'short', label: 'Go short at the FVG' },
-    { id: 'wait', label: 'No trade: the setup is not complete' },
-  ];
-  const ann = hints
-    ? [
-        { t: 'hline', p: M(L1.p), label: mir ? 'old high (BSL)' : 'old low (SSL)', from: L1.i, to: decision, color: 'muted' },
-        { t: 'hline', p: M(H1.p), label: mir ? 'short-term low' : 'short-term high', from: H1.i, to: decision, color: 'muted' },
-      ]
-    : [];
-  const reveal = [{ t: 'mark', i: sweepI, color: 'violet' }, { t: 'label', i: sweepI, p: mir ? candles[sweepI].h : candles[sweepI].l, text: 'run', pos: mir ? 'above' : 'below', color: 'violet' }];
-  if (gap) {
-    reveal.push({ t: 'label', i: mssI, p: M(H1.p), text: 'MSS', pos: mir ? 'below' : 'above', color: 'gold' });
-    reveal.push({ t: 'hline', p: M(mid50), label: '50% of the leg', from: legStart, to: decision, color: 'gold' });
-    reveal.push({ t: 'box', i1: gap.i - 1, i2: decision, p1: M(gap.lo), p2: M(gap.hi), color: kind === 'valid' ? (mir ? 'bear' : 'bull') : 'muted', label: kind === 'valid' ? 'FVG entry' : `FVG in ${mir ? 'discount' : 'premium'}: no trade` });
-  }
-  const half = mir ? 'premium (upper)' : 'discount (lower)';
-  const why = {
-    valid: `Every box is ticked: <b>${mir ? 'buy' : 'sell'}-side liquidity was run</b>, a displacement <b>shifted structure</b> through the short-term ${mir ? 'low' : 'high'}, and price is back in an <b>FVG in the ${half} half of the leg</b>. Stop beyond the run, target the opposite liquidity.`,
-    noMSS: `Liquidity was run, but price never <b>closed through the short-term ${mir ? 'low' : 'high'} with displacement</b>. No market structure shift means no setup. Not trading is a position.`,
-    premium: `Liquidity was run and structure shifted, but the only FVG sits in the <b>${mir ? 'discount (lower)' : 'premium (upper)'} half of the displacement leg</b>. The model only ${mir ? 'sells in premium' : 'buys in discount'}, so there is no trade.`,
-  }[kind];
-  return {
-    ...choiceQ(r, options, answer),
-    concept: 'model',
-    prompt: hints ? 'Run the checklist: liquidity run? structure shifted with displacement? price back in an FVG in the right half of the leg? <b>What do you do?</b>' : '<b>Your call.</b> Long, short, or no trade?',
-    candles: candles.slice(0, decision + 1),
-    full: candles,
-    decision,
-    inst,
-    ann,
-    levels: [M(target), M(stop)],
-    trade: { side: mir ? 'short' : 'long', entry: M(entry), stop: M(stop), target: M(target) },
-    setupKind: kind,
-    reveal,
-    why,
-  };
-}
+  ...STRUCTURE,
+  ...TIMEDRILLS,
+  ...MODEL,
+};
 
 /** A fixed quiz item from a lesson: {q, o, a, why, src}. Options are shuffled. */
 export function quizQ(item, seed, concept) {

@@ -28,6 +28,17 @@ const DRILL_NAMES = {
   candleAnatomy: 'Candle anatomy', swingTap: 'Swing points', dispZones: 'Spot displacement', liqZones: 'Where is the liquidity', eqTap: 'Equal highs / lows',
   sweepTap: 'Tap the sweep', fvgTap: 'Find the FVG', obTap: 'Order block series', pdMC: 'Premium or discount', oteTap: 'OTE zone', amdMC: 'Power of 3',
   setupMC: 'Valid setup?', mssTap: 'Market structure shift', killzoneMC: 'Session windows', sessionMC: 'Which session?', trendMC: 'Read the structure',
+  bodyRespect: 'Bodies vs wicks', hierarchyTap: 'Short / intermediate / long term', hierarchyMC: 'Swing hierarchy', mssValidMC: 'Real shift or not?', drawMC: 'Draw on liquidity',
+  orderOfLiquidityMC: 'Order of liquidity', sweepOrRun: 'Sweep or run?', levelMapTap: 'Map the levels', irlErlTap: 'Internal vs external', threeDrivesTap: 'Three drives',
+  purgeRevertMC: 'Purge and revert', fvgEdgesMC: 'FVG edges', fvgFillMC: 'FVG fills', twoFvgMC: 'Two gaps', topDownMC: 'Top-down scan', premiumFilterMC: 'Premium / discount filter',
+  anchorMC: 'Anchor the range', rangePickMC: 'Pick the range', pdArrayMC: 'PD arrays', meanThresholdTap: 'Mean threshold', obValidMC: 'Valid order block?', orderFlowMC: 'Order flow',
+  breakerTap: 'Breakers', tzConvert: 'Time zone convert', sessionClock: 'Session clock', openingPriceMC: 'Opening prices', lunchMC: 'Lunch hour', consolidationDayMC: 'Consolidation days',
+  newsDayMC: 'News days', sundayGapMC: 'Sunday gap', weekPlanMC: 'Plan the week', londonMC: 'London session', weeklyDrawMC: 'Weekly draw', openingRangeMC: 'Opening range',
+  dailyBiasMC: 'Daily bias', standAsideMC: 'When to stand aside', changeGearsMC: 'Change gears', tandemMC: 'ES and NQ in tandem', smtMC: 'SMT divergence', riskOnMC: 'Risk on / off',
+  pairPickMC: 'Pick the index', checklistOrder: 'Model checklist', modelScene: 'Full model scene', twoStrategiesMC: 'Two strategies', entryMenuMC: 'Entry menu', stopPlaceMC: 'Stop placement',
+  validSetupMC: 'What is missing?', sessionPlanMC: 'Session plan', starterMathMC: 'Starter objective', contractMath: 'Contract maths', targetLadderMC: 'Target ladder', fluffMC: 'Fluff the exit',
+  projectionMC: 'SD projections', partialsMC: 'Partials', stopRuleCalc: 'Stop rule', pyramidMC: 'Stable pyramid', sizingCalc: 'Position size', drawdownSim: 'Drawdown protocol',
+  compoundCalc: 'Compounding check', disciplineMC: 'Discipline', journalTemplate: 'Journal notes',
 };
 export const drillName = (id) => DRILL_NAMES[id] || id.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase()).replace(/ M C$| Tap$| Calc$/, '');
 

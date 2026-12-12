@@ -366,6 +366,16 @@ a.tile:hover { border-color: var(--line2); color: var(--text); box-shadow: var(-
 .q-tag { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .q-prompt { font-size: clamp(1.1rem, 1rem + .5vw, 1.32rem); font-weight: 550; color: var(--ink); line-height: 1.45; margin: 0 0 18px; max-width: 70ch; }
 .q-context { margin: -6px 0 16px; padding: 12px 14px; border-radius: var(--r-s); background: var(--bg2); border: 1px solid var(--line); font-size: .92rem; }
+.q-context .cal { display: grid; grid-template-columns: 64px 74px 1fr; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.q-context .cal:first-child { border-top: 0; }
+.cal-t { font-variant-numeric: tabular-nums; font-weight: 600; }
+.imp { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 600; text-align: center; }
+.imp-red { background: rgba(225, 54, 76, .14); color: #c62839; }
+.imp-orange { background: rgba(240, 140, 30, .16); color: #b8620a; }
+.imp-yellow { background: rgba(230, 190, 30, .2); color: #8a6d00; }
+[data-theme=dark] .imp-red { color: #ff8b98; } [data-theme=dark] .imp-orange { color: #ffb566; } [data-theme=dark] .imp-yellow { color: #f2d36b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .imp-red { color: #ff8b98; } :root:not([data-theme=light]) .imp-orange { color: #ffb566; } :root:not([data-theme=light]) .imp-yellow { color: #f2d36b; } }
+ul.scan { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 .qz { max-width: 760px; margin: 0 auto; }
 .qz-split { max-width: none; }
 .qz-wide { max-width: 980px; }
