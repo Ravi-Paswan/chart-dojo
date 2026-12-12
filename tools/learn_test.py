@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
-"""Chart Dojo tests: fuzz every drill generator, play the UI end to end, move progress with an export code.
+"""Chart Dojo Pro tests: validate the content, fuzz every drill generator and quiz item, check time zones and the
+markdown renderer, play the course end to end (unit gating, review queue, every lesson and unit test), the practice
+modes and reference screens, migrate v1 progress, and move progress between devices with a code.
 
     python tools/learn_test.py
 """
+import json
 import os
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from serve import serve_in_thread  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP_PORT = 8331
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
+OUT = os.path.join(ROOT, "out")
+SEEDS = int(os.environ.get("SEEDS", "200"))
 fails = []
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 
 def check(name, cond, detail=""):
@@ -23,53 +30,137 @@ def check(name, cond, detail=""):
 
 FUZZ = r"""
 async (N) => {
-  const { DRILLS } = await import('./js/drills.js');
+  const { DRILLS, quizQ } = await import('./js/drills.js');
+  const { LESSONS } = await import('./js/content.js');
   const { fvgs, swings } = await import('./js/market.js');
   const variants = {
     swingTap: [{type:'H'},{type:'L'}], fvgTap: [{dir:'bull'},{dir:'bear'}], liqZones: [{side:'bsl'},{side:'ssl'}],
-    setupMC: [{forceKind:'valid'},{forceKind:'noMSS'},{}], structMC: [{}, {variants:['bos','sweepHigh']}],
+    setupMC: [{forceKind:'valid'},{forceKind:'noMSS'},{forceKind:'premium'},{}], killzoneMC: [{}, {market:'fx'}, {market:'index'}],
   };
+  // add every args object the lessons use
+  for (const l of LESSONS) for (const d of [...l.drills, ...l.cards.filter(c => c.ex).map(c => c.ex)]) {
+    if (!DRILLS[d.d] || !d.args || !Object.keys(d.args).length) continue;
+    const v = (variants[d.d] ||= [{}]);
+    if (!v.some(x => JSON.stringify(x) === JSON.stringify(d.args))) v.push(d.args);
+  }
   const problems = [];
   const counts = {};
+  const validate = (q, tag, name, args) => {
+    if (!q.prompt || !q.kind || typeof q.check !== 'function') return problems.push(`${tag}: malformed`);
+    if (q.candles) for (const c of q.candles) {
+      if (![c.o, c.h, c.l, c.c].every(Number.isFinite) || c.h < Math.max(c.o, c.c) - 1e-9 || c.l > Math.min(c.o, c.c) + 1e-9) { problems.push(`${tag}: bad candle ${JSON.stringify(c)}`); break; }
+    }
+    if (q.times && q.times.length !== q.candles.length) problems.push(`${tag}: times/candles length`);
+    const good = q.solve();
+    if (!q.check(good).ok) problems.push(`${tag}: solve() rejected ${JSON.stringify(good)}`);
+    const bad = q.wrong();
+    if (q.check(bad).ok) problems.push(`${tag}: wrong() accepted ${JSON.stringify(bad)}`);
+    if (q.kind === 'choice' && !q.options.some((o) => o.id === good.choice)) problems.push(`${tag}: answer not among options`);
+    if (q.kind === 'choice' && new Set(q.options.map((o) => o.id)).size !== q.options.length) problems.push(`${tag}: duplicate option ids`);
+    if (q.kind === 'choice' && new Set(q.options.map((o) => o.label)).size !== q.options.length) problems.push(`${tag}: duplicate option labels`);
+    if (q.kind === 'zone' && !q.zones.includes(good.zone)) problems.push(`${tag}: zone answer missing`);
+    if ((q.kind === 'candle' || q.kind === 'point') && (good.i < 0 || good.i >= q.candles.length)) problems.push(`${tag}: answer index out of range`);
+    if (name !== 'quiz' && /choch|change of character|silver bullet|70\.5|consequent encroachment/i.test(q.prompt + ' ' + (q.why || '') + ' ' + JSON.stringify(q.reveal || []) + JSON.stringify(q.options || []))) problems.push(`${tag}: off-playlist wording`);
+    // semantic spot-checks with the detectors
+    if (name === 'fvgTap' && !fvgs(q.candles, 0.08).some((f) => f.dir === args.dir && Math.abs(f.i - good.i) <= 1)) problems.push(`${tag}: no real FVG at answer`);
+    if (name === 'swingTap') { const sw = swings(q.candles, 2); if (!(args.type === 'H' ? sw.hi : sw.lo).includes(good.i)) problems.push(`${tag}: answer not a swing`); }
+    if (name === 'setupMC' && q.full.length <= q.candles.length) problems.push(`${tag}: no future candles`);
+    if (name === 'setupMC' && args.forceKind && q.setupKind !== args.forceKind) problems.push(`${tag}: kind ${q.setupKind}`);
+    if (name === 'obTap') { const z = q.zoneList.find((x) => x.good); if (z.i2 - z.i1 < 1) problems.push(`${tag}: OB series shorter than 2 candles`); }
+  };
   for (const [name, gen] of Object.entries(DRILLS)) {
     counts[name] = 0;
     for (const args of (variants[name] || [{}])) {
       for (let s = 1; s <= N; s++) {
         const seed = s * 1013 + name.length;
-        let q;
-        try { q = gen(seed, args); } catch (e) { problems.push(`${name} seed ${seed}: threw ${e.message}`); continue; }
-        counts[name]++;
         const tag = `${name}${JSON.stringify(args)} seed ${seed}`;
-        if (!q.prompt || !q.kind || typeof q.check !== 'function') { problems.push(`${tag}: malformed`); continue; }
-        if (q.candles) {
-          for (const c of q.candles) {
-            if (![c.o, c.h, c.l, c.c].every(Number.isFinite) || c.h < Math.max(c.o, c.c) - 1e-9 || c.l > Math.min(c.o, c.c) + 1e-9) { problems.push(`${tag}: bad candle ${JSON.stringify(c)}`); break; }
-          }
-        }
-        const good = q.solve();
-        if (!q.check(good).ok) problems.push(`${tag}: solve() rejected ${JSON.stringify(good)}`);
-        const bad = q.wrong();
-        if (q.check(bad).ok) problems.push(`${tag}: wrong() accepted ${JSON.stringify(bad)}`);
-        if (q.kind === 'choice' && !q.options.some((o) => o.id === good.choice)) problems.push(`${tag}: answer not among options`);
-        if (q.kind === 'choice' && new Set(q.options.map((o) => o.id)).size !== q.options.length) problems.push(`${tag}: duplicate options`);
-        if (q.kind === 'zone' && !q.zones.includes(good.zone)) problems.push(`${tag}: zone answer missing`);
-        if ((q.kind === 'candle' || q.kind === 'point') && (good.i < 0 || good.i >= q.candles.length)) problems.push(`${tag}: answer index out of range`);
-        // semantic spot-checks with the detectors
-        if (name === 'fvgTap' && !fvgs(q.candles, 0.08).some((f) => f.dir === args.dir && Math.abs(f.i - good.i) <= 1)) problems.push(`${tag}: no real FVG at answer`);
-        if (name === 'swingTap') { const sw = swings(q.candles, 2); if (!(args.type === 'H' ? sw.hi : sw.lo).includes(good.i)) problems.push(`${tag}: answer not a swing`); }
-        if (name === 'setupMC' && q.full.length <= q.candles.length) problems.push(`${tag}: no future candles`);
-        if (name === 'riskMC' && q.options.length < 3) problems.push(`${tag}: only ${q.options.length} options`);
+        let q;
+        try { q = gen(seed, args); } catch (e) { problems.push(`${tag}: threw ${e.message}`); continue; }
+        counts[name]++;
+        validate(q, tag, name, args);
+        if (gen(seed, args).prompt !== q.prompt) problems.push(`${tag}: not deterministic`);
       }
     }
   }
-  // structure semantics: BOS answer candle closes beyond the level and no earlier candle after the pivot did
-  return { problems: problems.slice(0, 40), total: problems.length, counts };
+  // every quiz item: options shuffled, the correct one is the original o[a]
+  let quizN = 0; let firstPos = 0;
+  for (const l of LESSONS) l.quiz.forEach((item, n) => {
+    for (let s = 1; s <= 6; s++) {
+      const q = quizQ(item, s * 31 + n, l.concept);
+      quizN++;
+      validate(q, `quiz ${l.id}#${n} seed ${s}`, 'quiz', {});
+      if (q.options[0].id === String(item.a)) firstPos++;
+      if (q.solve().choice !== String(item.a)) problems.push(`quiz ${l.id}#${n}: wrong answer id`);
+    }
+  });
+  const unbuilt = [...new Set(LESSONS.flatMap(l => [...l.drills.map(d => d.d), ...l.cards.filter(c => c.ex).map(c => c.ex.d)]))].filter(d => !DRILLS[d]);
+  // show a few problems per generator rather than the first 40 overall
+  const per = {};
+  const shown = problems.filter((x) => { const k = x.split(/[{ ]/)[0]; per[k] = (per[k] || 0) + 1; return per[k] <= 3; });
+  return { problems: shown.slice(0, 60), total: problems.length, per, counts, quizN, firstPos, unbuilt };
 }
 """
+
+UNITS_JS = r"""
+async () => {
+  const { md, inline } = await import('./js/md.js');
+  const T = await import('./js/time.js');
+  const conv = (d, t) => T.nyTo(d, t, 'Asia/Kolkata').hm;
+  return {
+    md: md('**bold** and *it*\n- a\n- b\n\n1. one\n2. two\n<script>alert(1)</script>'),
+    inline: inline('<img src=x onerror=alert(1)> **b**'),
+    tz: {
+      jan: conv('2026-01-15', '08:30'), jul: conv('2026-07-15', '08:30'),
+      beforeSpring: conv('2026-03-07', '08:30'), afterSpring: conv('2026-03-09', '08:30'),
+      beforeFall: conv('2026-10-31', '08:30'), afterFall: conv('2026-11-02', '08:30'),
+      london: T.nyTo('2026-01-15', '02:00', 'Asia/Kolkata').hm, londonUK: T.nyTo('2026-03-10', '02:00', 'Europe/London').hm,
+      midnight: T.nyTo('2026-06-01', '20:00', 'Asia/Kolkata'),
+      dstJan: T.nyIsDst('2026-01-15'), dstJul: T.nyIsDst('2026-07-15'),
+    },
+  };
+}
+"""
+
+V1_STATE = {
+    "v": 1, "lessons": {"candles": {"stars": 3, "at": 1}, "choch": {"stars": 2, "at": 2}}, "tests": {"u1": {"score": 1, "at": 3}},
+    "xp": {"olddev": {"2026-12-01": 120, "2026-12-02": 40}}, "mastery": {"olddev": {"choch": {"r": 5, "w": 1}, "bos": {"r": 2, "w": 2}, "fvg": {"r": 9, "w": 0}, "silverbullet": {"r": 4, "w": 0}}},
+    "arcade": {"olddev": {"speed": 12}}, "badges": {"first": 5, "speed15": 6}, "daily": {"2026-12-01": True},
+    "settings": {"sound": True, "haptics": False, "goal": 100, "unlockAll": False, "updatedAt": 9}, "updatedAt": 10,
+}
+
+
+def answer_all(p, wrong_at=None, limit=40):
+    """Answer every question in the current quiz (solve, except index wrong_at); return how many were answered."""
+    n = 0
+    for k in range(limit):
+        if not p.locator(".quiz").count():
+            break
+        p.evaluate("(bad) => { const z = window.dojo._quiz; z.select(bad ? z.q.wrong() : z.q.solve()); }", k == wrong_at)
+        p.click("[data-testid=check]")
+        p.click("[data-testid=check]")
+        n += 1
+    return n
+
+
+def page_through_lesson(p):
+    pages = 0
+    while p.locator("[data-testid=lesson-next]").count() and pages < 20:
+        p.click("[data-testid=lesson-next]")
+        pages += 1
+    return pages
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    print("0. Content pack")
+    env = dict(os.environ, PYTHONUTF8="1")
+    v = subprocess.run([sys.executable, "scripts/validate.py"], cwd=ROOT, capture_output=True, text=True, env=env)
+    first = (v.stdout.splitlines() or ["(no output)"])[0]
+    check("scripts/validate.py passes", v.returncode == 0 and "errors=0" in v.stdout, first + v.stderr[-300:])
+    cur = json.load(open(os.path.join(ROOT, "content", "curriculum.json"), encoding="utf-8"))
+    n_lessons = sum(len(u["lessons"]) for u in cur["units"])
+    n_units = len(cur["units"])
+
     srv = serve_in_thread(APP_PORT)
     errors = []
     try:
@@ -81,160 +172,216 @@ def main():
             p.on("console", lambda m: m.type == "error" and errors.append(f"console.error {m.text}"))
             base = f"http://127.0.0.1:{APP_PORT}/"
 
-            print("1. Drill generators (fuzz)")
+            print(f"1. Drill generators ({SEEDS} seeds each) and quiz items")
             p.goto(base + "index.html")
             p.wait_for_selector(".hero")
-            res = p.evaluate(FUZZ, 120)
+            res = p.evaluate(FUZZ, SEEDS)
             for line in res["problems"]:
                 print("     " + line)
-            check(f"all generators valid ({sum(res['counts'].values())} questions)", res["total"] == 0, f"{res['total']} problems")
+            if res["total"]:
+                print("     problems per generator:", res["per"])
+            check(f"all generators valid ({sum(res['counts'].values())} questions, {len(res['counts'])} generators)", res["total"] == 0, f"{res['total']} problems")
+            check(f"all quiz items answerable ({res['quizN']} shuffled)", res["total"] == 0)
+            check("quiz options are shuffled (correct answer not always first)", res["firstPos"] < res["quizN"] * 0.6, f"{res['firstPos']}/{res['quizN']} first")
+            print(f"     drills referenced by lessons but not built yet ({len(res['unbuilt'])}): {' '.join(sorted(res['unbuilt']))}")
 
-            print("2. Home + first lesson")
-            p.screenshot(path=os.path.join(OUT, "dojo-home.png"), full_page=False)
+            print("2. Markdown renderer and time zones")
+            u = p.evaluate(UNITS_JS)
+            check("md renders bold/italic/lists", "<b>bold</b>" in u["md"] and "<i>it</i>" in u["md"] and "<ul><li>a</li>" in u["md"] and "<ol><li>one</li>" in u["md"], u["md"])
+            check("md escapes HTML", "<script" not in u["md"] and "&lt;script&gt;" in u["md"] and "<img" not in u["inline"], u["inline"])
+            tz = u["tz"]
+            check("NY 08:30 → IST 19:00 in January (EST)", tz["jan"] == "19:00", tz["jan"])
+            check("NY 08:30 → IST 18:00 in July (EDT)", tz["jul"] == "18:00", tz["jul"])
+            check("spring DST change (8 Mar 2026): 19:00 before, 18:00 after", tz["beforeSpring"] == "19:00" and tz["afterSpring"] == "18:00", tz)
+            check("fall DST change (1 Nov 2026): 18:00 before, 19:00 after", tz["beforeFall"] == "18:00" and tz["afterFall"] == "19:00", tz)
+            check("London killzone 02:00 NY → 12:30 IST in winter", tz["london"] == "12:30", tz["london"])
+            check("US/UK DST gap week: NY 02:00 → 06:00 London on 10 Mar", tz["londonUK"] == "06:00", tz["londonUK"])
+            check("crossing midnight reports a day shift", tz["midnight"]["hm"] == "05:30" and tz["midnight"]["dayShift"] == 1, tz["midnight"])
+            check("DST detection", tz["dstJan"] is False and tz["dstJul"] is True)
+
+            print("3. First lesson: goals, sources, cards, rules, quiz, review queue")
+            p.screenshot(path=os.path.join(OUT, "pro-home.png"))
             check("continue button", p.locator("[data-testid=continue]").count() == 1)
-            check("locked lessons", p.locator(".node.is-locked").count() >= 20)
+            check("only unit 0 is open", p.locator("details.unit.is-locked").count() == n_units - 1, p.locator("details.unit.is-locked").count())
             p.click("[data-testid=continue]")
             p.wait_for_selector(".lesson-card")
-            n_cards = 0
-            while p.locator("[data-testid=lesson-next]").count():
-                if n_cards == 0:
-                    p.wait_for_selector(".ex-chart svg")
-                    p.screenshot(path=os.path.join(OUT, "dojo-lesson.png"))
+            check("intro shows goals", p.locator(".goals li").count() >= 1)
+            chips = p.locator("[data-testid=sources] .src-chip")
+            href = chips.first.get_attribute("href") if chips.count() else ""
+            check("sources strip links to YouTube at a timestamp", chips.count() >= 1 and "youtube.com/watch?v=" in href and "&t=" in href, href)
+            p.screenshot(path=os.path.join(OUT, "pro-intro.png"))
+            saw_rules = False
+            for _ in range(20):
+                if p.locator(".callout.rules").count():
+                    saw_rules = p.locator(".callout.mistakes").count() == 1
+                    p.screenshot(path=os.path.join(OUT, "pro-rules.png"))
+                if not p.locator("[data-testid=lesson-next]").count():
+                    break
                 p.click("[data-testid=lesson-next]")
-                n_cards += 1
-                if p.locator(".quiz").count():
-                    break
-            check("lesson cards then quiz", n_cards == 3 and p.locator(".quiz").count() == 1, n_cards)
-            shots = 0
-            for k in range(20):
-                if not p.locator(".quiz").count():
-                    break
-                kind = p.get_attribute(".quiz", "data-kind")
-                # answer one question wrong (k == 1) to exercise the retry queue
-                p.evaluate("(bad) => { const z = window.dojo._quiz; z.select(bad ? z.q.wrong() : z.q.solve()); }", k == 1)
-                if shots < 2 and kind in ("zone", "candle"):
-                    p.screenshot(path=os.path.join(OUT, f"dojo-q{shots}.png"))
-                p.click("[data-testid=check]")
-                if k == 1:
-                    p.screenshot(path=os.path.join(OUT, "dojo-wrong.png"))
-                elif shots < 2 and kind in ("zone", "candle"):
-                    p.screenshot(path=os.path.join(OUT, f"dojo-q{shots}-ok.png"))
-                    shots += 1
-                p.click("[data-testid=check]")
-                p.wait_for_timeout(80)
+            check("rules + common mistakes page before the quiz", saw_rules)
+            check("quiz started", p.locator(".quiz").count() == 1)
+            p.screenshot(path=os.path.join(OUT, "pro-quiz.png"))
+            p.evaluate("() => { const z = window.dojo._quiz; z.select(z.q.wrong()); }")
+            p.click("[data-testid=check]")
+            check("wrong answer shows a source chip", p.locator(".q-feedback .src-chip").count() == 1)
+            p.screenshot(path=os.path.join(OUT, "pro-wrong.png"))
+            p.click("[data-testid=check]")
+            answer_all(p)
             p.wait_for_selector(".result")
-            p.wait_for_timeout(600)
-            p.screenshot(path=os.path.join(OUT, "dojo-result.png"))
-            st = p.evaluate("() => { const P = window.dojo.P; return { xp: P.totalXp(), stars: P.get().lessons.candles?.stars, badges: Object.keys(P.get().badges) } }")
-            check("lesson finished with 2 stars (one mistake)", st["stars"] == 2, st)
-            check("XP earned", st["xp"] >= 80, st["xp"])
-            check("first badge", "first" in st["badges"], st["badges"])
+            p.screenshot(path=os.path.join(OUT, "pro-result.png"))
+            st = p.evaluate("() => { const P = window.dojo.P, s = P.get(); return { xp: P.totalXp(), lessons: s.lessons, srs: s.srs, badges: Object.keys(s.badges) } }")
+            first_id = cur["units"][0]["lessons"][0]["id"]
+            n_quiz0 = len(cur["units"][0]["lessons"][0]["quiz"])
+            check("lesson finished with 2 stars (one mistake)", st["lessons"].get(first_id, {}).get("stars") == 2, st["lessons"])
+            check(f"all {n_quiz0} quiz items entered the review queue", sum(1 for k in st["srs"] if k.startswith(f"q:{first_id}:")) == n_quiz0, list(st["srs"]))
+            missed = [c for c in st["srs"].values() if c["box"] == 1]
+            check("the missed item is in box 1, the rest in box 2", len(missed) == 1 and sum(1 for c in st["srs"].values() if c["box"] == 2) == n_quiz0 - 1, st["srs"])
+            check("first badge", "first" in st["badges"])
             p.click("[data-testid=result-continue]")
-            p.wait_for_selector(".hero")
-            check("second lesson unlocked", p.locator(".node[data-lesson=swings]:not(.is-locked)").count() == 1)
+            p.wait_for_selector(".lesson-card")
+            check("result goes on to the next lesson", p.url.endswith("#/lesson/" + cur["units"][0]["lessons"][1]["id"]), p.url)
             p.reload()
-            p.wait_for_selector(".hero")
+            p.wait_for_selector(".lesson-card")
             check("progress persists after reload", p.evaluate("() => window.dojo.P.totalXp()") == st["xp"])
 
-            print("3. Every lesson + unit test renders and completes")
+            print("4. Unit gating: finish unit 0, pass its test, unit 1 opens")
+            for l in cur["units"][0]["lessons"][1:]:
+                p.evaluate(f"() => {{ location.hash = '#/lesson/{l['id']}'; }}")
+                p.wait_for_selector(".lesson-card")
+                page_through_lesson(p)
+                answer_all(p)
+                p.wait_for_selector(".result")
+            p.evaluate("() => { location.hash = '#/'; }")
+            p.wait_for_selector(".hero")
+            u1 = cur["units"][1]
+            check("unit 1 still locked before the test", p.evaluate(f"() => window.dojo.P.lessonUnlocked('{u1['lessons'][0]['id']}')") is False)
+            check("home now points to the unit test", "unit test" in p.inner_text(".hero").lower())
+            p.click("[data-testid=continue]")
+            p.wait_for_selector(".quiz")
+            answer_all(p)
+            p.wait_for_selector(".result")
+            check("unit test passed", "passed" in p.inner_text(".result").lower(), p.inner_text(".result")[:80])
+            check("unit 1 open after passing", p.evaluate(f"() => window.dojo.P.lessonUnlocked('{u1['lessons'][0]['id']}')") is True)
+
+            print("5. Daily review pulls due cards first")
+            n_due = p.evaluate("() => { const s = window.dojo.P.get(); for (const c of Object.values(s.srs)) c.due = '2000-01-01'; return window.dojo.P.srsDue().length; }")
+            p.evaluate("() => { location.hash = '#/'; }")
+            p.wait_for_selector(".hero")
+            check("home shows due cards", f"{min(n_due, 999)} card" in p.inner_text("[data-testid=review]"), p.inner_text("[data-testid=review]"))
+            p.click("[data-testid=review]")
+            p.wait_for_selector(".quiz")
+            p.screenshot(path=os.path.join(OUT, "pro-review.png"))
+            answered = answer_all(p)
+            p.wait_for_selector(".result")
+            left = p.evaluate("() => window.dojo.P.srsDue().length")
+            check(f"review took {min(n_due, 15)} due cards and cleared them", answered == min(n_due, 15) and left == max(0, n_due - 15), f"answered {answered}, due {n_due}, left {left}")
+            check("review marked for today", p.evaluate("() => !!window.dojo.P.get().reviews[window.dojo.P.today()]"))
+
+            print("6. Every lesson + unit test renders and completes")
             p.evaluate("() => window.dojo.P.setSetting('unlockAll', true)")
-            lessons = p.evaluate("async () => (await import('./js/curriculum.js')).LESSONS.map(l => l.id)")
-            units = p.evaluate("async () => (await import('./js/curriculum.js')).UNITS.map(u => u.id)")
             done = 0
-            for route in [f"#/lesson/{x}" for x in lessons] + [f"#/test/{u}" for u in units]:
+            routes = [f"#/lesson/{l['id']}" for un in cur["units"] for l in un["lessons"]] + [f"#/test/{un['id']}" for un in cur["units"]]
+            for route in routes:
                 p.evaluate(f"() => {{ location.hash = '{route}'; }}")
-                p.wait_for_timeout(120)
-                guard = 0
-                while p.locator("[data-testid=lesson-next]").count() and guard < 8:
-                    p.click("[data-testid=lesson-next]")
-                    guard += 1
-                for _ in range(25):
-                    if not p.locator(".quiz").count():
-                        break
-                    p.evaluate("() => { const z = window.dojo._quiz; z.select(z.q.solve()); }")
-                    p.click("[data-testid=check]")
-                    p.click("[data-testid=check]")
+                p.wait_for_timeout(60)
+                if route.startswith("#/lesson/"):
+                    ex = 0
+                    while p.locator("[data-testid=lesson-next]").count() and ex < 20:
+                        if p.locator(".ex-chart svg").count() == 0 and p.locator(".example:not([hidden])").count():
+                            print("     example missing chart on", route)
+                        p.click("[data-testid=lesson-next]")
+                        ex += 1
+                answer_all(p)
                 if p.locator(".result").count():
                     done += 1
                 else:
                     print("     stuck on", route)
-            check(f"all {len(lessons)} lessons + {len(units)} tests complete", done == len(lessons) + len(units), done)
-            badges = p.evaluate("() => Object.keys(window.dojo.P.get().badges)")
-            check("graduate badge after passing all tests", "graduate" in badges, badges)
+            check(f"all {n_lessons} lessons + {n_units} tests complete", done == n_lessons + n_units, done)
+            check("graduate badge after passing every test", "graduate" in p.evaluate("() => Object.keys(window.dojo.P.get().badges)"))
 
-            print("4. Arcade: simulator, speed, survival")
+            print("7. Practice: simulator, speed, survival")
             p.evaluate("() => { location.hash = '#/sim'; }")
             p.wait_for_selector("[data-side]")
-            p.screenshot(path=os.path.join(OUT, "dojo-sim.png"))
+            p.screenshot(path=os.path.join(OUT, "pro-sim.png"))
             for rnd in range(10):
                 p.wait_for_selector("[data-side]:not([disabled])")
                 p.evaluate("() => { const s = window.dojo._sim; s.decide(s.q.setupKind === 'valid' ? s.q.trade.side : 'wait'); }")
                 p.wait_for_selector(".q-check:not([hidden])", timeout=8000)
                 if rnd == 0:
-                    p.screenshot(path=os.path.join(OUT, "dojo-sim-result.png"))
+                    p.screenshot(path=os.path.join(OUT, "pro-sim-result.png"))
                 p.click(".q-check")
             p.wait_for_selector(".result")
-            p.screenshot(path=os.path.join(OUT, "dojo-sim-summary.png"))
-            check("simulator summary", "on-model decisions" in p.inner_text(".result").lower())
-            check("10/10 on-model", "10/10" in p.inner_text(".result"))
+            check("simulator: 10/10 on-model", "10/10" in p.inner_text(".result"))
             p.evaluate("() => { location.hash = '#/survival'; }")
             p.wait_for_selector(".quiz")
             for _ in range(3):
                 p.evaluate("() => { const z = window.dojo._quiz; z.select(z.q.wrong()); }")
                 p.click("[data-testid=check]")
-                if p.locator(".result").count():
-                    break
                 if p.inner_text("[data-testid=check]") == "See results":
                     p.click("[data-testid=check]")
                     break
                 p.click("[data-testid=check]")
             p.wait_for_selector(".result")
-            check("survival ends after 3 lives", True)
+            check("survival ends after 3 misses", True)
             p.evaluate("() => { location.hash = '#/speed'; }")
             p.wait_for_selector(".quiz")
             p.evaluate("() => { const z = window.dojo._quiz; z.select(z.q.solve()); }")
             p.click("[data-testid=check]")
             p.wait_for_timeout(700)
             check("speed mode auto-advances", p.locator(".quiz .q-check[disabled]").count() == 1)
-            p.evaluate("() => { location.hash = '#/sheet'; }")
-            p.wait_for_selector(".sheet")
-            fvg_item = p.locator(".sheet-item[data-concept=fvg]")
-            fvg_item.locator("summary").click()
-            fvg_item.locator("[data-ex]").click()
-            check("cheat sheet example renders", p.locator(".sheet-chart svg").count() >= 1)
-            p.evaluate("() => { location.hash = '#/me'; }")
-            p.wait_for_selector(".badges")
-            p.screenshot(path=os.path.join(OUT, "dojo-profile.png"), full_page=True)
-            check("profile shows the move-progress panel", "copy my code" in p.inner_text(".transfer").lower())
 
-            print("5. Move progress to another device with a code")
+            print("8. Reference: cheat sheet, glossary, episodes")
+            p.evaluate("() => { location.hash = '#/ref/sheet'; }")
+            p.wait_for_selector(".sheet-item")
+            check(f"cheat sheet lists all {n_lessons} lessons' rules", p.locator(".sheet-item").count() == n_lessons)
+            p.fill("[data-search]", "candle 1")
+            check("cheat sheet search filters", 0 < p.locator(".sheet-item:not([hidden])").count() < n_lessons)
+            p.evaluate("() => { location.hash = '#/ref/glossary'; }")
+            p.wait_for_selector(".g-item")
+            n_terms = len(json.load(open(os.path.join(ROOT, "content", "glossary.json"), encoding="utf-8")))
+            check(f"glossary shows {n_terms} terms", p.locator(".g-item").count() == n_terms)
+            p.evaluate("() => { location.hash = '#/ref/episodes'; }")
+            p.wait_for_selector(".ep")
+            check("episode guide lists 41 episodes", p.locator(".ep").count() == 41)
+            p.screenshot(path=os.path.join(OUT, "pro-episodes.png"))
+            p.evaluate("() => { location.hash = '#/me'; }")
+            p.wait_for_selector(".srs-boxes")
+            p.screenshot(path=os.path.join(OUT, "pro-profile.png"), full_page=True)
+
+            print("9. Move progress with a code; migrate the original app's v1 progress")
             p.click("[data-testid=export]")
             code = p.input_value("[data-testid=code-box]")
             xp_a = p.evaluate("() => window.dojo.P.totalXp()")
-            check("export code made", code.startswith("DOJO1:") and len(code) > 100)
+            check("export code made", code.startswith("DOJO2:") and len(code) > 100)
             ctx2 = b.new_context(service_workers="block", viewport={"width": 1280, "height": 860})
+            ctx2.add_init_script(f"if (!sessionStorage.getItem('seeded')) {{ localStorage.setItem('chartdojo.v1', {json.dumps(json.dumps(V1_STATE))}); sessionStorage.setItem('seeded', '1'); }}")
             p2 = ctx2.new_page()
             p2.on("pageerror", lambda e: errors.append(f"PAGE ERROR (device 2) {e}"))
             p2.goto(base + "index.html")
             p2.wait_for_selector(".hero")
-            p2.screenshot(path=os.path.join(OUT, "dojo-desktop-new.png"))
-            # device 2 earns a little on its own first
-            p2.evaluate("() => window.dojo.P.addXp(7)")
+            m = p2.evaluate("() => { const P = window.dojo.P, s = P.get(); return { v: s.v, xp: P.totalXp(), mss: P.mastery('mss'), fvg: P.mastery('fvg'), lessons: Object.keys(s.lessons).length, badges: Object.keys(s.badges), goal: s.settings.goal, from: s.migratedFrom, v1kept: !!localStorage.getItem('chartdojo.v1') } }")
+            check("v1 progress migrated: XP, settings, badges kept", m["v"] == 2 and m["xp"] == 160 and m["goal"] == 100 and "speed15" in m["badges"] and m["from"] == 1, m)
+            check("v1 CHoCH + BOS mastery folded into MSS; lessons start fresh", m["mss"]["r"] == 7 and m["mss"]["w"] == 3 and m["fvg"]["r"] == 9 and m["lessons"] == 0, m)
+            check("v1 save left untouched", m["v1kept"])
+            p2.screenshot(path=os.path.join(OUT, "pro-desktop-home.png"))
             p2.evaluate("() => { location.hash = '#/me'; }")
             p2.wait_for_selector(".transfer")
             p2.click("[data-testid=import]")
             p2.fill("[data-testid=code-box]", "garbage")
             p2.click("[data-testid=apply-code]")
-            check("bad code rejected", p2.evaluate("() => window.dojo.P.totalXp()") == 7)
+            check("bad code rejected", p2.evaluate("() => window.dojo.P.totalXp()") == 160)
             p2.click("[data-testid=import]")
             p2.fill("[data-testid=code-box]", code)
             p2.click("[data-testid=apply-code]")
             p2.wait_for_timeout(300)
-            check("progress combined on device 2", p2.evaluate("() => window.dojo.P.totalXp()") == xp_a + 7, p2.evaluate("() => window.dojo.P.totalXp()"))
-            check("lessons + badges came across", p2.evaluate("() => Object.keys(window.dojo.P.get().lessons).length") >= 21 and p2.evaluate("() => !!window.dojo.P.get().badges.graduate"))
-            p2.evaluate("() => { location.hash = '#/'; }")
-            p2.wait_for_selector(".hero")
-            p2.screenshot(path=os.path.join(OUT, "dojo-desktop-home.png"))
+            check("progress combined on device 2", p2.evaluate("() => window.dojo.P.totalXp()") == xp_a + 160, p2.evaluate("() => window.dojo.P.totalXp()"))
+            check("lessons, tests and review cards came across", p2.evaluate(f"() => {{ const s = window.dojo.P.get(); return Object.keys(s.lessons).length === {n_lessons} && Object.keys(s.srs).length > 50 && window.dojo.P.testPassed('{cur['units'][-1]['id']}'); }}"))
+            v1code = "DOJO1:" + __import__("base64").b64encode(json.dumps(dict(V1_STATE, xp={"dev3": {"2026-11-01": 33}})).encode()).decode()
+            p2.click("[data-testid=import]")
+            p2.fill("[data-testid=code-box]", v1code)
+            p2.click("[data-testid=apply-code]")
+            p2.wait_for_timeout(200)
+            check("an old DOJO1 code still imports", p2.evaluate("() => window.dojo.P.totalXp()") == xp_a + 160 + 33)
             ctx2.close()
 
             ctx.close()

@@ -1,0 +1,447 @@
+{
+ "id": "u10",
+ "title": "Targets & trade management",
+ "sub": "Where to get out, how to scale, when to move the stop",
+ "color": "#f97316",
+ "lessons": [
+  {
+   "id": "targets",
+   "title": "Low-hanging fruit",
+   "icon": "🍎",
+   "concept": "targets",
+   "src": [
+    "2@48",
+    "3@19",
+    "3@20",
+    "6@38",
+    "19@83"
+   ],
+   "goals": [
+    "Pick realistic first targets"
+   ],
+   "cards": [
+    {
+     "h": "Nearest opposing liquidity",
+     "md": "For a short, the first objective is the **closest** sensible target: a short-term low (sell stops), an FVG in discount, below 50% of the range. Don't aim for the lowest low of the move — sometimes the market denies it."
+    },
+    {
+     "h": "Scaling targets",
+     "md": "Common ladder: **1)** internal FVG/50% → **2)** sell stops below short-term lows → **3)** external draw (relative equal lows, previous day's low, daily FVG). Take partials along the way.",
+     "ex": {
+      "d": "targetLadderMC"
+     }
+    },
+    {
+     "h": "First objective inside a gap",
+     "md": "When the target is an opposing FVG, the **near edge** of that gap is the first objective; reaching for its far edge is something you grow into."
+    }
+   ],
+   "rules": [
+    "First target = nearest opposing liquidity",
+    "Near edge of an opposing FVG first"
+   ],
+   "mistakes": [
+    "Holding everything for the furthest target"
+   ],
+   "drills": [
+    {
+     "d": "targetLadderMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Your short's first target should be…",
+     "o": [
+      "The nearest sensible opposing liquidity",
+      "The year's low",
+      "Wherever breakeven is"
+     ],
+     "a": 0,
+     "why": "Low-hanging fruit: get the closest target and let the market go further without you.",
+     "src": "2@48"
+    },
+    {
+     "q": "Targeting an opposing FVG while short, which edge is the first objective?",
+     "o": [
+      "The near edge (its high)",
+      "The far edge (its low)",
+      "Its middle only"
+     ],
+     "a": 0,
+     "why": "The candle low that marks the high end of the gap was the first objective inside it.",
+     "src": "3@19"
+    }
+   ]
+  },
+  {
+   "id": "fluff",
+   "title": "Don't demand the exact level",
+   "icon": "🪶",
+   "concept": "targets",
+   "src": [
+    "17@20",
+    "17@21",
+    "22@36",
+    "37@01"
+   ],
+   "goals": [
+    "Set exits slightly before the level"
+   ],
+   "cards": [
+    {
+     "h": "Fluff the exit",
+     "md": "If you expect a level, set your exit **slightly before it**. FX: **3–5 pips** (new traders: 10), because brokers can widen spreads. Futures: exit just **above** a downside target (or below an upside one) so shallow runs still fill you."
+    },
+    {
+     "h": "Overzealous limits",
+     "md": "ICT admits many great exits escaped him because his limit was 'too perfect'. A slightly worse exit that fills beats a perfect one that doesn't."
+    }
+   ],
+   "rules": [
+    "FX: 3–5 pips early (10 for beginners)",
+    "Futures: a little before the level"
+   ],
+   "mistakes": [
+    "Placing the take-profit exactly on the level"
+   ],
+   "drills": [
+    {
+     "d": "fluffMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "You're short EURUSD expecting 1.0900. Where's a sensible take-profit?",
+     "o": [
+      "Around 1.0905 (a few pips early)",
+      "Exactly 1.0900",
+      "1.0890"
+     ],
+     "a": 0,
+     "why": "Fluff exits by 3–5 pips (10 if new) to allow for spread.",
+     "src": "17@21"
+    }
+   ]
+  },
+  {
+   "id": "projections",
+   "title": "Standard-deviation projections",
+   "icon": "📏",
+   "concept": "targets",
+   "src": [
+    "8@08",
+    "12@33",
+    "16@10",
+    "16@13",
+    "22@51"
+   ],
+   "goals": [
+    "Project targets when there's no obvious liquidity"
+   ],
+   "cards": [
+    {
+     "h": "When the chart runs out of levels",
+     "md": "In an expansion with no old high/low nearby, project the swing. Anchor on the swing that **started** the move (e.g., the intermediate-term high down to the long-term low, bodies to bodies), then use **−1, −1.5, −2** (and further) standard deviations."
+    },
+    {
+     "h": "Precision needs narrative",
+     "md": "In Ep 16 a body-anchored projection hit the ES daily low to the tick — just below a daily order block and below relative equal lows. Precision only matters when it lines up with liquidity and a PD array.",
+     "ex": {
+      "d": "projectionMC"
+     }
+    }
+   ],
+   "rules": [
+    "Projections are generic targets; confirm with liquidity/arrays"
+   ],
+   "mistakes": [
+    "Drawing many fibs until one 'hits'"
+   ],
+   "drills": [
+    {
+     "d": "projectionMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When are standard-deviation projections most useful?",
+     "o": [
+      "When price is expanding and there's no obvious old high/low to target",
+      "Always, instead of liquidity",
+      "Never"
+     ],
+     "a": 0,
+     "why": "In Ep 8 he used −1 SD when there was no old high nearby.",
+     "src": "8@08"
+    },
+    {
+     "q": "What makes a projection level meaningful?",
+     "o": [
+      "It lines up with liquidity and a PD array in the narrative",
+      "It's a round number",
+      "It's the −4 level"
+     ],
+     "a": 0,
+     "why": "Precision is only beneficial with the other narrative incorporated.",
+     "src": "16@12"
+    }
+   ]
+  },
+  {
+   "id": "partials",
+   "title": "Partials: fund the trade",
+   "icon": "💰",
+   "concept": "management",
+   "src": [
+    "14@03",
+    "16@23",
+    "16@24",
+    "40@14",
+    "39@64",
+    "26@06"
+   ],
+   "goals": [
+    "Use partials to reduce risk and stress"
+   ],
+   "cards": [
+    {
+     "h": "Pay the trader",
+     "md": "Take part of the position off at the first objective. That **funds** the trade: you can move the stop to around breakeven and let the rest work, even through lunch on a resting limit."
+    },
+    {
+     "h": "Why it matters",
+     "md": "If price reverses to your entry after the first target, the partial has already paid you. It also quenches the urge to choke the trade with a tight trailing stop."
+    },
+    {
+     "h": "Partial before the stop",
+     "md": "If the trade starts to fail (e.g., order flow breaks), taking some off before the stop is hit is fine — it's not panic, it's management. The stop is still paid to do its job.",
+     "ex": {
+      "d": "partialsMC"
+     }
+    }
+   ],
+   "rules": [
+    "Partial at first objective → stop near breakeven"
+   ],
+   "mistakes": [
+    "All-or-nothing exits"
+   ],
+   "drills": [
+    {
+     "d": "partialsMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why take a partial at the first target?",
+     "o": [
+      "It funds the position so you can reduce risk on the rest",
+      "Brokers require it",
+      "It increases leverage"
+     ],
+     "a": 0,
+     "why": "Taking one off funds the trade; move the stop to breakeven and see what the range yields.",
+     "src": "16@23"
+    }
+   ]
+  },
+  {
+   "id": "stop-management",
+   "title": "Moving the stop",
+   "icon": "🪜",
+   "concept": "management",
+   "src": [
+    "6@41",
+    "13@24",
+    "13@26",
+    "25@44",
+    "41@46",
+    "41@48"
+   ],
+   "goals": [
+    "Apply the 50%/75% rule",
+    "Avoid strangling the trade"
+   ],
+   "cards": [
+    {
+     "h": "The 50% / 75% rule",
+     "md": "Range = entry → target.\n- When price has moved **50%** of that range in your favour → **trim the stop by 25%** of its original distance.\n- At **75%** of the range → **stop to breakeven**.\nNo jamming to breakeven early.",
+     "ex": {
+      "d": "stopRuleCalc"
+     }
+    },
+    {
+     "h": "Structure-based trailing",
+     "md": "Don't trail until a **significant** swing (e.g., an intermediate-term low) is taken in your favour. Then trail behind the latest supporting candles/swing — **never inside** the current retracement zone, or you'll be stopped right before the move."
+    },
+    {
+     "h": "What to watch instead of P&L",
+     "md": "Is order flow intact (down-close candles supporting a long)? Are short-term lows being run with energy and re-accumulated in FVGs? If yes, you're on side — hold."
+    }
+   ],
+   "rules": [
+    "50% of range → trim stop 25%",
+    "75% of range → breakeven",
+    "Trail only after significant structure is taken"
+   ],
+   "mistakes": [
+    "Breakeven after 5 ticks",
+    "Trailing inside the retracement"
+   ],
+   "drills": [
+    {
+     "d": "stopRuleCalc",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Entry 100, target 120, stop 92 (long). Price reaches 110. Per the rule, the stop moves to…",
+     "o": [
+      "94",
+      "100",
+      "92"
+     ],
+     "a": 0,
+     "why": "110 is 50% of the range → trim the 8-point stop distance by 25% (2 points): 92 → 94.",
+     "src": "41@46"
+    },
+    {
+     "q": "Same trade: price reaches 115. The stop goes to…",
+     "o": [
+      "100 (breakeven)",
+      "94",
+      "110"
+     ],
+     "a": 0,
+     "why": "At 75% of the expected range, the stop goes to breakeven.",
+     "src": "41@46"
+    },
+    {
+     "q": "When does ICT allow trailing beyond the first stop on a short?",
+     "o": [
+      "After a significant (intermediate-term) low is taken",
+      "After 2 ticks of profit",
+      "Never"
+     ],
+     "a": 0,
+     "why": "Don't roll the stop until a significant intermediate-term low is taken out.",
+     "src": "6@41"
+    }
+   ]
+  },
+  {
+   "id": "pyramiding",
+   "title": "Pyramiding: biggest first",
+   "icon": "🔺",
+   "concept": "management",
+   "src": [
+    "13@33",
+    "13@34",
+    "16@49",
+    "22@36",
+    "26@04"
+   ],
+   "goals": [
+    "Add to winners safely"
+   ],
+   "cards": [
+    {
+     "h": "Stable pyramid",
+     "md": "Put on your **largest** size at the first, best entry. Add **smaller** amounts on later valid setups in the same direction (e.g., 3 → 2 → 1). The early equity supports the later adds."
+    },
+    {
+     "h": "Inverted pyramid",
+     "md": "Adding bigger and bigger (1 → 2 → 4 → 8) balances the whole trade on its newest, worst-priced entries. ICT roasted accounts doing that.",
+     "ex": {
+      "d": "pyramidMC"
+     }
+    },
+    {
+     "h": "One trade",
+     "md": "Treat the scaled entries as **one trade** with one plan and one target."
+    }
+   ],
+   "rules": [
+    "Largest first, smaller adds",
+    "Only add on new valid setups"
+   ],
+   "mistakes": [
+    "Adding larger size as price moves away"
+   ],
+   "drills": [
+    {
+     "d": "pyramidMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which scaling sequence is a stable pyramid?",
+     "o": [
+      "3, then 2, then 1",
+      "1, then 2, then 3",
+      "1, 2, 4, 8"
+     ],
+     "a": 0,
+     "why": "Biggest position first, then smaller; the reverse is an unstable inverted pyramid.",
+     "src": "13@33"
+    }
+   ]
+  },
+  {
+   "id": "holding",
+   "title": "How long to hold",
+   "icon": "⌛",
+   "concept": "management",
+   "src": [
+    "21@23",
+    "21@24",
+    "40@17",
+    "36@08"
+   ],
+   "goals": [
+    "Avoid exposure you don't need"
+   ],
+   "cards": [
+    {
+     "h": "In and out the same session",
+     "md": "In 2022 conditions ICT held index trades about **90 minutes to 2 hours** at most, with no overnight or weekend holds. If you'll be away from the screen, close the position."
+    },
+    {
+     "h": "FX: London close",
+     "md": "In directional FX trades, have ~80% off between **10 and 11 AM NY**."
+    },
+    {
+     "h": "Week satisfied? Stop",
+     "md": "Once the week's objective is met (often by Wednesday), sit on your hands."
+    }
+   ],
+   "rules": [
+    "Close before you leave the screen",
+    "No overnight/weekend in volatile conditions"
+   ],
+   "mistakes": [
+    "Leaving a position unattended"
+   ],
+   "drills": [],
+   "quiz": [
+    {
+     "q": "You must leave the screen mid-trade. ICT's advice?",
+     "o": [
+      "Close the position completely",
+      "Widen the stop and hope",
+      "Remove the stop"
+     ],
+     "a": 0,
+     "why": "If you're not going to be in front of the charts, simply close the entire position.",
+     "src": "21@22"
+    }
+   ]
+  }
+ ]
+}

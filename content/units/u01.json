@@ -1,0 +1,470 @@
+{
+ "id": "u01",
+ "title": "Reading price structure",
+ "sub": "Candles, swings, the swing hierarchy, MSS and displacement",
+ "color": "#0ea5e9",
+ "lessons": [
+  {
+   "id": "candles",
+   "title": "Candles: bodies, wicks and timeframes",
+   "icon": "🕯️",
+   "concept": "candles",
+   "src": [
+    "10@10",
+    "19@11",
+    "22@09",
+    "12@21"
+   ],
+   "goals": [
+    "Read open/high/low/close",
+    "Know why bodies matter more than wicks in this model"
+   ],
+   "cards": [
+    {
+     "h": "Open, high, low, close",
+     "md": "Each candle records four prices for one interval. **Up-close** (bullish) candles close above their open; **down-close** (bearish) candles close below it. The model leans heavily on *which* candles are up-close or down-close — that's how order blocks are found later.",
+     "ex": {
+      "d": "candleAnatomy"
+     }
+    },
+    {
+     "h": "Bodies carry the story",
+     "md": "When price reacts to a level, ICT looks at whether the **candle bodies** respect it. Wicks often poke through a gap or level and snap back — that's normal, especially in volatile markets. Bodies holding inside a zone is the signature of the algorithm respecting it."
+    },
+    {
+     "h": "Higher timeframe sets direction",
+     "md": "The daily chart is where institutions work and where the draw on liquidity is usually found. Lower timeframes (15m down to 1m) are for timing entries. Lower-timeframe swings are subordinate to the higher timeframe."
+    }
+   ],
+   "rules": [
+    "Judge respect of a level by candle bodies",
+    "Bias from the daily, timing from 15m→1m"
+   ],
+   "mistakes": [
+    "Invalidating a zone because a wick poked through it"
+   ],
+   "drills": [
+    {
+     "d": "candleAnatomy",
+     "w": 2
+    },
+    {
+     "d": "bodyRespect",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price trades into a fair value gap; wicks poke above it but every body closes inside. What does that tell you?",
+     "o": [
+      "The gap is being respected — bodies matter more than wicks",
+      "The gap is invalid because a wick went through",
+      "Nothing — candles are random"
+     ],
+     "a": 0,
+     "why": "ICT repeatedly points to bodies holding inside an imbalance while wicks reach for liquidity — that's permissible price action.",
+     "src": "22@09"
+    },
+    {
+     "q": "Which timeframe holds the bulk of the volume and sets bias?",
+     "o": [
+      "The daily chart",
+      "The 1-minute chart",
+      "Whichever chart looks cleanest"
+     ],
+     "a": 0,
+     "why": "He says the daily chart has the bulk of the volume and is what institutions and banks work off.",
+     "src": "12@21"
+    },
+    {
+     "q": "A down-close candle is one that…",
+     "o": [
+      "Closes below its open",
+      "Has a long lower wick",
+      "Closes below the previous candle's low"
+     ],
+     "a": 0,
+     "why": "Up-close/down-close is purely about close vs open of that same candle.",
+     "src": "13@15"
+    }
+   ]
+  },
+  {
+   "id": "swings",
+   "title": "Swing highs and swing lows (3 candles)",
+   "icon": "〰️",
+   "concept": "swings",
+   "src": [
+    "5@14",
+    "10@18",
+    "16@01",
+    "40@04"
+   ],
+   "goals": [
+    "Identify 3-candle swing points",
+    "Know why stops rest beyond them"
+   ],
+   "cards": [
+    {
+     "h": "Three candles, not five",
+     "md": "A **swing high** is a candle whose high is higher than the candle immediately left and immediately right. A **swing low** is the mirror. Candle colour doesn't matter.\n\nICT is explicit: you don't need a 5-bar fractal — by the time it confirms, you've missed the move.",
+     "ex": {
+      "d": "swingTap",
+      "args": {
+       "type": "H"
+      }
+     }
+    },
+    {
+     "h": "Swings are where stops live",
+     "md": "Above swing highs rest **buy stops** (shorts' protective stops and breakout buy orders). Below swing lows rest **sell stops**. That resting liquidity is what the market reaches for."
+    },
+    {
+     "h": "The first swing to the left",
+     "md": "At key times (8:30 AM, 1:30 PM) you look to the left for the **first obvious swing high and swing low** on the 15-minute chart. Those two levels frame the session's stop hunt."
+    }
+   ],
+   "rules": [
+    "Swing = 3 candles",
+    "Buy stops above swing highs, sell stops below swing lows"
+   ],
+   "mistakes": [
+    "Waiting for 5-candle fractals",
+    "Thinking candle colour matters for a swing"
+   ],
+   "drills": [
+    {
+     "d": "swingTap",
+     "args": {
+      "type": "H"
+     },
+     "w": 2
+    },
+    {
+     "d": "swingTap",
+     "args": {
+      "type": "L"
+     },
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many candles define an ICT swing high?",
+     "o": [
+      "Three: a high with a lower high on each side",
+      "Five, like a Williams fractal",
+      "Any candle with a long upper wick"
+     ],
+     "a": 0,
+     "why": "ICT: a swing is three candles; waiting for five means you've missed the boat.",
+     "src": "10@18"
+    },
+    {
+     "q": "Does the colour of the three candles matter for a swing?",
+     "o": [
+      "No — only the highs (or lows) matter",
+      "Yes — the middle candle must be bullish",
+      "Yes — all three must be the same colour"
+     ],
+     "a": 0,
+     "why": "He says it does not matter if the candles are up or down closes.",
+     "src": "5@14"
+    },
+    {
+     "q": "What usually rests just below a swing low?",
+     "o": [
+      "Sell stops (sell-side liquidity)",
+      "Buy stops",
+      "Nothing of interest"
+     ],
+     "a": 0,
+     "why": "Long traders protect positions below lows; those sell stops are sell-side liquidity.",
+     "src": "2@20"
+    }
+   ]
+  },
+  {
+   "id": "swing-hierarchy",
+   "title": "Short-, intermediate- and long-term swings",
+   "icon": "🪜",
+   "concept": "hierarchy",
+   "src": [
+    "11@10",
+    "11@14",
+    "12@13",
+    "12@23",
+    "12@40"
+   ],
+   "goals": [
+    "Classify STH/ITH/LTH",
+    "Use an intermediate-term high to invalidate or confirm an idea"
+   ],
+   "cards": [
+    {
+     "h": "Nesting swings",
+     "md": "- **Short-term high (STH)**: any 3-candle swing high.\n- **Intermediate-term high (ITH)**: a short-term high with *lower* short-term highs on both sides.\n- **Long-term high (LTH)**: an intermediate-term high with lower intermediate-term highs on both sides.\n\nOld-school chartists marked these with one, two and three circles. Lows mirror this.",
+     "ex": {
+      "d": "hierarchyTap"
+     }
+    },
+    {
+     "h": "The rebalance shortcut",
+     "md": "ICT adds a second way to spot an intermediate-term swing: **the swing that forms when price rebalances a fair value gap** is immediately an intermediate-term high (or low). In a bearish market that high should **not** be traded through."
+    },
+    {
+     "h": "Extreme weakness",
+     "md": "If a rebalance high is **not even higher** than the short-term highs around it, the market is showing extreme weakness — anticipate failure and a break lower. If that intermediate-term high *is* broken, your bearish idea is wrong: step aside."
+    },
+    {
+     "h": "Significant breaks",
+     "md": "Breaking a short-term low is minor. Breaking an **intermediate-term low** is a significant break in structure — that's when you start projecting targets lower."
+    }
+   ],
+   "rules": [
+    "ITH = STH with lower STHs both sides, or the high formed on an FVG rebalance",
+    "A violated ITH cancels the idea"
+   ],
+   "mistakes": [
+    "Reading structure as only 'higher highs/lower lows'",
+    "Forcing a trade after the key ITH is broken"
+   ],
+   "drills": [
+    {
+     "d": "hierarchyTap",
+     "w": 3
+    },
+    {
+     "d": "hierarchyMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "An intermediate-term high is…",
+     "o": [
+      "A short-term high with a lower short-term high on each side",
+      "Any high on the 1-hour chart",
+      "The highest high of the week"
+     ],
+     "a": 0,
+     "why": "This nesting idea comes from Larry Williams' market structure and is how ICT classifies swings.",
+     "src": "11@12"
+    },
+    {
+     "q": "Price rebalances a bearish fair value gap and turns down. How does ICT classify that turning high?",
+     "o": [
+      "As an intermediate-term high that shouldn't be violated if bearish",
+      "As a long-term high automatically",
+      "As noise"
+     ],
+     "a": 0,
+     "why": "Every rebalance of an imbalance creates an intermediate-term swing in his framework.",
+     "src": "12@13"
+    },
+    {
+     "q": "Your short is based on a rebalance high. Price trades above it. What now?",
+     "o": [
+      "The idea is likely wrong — step aside and wait",
+      "Add to the short",
+      "Move the stop higher"
+     ],
+     "a": 0,
+     "why": "If that intermediate-term high is broken, your trade idea is probably flawed; don't force it.",
+     "src": "12@42"
+    },
+    {
+     "q": "Which break is the more significant shift in structure?",
+     "o": [
+      "Breaking an intermediate-term low",
+      "Breaking any short-term low",
+      "Breaking the previous candle's low"
+     ],
+     "a": 0,
+     "why": "ICT calls a break of an intermediate-term low a significant break in market structure.",
+     "src": "12@31"
+    }
+   ]
+  },
+  {
+   "id": "mss",
+   "title": "Market structure shift (MSS)",
+   "icon": "🔀",
+   "concept": "mss",
+   "src": [
+    "3@02",
+    "3@05",
+    "3@13",
+    "6@18",
+    "6@20"
+   ],
+   "goals": [
+    "Spot a valid MSS",
+    "Know why liquidity must be taken first"
+   ],
+   "cards": [
+    {
+     "h": "Shift, not just break",
+     "md": "ICT uses **market structure shift** for the intraday event: a likely draw in the other direction for the day. 'Break' implies a bigger, multi-day change. (Other courses call something similar CHoCH — that term isn't used in this playlist.)"
+    },
+    {
+     "h": "Liquidity first, then the break",
+     "md": "A bullish MSS: price runs **below an old low** (sell stops), then trades back **above the short-term high** that formed just before that low. The break only matters **because liquidity was taken first.**\n\nBearish is the mirror: run above an old high, then break the short-term low.",
+     "ex": {
+      "d": "mssTap"
+     }
+    },
+    {
+     "h": "Close beyond, with energy",
+     "md": "In his precise rules (Ep 6) the break should be **energetic** and preferably **close** beyond the short-term swing. A wick that pokes through and comes back isn't convincing."
+    }
+   ],
+   "rules": [
+    "No liquidity taken → no MSS",
+    "Displacement must close beyond the short-term swing"
+   ],
+   "mistakes": [
+    "Calling every broken swing an MSS",
+    "Accepting a wick-only break"
+   ],
+   "drills": [
+    {
+     "d": "mssTap",
+     "w": 3
+    },
+    {
+     "d": "mssValidMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why is breaking a short-term high significant in a bullish MSS?",
+     "o": [
+      "Only because sell-side liquidity was taken just before",
+      "Because any break is bullish",
+      "Because it shows buying pressure"
+     ],
+     "a": 0,
+     "why": "ICT: the break is significant only on the basis that liquidity was taken out first.",
+     "src": "3@10"
+    },
+    {
+     "q": "A bearish MSS needs price to…",
+     "o": [
+      "Run above an old high, then break the short-term low with energy",
+      "Make one red candle",
+      "Touch a trendline"
+     ],
+     "a": 0,
+     "why": "Run buy stops, then displace below the short-term low.",
+     "src": "6@20"
+    },
+    {
+     "q": "Price runs a high, then only wicks below the short-term low and closes back above. Valid MSS?",
+     "o": [
+      "Not convincing — he wants an energetic move that closes beyond",
+      "Yes, any trade through counts",
+      "Yes, wicks are what matter"
+     ],
+     "a": 0,
+     "why": "A wick through and back isn't convincing; he prefers displacement that closes below.",
+     "src": "6@19"
+    },
+    {
+     "q": "Which term does this playlist use for the intraday structural change?",
+     "o": [
+      "Market structure shift (MSS)",
+      "Change of character (CHoCH)",
+      "Wyckoff spring"
+     ],
+     "a": 0,
+     "why": "ICT chose 'shift' for intraday and reserves 'break' for more context; CHoCH isn't used here.",
+     "src": "3@03"
+    }
+   ]
+  },
+  {
+   "id": "displacement",
+   "title": "Displacement",
+   "icon": "🐘",
+   "concept": "displacement",
+   "src": [
+    "5@18",
+    "6@19",
+    "6@21",
+    "20@14",
+    "24@23"
+   ],
+   "goals": [
+    "Tell displacement from a lazy move",
+    "Know where the entry gap forms"
+   ],
+   "cards": [
+    {
+     "h": "An elephant in a kiddie pool",
+     "md": "Drop an elephant into a children's pool and the water is *obviously* displaced. That's the move you want after a liquidity run: fast, big-bodied, one-sided candles. A lethargic drift doesn't qualify.",
+     "ex": {
+      "d": "dispZones"
+     }
+    },
+    {
+     "h": "The displacement leg",
+     "md": "From the **displacement high** (the high that ran liquidity) to the **displacement low** (where the short-term low was broken), that range is the displacement leg. **The entry fair value gap must form inside it.**"
+    },
+    {
+     "h": "It must move away",
+     "md": "After the gap forms, price should actually leave it. If the very next candle just sits at the gap, it hasn't shown intent yet — wait."
+    }
+   ],
+   "rules": [
+    "No displacement → no trade",
+    "Hunt the FVG only inside the displacement leg"
+   ],
+   "mistakes": [
+    "Trading a slow grind as if it were displacement"
+   ],
+   "drills": [
+    {
+     "d": "dispZones",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "ICT's analogy for displacement is…",
+     "o": [
+      "An elephant falling into a kiddie pool",
+      "A paint roller",
+      "A bus timetable"
+     ],
+     "a": 0,
+     "why": "The water is obviously displaced — the move should be just as obvious.",
+     "src": "5@18"
+    },
+    {
+     "q": "Where do you hunt for the entry fair value gap?",
+     "o": [
+      "Inside the displacement leg, between the liquidity-run extreme and the break",
+      "Anywhere on the chart",
+      "Only above the day's high"
+     ],
+     "a": 0,
+     "why": "The range from displacement high to displacement low is exactly where the FVG will form if there is a trade.",
+     "src": "6@20"
+    },
+    {
+     "q": "Price took liquidity, then drifted slowly through a low with small overlapping candles. What do you have?",
+     "o": [
+      "No displacement — no setup yet",
+      "A strong short signal",
+      "A guaranteed reversal"
+     ],
+     "a": 0,
+     "why": "A weak, anemic move isn't displacement; wait for energy.",
+     "src": "5@20"
+    }
+   ]
+  }
+ ]
+}

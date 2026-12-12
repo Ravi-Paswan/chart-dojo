@@ -1,9 +1,10 @@
-/* Chart Dojo service worker: offline support. Network-first for everything in /learn/ (always fresh when
+/* Chart Dojo Pro service worker: offline support. Network-first for everything in /learn/ (always fresh when
  * online), falling back to the cache offline. Activates immediately; bump VERSION to refresh the precache. */
-const VERSION = '1';
+const VERSION = '2';
 const CACHE = `chartdojo-v${VERSION}`;
 const SHELL = ['./', 'index.html', 'app.css', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
-  'js/main.js', 'js/chart.js', 'js/market.js', 'js/drills.js', 'js/curriculum.js', 'js/progress.js', 'js/fx.js', 'js/mascot.js'];
+  'js/main.js', 'js/chart.js', 'js/market.js', 'js/drills.js', 'js/content.js', 'js/md.js', 'js/time.js', 'js/progress.js', 'js/fx.js', 'js/mascot.js',
+  'content/curriculum.json', 'content/episodes.json', 'content/glossary.json', 'content/time-windows.json', 'content/scenarios.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {

@@ -1,0 +1,596 @@
+{
+ "id": "u09",
+ "title": "The 2022 model",
+ "sub": "Putting it together: from bias to the order ticket",
+ "color": "#22c55e",
+ "lessons": [
+  {
+   "id": "model-steps",
+   "title": "The model, step by step",
+   "icon": "🧩",
+   "concept": "model",
+   "src": [
+    "2@45",
+    "2@48",
+    "6@17",
+    "6@22",
+    "24@33",
+    "24@35"
+   ],
+   "goals": [
+    "Run the full checklist in order"
+   ],
+   "cards": [
+    {
+     "h": "Before the session",
+     "md": "1. **Bias**: weekly expansion → daily draw on liquidity.\n2. **Map**: previous-day/session highs and lows, relative equal highs/lows, FVGs above and below.\n3. **Calendar**: is there high/medium-impact news? Which window?"
+    },
+    {
+     "h": "In the window",
+     "md": "4. **Liquidity run** against your bias (bearish → run on buy stops above a high).\n5. Immediately find the **nearest short-term low** — that's the **trigger**.\n6. Wait for **displacement** that takes out the trigger and closes beyond it (the MSS).\n7. In the displacement leg, find the **FVG** (search 5→1m). It must be in the **premium half** of the leg for a short.",
+     "ex": {
+      "d": "setupMC"
+     }
+    },
+    {
+     "h": "The order",
+     "md": "8. **Entry**: limit at the FVG's near edge (bearish: just above candle 3's high).\n9. **Stop**: above candle 1/2 of the FVG, or above the swing high if you want room (size down).\n10. **Target**: nearest opposing liquidity — internal first (FVG/short-term low in discount), external next (sell stops below the lows)."
+    },
+    {
+     "h": "If any step is missing",
+     "md": "No liquidity run, no displacement, no FVG, or the FVG in the wrong half: **no trade**. The model keeping you out of a bad day is the model working."
+    }
+   ],
+   "rules": [
+    "Liquidity → trigger → displacement → FVG in premium/discount → entry/stop/target",
+    "Missing step = no trade"
+   ],
+   "mistakes": [
+    "Entering on the liquidity run itself",
+    "Skipping the premium/discount filter"
+   ],
+   "drills": [
+    {
+     "d": "setupMC",
+     "w": 3
+    },
+    {
+     "d": "checklistOrder",
+     "w": 2
+    },
+    {
+     "d": "modelScene",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Bearish setup: price runs above relative equal highs. What do you look for next?",
+     "o": [
+      "The nearest short-term low — the trigger — to be taken with displacement",
+      "An immediate short at market",
+      "A bullish engulfing candle"
+     ],
+     "a": 0,
+     "why": "As soon as it goes above, pan back and find the nearest short-term low; until it's taken there's no setup.",
+     "src": "24@33"
+    },
+    {
+     "q": "Where must the entry FVG be for a short?",
+     "o": [
+      "Inside the displacement leg and at/above its 50%",
+      "Anywhere below the high",
+      "Below the displacement low"
+     ],
+     "a": 0,
+     "why": "Gap inside the leg, and only sell in premium of that leg.",
+     "src": "25@38"
+    },
+    {
+     "q": "The bearish limit entry in the FVG is typically placed at…",
+     "o": [
+      "Just above candle 3's high (the near edge)",
+      "Candle 1's high",
+      "The day's high"
+     ],
+     "a": 0,
+     "why": "Easiest entry: trading just above candle three's high.",
+     "src": "6@17"
+    },
+    {
+     "q": "Which target comes first under the model?",
+     "o": [
+      "The nearest opposing liquidity — low-hanging fruit",
+      "The lowest low of the year",
+      "Wherever you feel like"
+     ],
+     "a": 0,
+     "why": "Don't get fancy — take the closest target and let the market go further without you.",
+     "src": "2@48"
+    }
+   ]
+  },
+  {
+   "id": "two-strategies",
+   "title": "The two ways a setup starts",
+   "icon": "✌️",
+   "concept": "model",
+   "src": [
+    "24@36",
+    "24@37",
+    "24@38",
+    "3@13",
+    "31@03"
+   ],
+   "goals": [
+    "Use a liquidity run OR an old FVG as the trigger zone"
+   ],
+   "cards": [
+    {
+     "h": "Strategy 1: a liquidity run",
+     "md": "Price runs relative equal highs (or an old high). Then: nearest short-term low → displacement through it → FVG → short."
+    },
+    {
+     "h": "Strategy 2: an old FVG",
+     "md": "Price rallies into an **older, higher-timeframe FVG** above (bearish case). It doesn't have to fill it — anywhere inside is enough. Treat the FVG like the liquidity level: then wait for the short-term low to break with displacement and the new FVG to form.",
+     "ex": {
+      "d": "twoStrategiesMC"
+     }
+    },
+    {
+     "h": "Mirror for longs",
+     "md": "Run below relative equal lows, or drop into an old bullish FVG below; then a short-term high taken with displacement and a new bullish FVG."
+    }
+   ],
+   "rules": [
+    "Trigger zone = liquidity pool OR old FVG"
+   ],
+   "mistakes": [
+    "Requiring a full fill of the old FVG"
+   ],
+   "drills": [
+    {
+     "d": "twoStrategiesMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What are the two ways ICT says a setup starts in this model?",
+     "o": [
+      "A run on relative equal highs/lows, or price trading into an old FVG",
+      "A moving-average cross or RSI 70",
+      "Gap up or gap down"
+     ],
+     "a": 0,
+     "why": "'That's the two entry strategies for this model.'",
+     "src": "24@37"
+    },
+    {
+     "q": "Price trades into the lower half of an old bearish FVG above. Must it reach the top before you look for the setup?",
+     "o": [
+      "No — anywhere inside is fine",
+      "Yes, full fill required",
+      "Yes, it must exceed it"
+     ],
+     "a": 0,
+     "why": "It doesn't have to close it; anywhere in it is good.",
+     "src": "24@36"
+    }
+   ]
+  },
+  {
+   "id": "entries",
+   "title": "Entry options",
+   "icon": "🎟️",
+   "concept": "entry",
+   "src": [
+    "6@36",
+    "16@24",
+    "29@07",
+    "38@44",
+    "38@45",
+    "7@25",
+    "31@05"
+   ],
+   "goals": [
+    "Choose an entry technique that fits you"
+   ],
+   "cards": [
+    {
+     "h": "Low-threshold limit",
+     "md": "Limit at the FVG's near edge (+1 tick/pip). Fills most often, more points of risk, but you control money risk with size. ICT teaches this so you **stop missing trades**."
+    },
+    {
+     "h": "Close-proximity entry",
+     "md": "If you missed the exact gap, entering **very close** to it (while price hasn't run away) is acceptable. Once a target low has been taken out, you're chasing — don't."
+    },
+    {
+     "h": "Bullish entry menu (Ep 38)",
+     "md": "1. **OTE**: 62–79% of the low→high leg.\n2. **Turtle soup**: a low taken by a lower low (stop raid) + OTE.\n3. **FVG in discount**: buy at its top edge, stop below the lower low.\n4. **Buy stop above the swing high** after the gap is tagged ('buying strength' — not preferred).",
+     "ex": {
+      "d": "entryMenuMC"
+     }
+    },
+    {
+     "h": "Re-entries",
+     "md": "Missed the first? Each new short-term structure break with a new FVG offers another entry in the same direction — buses on a schedule."
+    }
+   ],
+   "rules": [
+    "Default: limit at the FVG edge",
+    "Close proximity OK; chasing after the target is taken is not"
+   ],
+   "mistakes": [
+    "Only accepting a perfect fill"
+   ],
+   "drills": [
+    {
+     "d": "entryMenuMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is 'turtle soup' in ICT's terms?",
+     "o": [
+      "A fake break of an old low (to buy) or old high (to sell)",
+      "A gap fill",
+      "A moving-average bounce"
+     ],
+     "a": 0,
+     "why": "A fake break below an old low and rally, or above an old high and drop.",
+     "src": "7@25"
+    },
+    {
+     "q": "You missed the FVG entry by a little and price hasn't reached the target. A close-proximity entry is…",
+     "o": [
+      "Acceptable",
+      "Never allowed",
+      "Only for FX"
+     ],
+     "a": 0,
+     "why": "In Ep 29 he shows getting in close to the FVG without it running away is fine.",
+     "src": "29@07"
+    },
+    {
+     "q": "Which bullish entry did ICT call 'not preferred'?",
+     "o": [
+      "A buy stop above the swing high after the FVG tag (buying strength)",
+      "OTE",
+      "FVG in discount"
+     ],
+     "a": 0,
+     "why": "He lists it but says it's not his preferred strategy.",
+     "src": "38@43"
+    }
+   ]
+  },
+  {
+   "id": "initial-stop",
+   "title": "Where the stop goes",
+   "icon": "🛑",
+   "concept": "risk",
+   "src": [
+    "6@17",
+    "22@17",
+    "25@43",
+    "25@44",
+    "21@22"
+   ],
+   "goals": [
+    "Place an initial stop by the rules"
+   ],
+   "cards": [
+    {
+     "h": "The rules",
+     "md": "**Minimum**: 1–2 ticks beyond the candle that creates the FVG (bearish: above candle 1 or 2's high).\n**Conservative**: beyond the swing high (the liquidity-run extreme).\nIf there's a second gap beyond yours, the stop must allow for a stab into it.",
+     "ex": {
+      "d": "stopPlaceMC"
+     }
+    },
+    {
+     "h": "Wide stop? Size down",
+     "md": "Volatile market → wider stop → **smaller size** (micros: MES $5/pt vs ES $50/pt). Shrinking the stop so you can trade bigger is how you get knocked out prematurely."
+    },
+    {
+     "h": "Always a hard stop",
+     "md": "'I know where I'll get out' isn't a stop. If you can't define it, you don't have a trade."
+    }
+   ],
+   "rules": [
+    "Stop beyond the FVG-forming candle (min) or swing extreme (conservative)",
+    "Size to the stop, not the other way round"
+   ],
+   "mistakes": [
+    "A mental stop",
+    "Shrinking the stop to fit a bigger size"
+   ],
+   "drills": [
+    {
+     "d": "stopPlaceMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The minimum initial stop for a bearish FVG entry goes…",
+     "o": [
+      "Just above the candle that creates the FVG",
+      "Just above the entry price",
+      "Below the entry"
+     ],
+     "a": 0,
+     "why": "Use the candle that creates the FVG — one or two ticks above it.",
+     "src": "25@43"
+    },
+    {
+     "q": "The market is very volatile and the logical stop is wide. ICT's answer?",
+     "o": [
+      "Keep the logical stop and trade smaller (e.g., micros)",
+      "Tighten the stop",
+      "Skip stops"
+     ],
+     "a": 0,
+     "why": "Use micros if you need that much stop to sleep at night.",
+     "src": "25@44"
+    }
+   ]
+  },
+  {
+   "id": "no-setup",
+   "title": "When the model doesn't form",
+   "icon": "🚫",
+   "concept": "model",
+   "src": [
+    "4@01",
+    "24@17",
+    "24@23",
+    "30@07",
+    "41@11"
+   ],
+   "goals": [
+    "Recognise and respect a no-setup day"
+   ],
+   "cards": [
+    {
+     "h": "No FVG, no trade",
+     "md": "Break lower with no FVG? Not a trade. Price traded into the zone but never displaced back through the old low? Not a trade. FVG formed without displacement through the short-term low? Not a trade."
+    },
+    {
+     "h": "The model protects you",
+     "md": "On many days price moves a lot without giving the setup — and then the *real* move comes the other way, which *does* give a setup. The rules filter out exactly the trades that would have hurt.",
+     "ex": {
+      "d": "validSetupMC"
+     }
+    },
+    {
+     "h": "No trade = no loss",
+     "md": "A day with no setup is not a losing day. Missing a move is only a loss if you let it eat at you."
+    }
+   ],
+   "rules": [
+    "Any missing element → stand aside"
+   ],
+   "mistakes": [
+    "Forcing a 'nearly' setup"
+   ],
+   "drills": [
+    {
+     "d": "validSetupMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price ran the highs and broke lower, but no FVG formed. Trade?",
+     "o": [
+      "No — no FVG, no trade",
+      "Yes, at market",
+      "Yes, with double size"
+     ],
+     "a": 0,
+     "why": "Rules are specific: without the gap it doesn't meet the criteria.",
+     "src": "4@01"
+    },
+    {
+     "q": "Price took the sell stops below an old low at 9:30, but never displaced back above it. Long?",
+     "o": [
+      "No — no displacement, so no FVG to buy",
+      "Yes, it's a sweep",
+      "Yes, buy the low"
+     ],
+     "a": 0,
+     "why": "In Ep 24 he showed exactly this: no energetic move above the low → no trade.",
+     "src": "24@23"
+    }
+   ]
+  },
+  {
+   "id": "sessions-setups",
+   "title": "Setups through the day",
+   "icon": "⏱️",
+   "concept": "model",
+   "src": [
+    "16@19",
+    "16@21",
+    "38@17",
+    "38@19",
+    "39@44",
+    "39@68"
+   ],
+   "goals": [
+    "Know the windows and how many trades"
+   ],
+   "cards": [
+    {
+     "h": "Scalp model vs day trade",
+     "md": "The YouTube model run on 1–5m charts is essentially a **scalping** model. To trade the daily range, use the **15m and 5m** with the same entry criteria and hold toward the daily draw."
+    },
+    {
+     "h": "Windows",
+     "md": "Typical windows for index futures: **8:30**, **9:30** and **1:30 PM**, plus a common setup in the **3–4 PM** last hour. The morning often offers 2–3 setups."
+    },
+    {
+     "h": "How many",
+     "md": "ICT's rule of thumb: no more than **four** trades — two AM, two PM. The simplified rule he gave his son: **one live trade in the morning** (8:30 *or* 9:30; if 8:30 loses he may try 9:30). If the morning is profitable, the afternoon is **demo only**. If the morning was missed or lost, he may trade the afternoon.",
+     "ex": {
+      "d": "sessionPlanMC"
+     }
+    }
+   ],
+   "rules": [
+    "Max ~4 trades/day; learners: one live trade per morning",
+    "Morning win → afternoon on demo"
+   ],
+   "mistakes": [
+    "Trading every window every day"
+   ],
+   "drills": [
+    {
+     "d": "sessionPlanMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Under the rule ICT gave his son, if the morning trade is profitable, the afternoon is…",
+     "o": [
+      "Demo/paper only",
+      "Double size",
+      "Mandatory to trade"
+     ],
+     "a": 0,
+     "why": "If he makes money in the morning, he paper trades the afternoon — discipline over greed.",
+     "src": "39@67"
+    },
+    {
+     "q": "Which time windows did ICT list for his son's model?",
+     "o": [
+      "8:30, 9:30 and 1:30 (plus the 3–4 PM hour)",
+      "Only 4 PM",
+      "Midnight only"
+     ],
+     "a": 0,
+     "why": "He takes him to the market at 8:30, 9:30 and the afternoon, and mentions the 3–4 PM macro.",
+     "src": "39@73"
+    }
+   ]
+  },
+  {
+   "id": "starter-model",
+   "title": "A starter model: 5 points",
+   "icon": "🌱",
+   "concept": "model",
+   "src": [
+    "39@48",
+    "39@49",
+    "39@50",
+    "39@53",
+    "39@59"
+   ],
+   "goals": [
+    "Adopt a low-threshold objective while learning"
+   ],
+   "cards": [
+    {
+     "h": "The recipe",
+     "md": "Bearish day at 8:30: price is **above the midnight open**, runs a short-term high (buy stops), then breaks a short-term low creating an **FVG**. Sell the retrace into it. Aim at the sell-side below — but **take 5 ES points and get out** while learning."
+    },
+    {
+     "h": "Why 5",
+     "md": "Five points is about the **minimum** a setup should yield — below that, commissions eat you. It's low-hanging fruit you can find even on choppy days. Later you take a partial at 5 and hold the rest for the liquidity pool."
+    },
+    {
+     "h": "The math",
+     "md": "1 ES contract × 5 points × $50 = **$250**. Once a day, five days = 25 points ≈ **$1,250/week**. Not guaranteed — but it shows why you don't need big moves.",
+     "ex": {
+      "d": "starterMathMC"
+     }
+    }
+   ],
+   "rules": [
+    "Low threshold first: 5 points (ES)",
+    "One trade, then stop"
+   ],
+   "mistakes": [
+    "Holding for 30 points before you can reliably take 5"
+   ],
+   "drills": [
+    {
+     "d": "starterMathMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does ICT pick 5 points as the minimum objective?",
+     "o": [
+      "Less than that and commissions kill you; it's easy to find",
+      "It's a Fibonacci number",
+      "The exchange requires it"
+     ],
+     "a": 0,
+     "why": "Anything less is ultra short-term scalping and commission costs will kill you.",
+     "src": "39@48"
+    },
+    {
+     "q": "One ES contract, 5 points a day, 5 days. Gross weekly?",
+     "o": [
+      "$1,250",
+      "$250",
+      "$5,000"
+     ],
+     "a": 0,
+     "why": "$50 × 5 = $250/day × 5 = $1,250.",
+     "src": "39@53"
+    }
+   ]
+  },
+  {
+   "id": "unique-model",
+   "title": "Your unique model",
+   "icon": "🧬",
+   "concept": "model",
+   "src": [
+    "16@47",
+    "16@49",
+    "23@10",
+    "25@54"
+   ],
+   "goals": [
+    "Pick one setup and specialise"
+   ],
+   "cards": [
+    {
+     "h": "One setup, many days",
+     "md": "Your unique model is **one setup** that repeats the same general idea on different days and charts. In one FOMC afternoon ICT counted eight possible entries — each could be someone's model."
+    },
+    {
+     "h": "Don't be a kid in a candy store",
+     "md": "His private students with too many tools struggled to settle on one. This simplified model exists so you can pick **one pattern, at one time, with one logic** — and submit to it."
+    }
+   ],
+   "rules": [
+    "Specialise in one repeatable setup"
+   ],
+   "mistakes": [
+    "Hopping between setups after two losses"
+   ],
+   "drills": [],
+   "quiz": [
+    {
+     "q": "What does ICT mean by your 'unique model'?",
+     "o": [
+      "One setup you recognise repeatedly across days and markets",
+      "A secret indicator",
+      "A model nobody else can use"
+     ],
+     "a": 0,
+     "why": "A setup so similar every time that it repeats the same general idea on different days.",
+     "src": "16@47"
+    }
+   ]
+  }
+ ]
+}

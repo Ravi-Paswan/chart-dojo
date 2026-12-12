@@ -1,0 +1,349 @@
+{
+ "id": "u03",
+ "title": "Imbalance: the fair value gap",
+ "sub": "The entry pattern of the 2022 model",
+ "color": "#f59e0b",
+ "lessons": [
+  {
+   "id": "fvg",
+   "title": "The fair value gap, precisely",
+   "icon": "🕳️",
+   "concept": "fvg",
+   "src": [
+    "2@17",
+    "6@11",
+    "6@12",
+    "6@16",
+    "6@22"
+   ],
+   "goals": [
+    "Draw bullish and bearish FVGs from the right candles",
+    "Explain why they get revisited"
+   ],
+   "cards": [
+    {
+     "h": "Three candles",
+     "md": "A fair value gap is a **three-candle** formation where candle 2 moves so fast that candle 1 and candle 3 **don't overlap**.\n\n- **Bearish FVG**: top = **candle 1's low**, bottom = **candle 3's high**.\n- **Bullish FVG**: bottom = **candle 1's high**, top = **candle 3's low**.\n\nCandle 2 is where the gap lives.",
+     "ex": {
+      "d": "fvgTap"
+     }
+    },
+    {
+     "h": "Why it matters: one-sided delivery",
+     "md": "In that gap, price was only offered on one side — sellers in a bearish gap, buyers in a bullish one. ICT's analogy: a **paint roller** leaves porous patches when you roll fast in one direction; you roll back over them to even out the paint. Price tends to return to rebalance the gap."
+    },
+    {
+     "h": "The best gaps follow liquidity",
+     "md": "The optimal bearish FVG forms **after a run into buy-side liquidity** and a displacement lower. You're not hunting every gap on the chart — only the one inside the displacement leg after liquidity was taken."
+    },
+    {
+     "h": "Name check",
+     "md": "You'll also hear **BISI** (buy-side imbalance, sell-side inefficiency — a bullish gap) and **SIBI** (sell-side imbalance, buy-side inefficiency) for the bearish version. In this playlist ICT mostly just says 'fair value gap'."
+    }
+   ],
+   "rules": [
+    "Bearish FVG: candle 1 low → candle 3 high",
+    "Bullish FVG: candle 1 high → candle 3 low",
+    "Only gaps inside a displacement leg after a liquidity run count for the model"
+   ],
+   "mistakes": [
+    "Using candle 2's body to define the gap",
+    "Trading every gap on the chart"
+   ],
+   "drills": [
+    {
+     "d": "fvgTap",
+     "args": {
+      "dir": "bear"
+     },
+     "w": 2
+    },
+    {
+     "d": "fvgTap",
+     "args": {
+      "dir": "bull"
+     },
+     "w": 2
+    },
+    {
+     "d": "fvgEdgesMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "For a bearish FVG, the TOP of the gap is…",
+     "o": [
+      "Candle 1's low",
+      "Candle 1's high",
+      "Candle 3's low"
+     ],
+     "a": 0,
+     "why": "Bearish: the upper end is candle one's low, the lower end is candle three's high.",
+     "src": "6@17"
+    },
+    {
+     "q": "For a bullish FVG, the BOTTOM of the gap is…",
+     "o": [
+      "Candle 1's high",
+      "Candle 3's high",
+      "Candle 2's open"
+     ],
+     "a": 0,
+     "why": "Bullish: candle one's high is the low of the gap; candle three's low is the high.",
+     "src": "6@22"
+    },
+    {
+     "q": "ICT's analogy for why gaps get revisited is…",
+     "o": [
+      "A paint roller leaving porous patches",
+      "A rubber band snapping back",
+      "A magnet losing power"
+     ],
+     "a": 0,
+     "why": "Rolling fast one way leaves pockets; you roll back to deposit paint evenly.",
+     "src": "6@13"
+    },
+    {
+     "q": "Where are the 'optimal' bearish FVGs found?",
+     "o": [
+      "After a run into buy-side liquidity",
+      "Anywhere in a downtrend",
+      "At the session open only"
+     ],
+     "a": 0,
+     "why": "He says optimal formations come after a run above an old high (buy-side).",
+     "src": "6@15"
+    }
+   ]
+  },
+  {
+   "id": "fvg-respect",
+   "title": "How price treats a gap",
+   "icon": "🧱",
+   "concept": "fvg",
+   "src": [
+    "9@25",
+    "19@11",
+    "22@09",
+    "38@05",
+    "40@14",
+    "15@03"
+   ],
+   "goals": [
+    "Know what 'respect' looks like",
+    "Know that gaps don't always fully fill"
+   ],
+   "cards": [
+    {
+     "h": "Bodies inside, wicks may poke",
+     "md": "A respected gap often shows wicks through it while **bodies stay inside**. ICT allows more 'colouring outside the lines' in volatile conditions. A wick through the far side doesn't by itself invalidate the gap."
+    },
+    {
+     "h": "Doesn't need to fill completely",
+     "md": "Unlike 'liquidity void' teachings that expect every gap to be fully filled, ICT's view: price only needs to trade **into** the gap. Where it's drawing matters more than a full rebalance."
+    },
+    {
+     "h": "Big one-sided candles",
+     "md": "A long, one-sided candle (or a gap with missing data) is a strong candidate for a revisit. The longer and more one-sided, the more likely price comes back to offer the other side."
+    }
+   ],
+   "rules": [
+    "Entry can be at the first touch of the gap",
+    "Judge by bodies, not wicks"
+   ],
+   "mistakes": [
+    "Waiting for a full fill and missing the move"
+   ],
+   "drills": [
+    {
+     "d": "bodyRespect",
+     "w": 2
+    },
+    {
+     "d": "fvgFillMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Must price fully fill an FVG before continuing?",
+     "o": [
+      "No — trading into it is enough; the draw matters more",
+      "Yes, always to the far edge",
+      "Yes, to the exact 50%"
+     ],
+     "a": 0,
+     "why": "ICT contrasts himself with 'liquidity void' teaching: he doesn't insist imbalances fully rebalance.",
+     "src": "38@05"
+    },
+    {
+     "q": "A wick pierces the far side of the gap but the body closes inside. The gap is…",
+     "o": [
+      "Still being respected",
+      "Invalidated",
+      "Converted to an order block"
+     ],
+     "a": 0,
+     "why": "He calls this permissible; the bulk of the volume stays inside.",
+     "src": "9@25"
+    }
+   ]
+  },
+  {
+   "id": "two-fvgs",
+   "title": "When there are two gaps",
+   "icon": "✌️",
+   "concept": "fvg",
+   "src": [
+    "3@41",
+    "3@44",
+    "18@44",
+    "21@22",
+    "22@26"
+   ],
+   "goals": [
+    "Apply the two-FVG rule for entries and stops"
+   ],
+   "cards": [
+    {
+     "h": "The rule",
+     "md": "If you settle on a fair value gap and there's **another small gap just beyond it** (further from your target), expect price may stab into that second one.\n\n- **Enter** on the nearer gap (don't get greedy for the far one).\n- **Place your stop** so it survives a run into the far gap.",
+     "ex": {
+      "d": "twoFvgMC"
+     }
+    },
+    {
+     "h": "For longs in a retracement",
+     "md": "Ep 3 version: with a higher gap and a lower gap below, ICT lets price trade into the **lower** gap, then enters when it comes back into the **higher** one. If price goes to the opposite area first, he nixes the trade."
+    },
+    {
+     "h": "Why",
+     "md": "Over-zealous entries at the deepest gap look great on hindsight charts but miss fills in real time. The rule trades a little precision for consistency."
+    }
+   ],
+   "rules": [
+    "Enter on the nearer gap",
+    "Stop must allow for the far gap"
+   ],
+   "mistakes": [
+    "Placing a limit only at the deepest gap",
+    "A stop that sits inside the second gap"
+   ],
+   "drills": [
+    {
+     "d": "twoFvgMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "You're short from a bearish FVG and see a second small FVG just above it. What does the rule say?",
+     "o": [
+      "Enter at the lower gap; your stop must allow a stab into the upper one",
+      "Only enter at the upper gap",
+      "Skip the trade"
+     ],
+     "a": 0,
+     "why": "If there are two, anticipate a run into the second; entry on the first, risk covers the second.",
+     "src": "21@20"
+    },
+    {
+     "q": "Why not always wait for the deeper gap?",
+     "o": [
+      "You'll often miss the fill; consistency beats occasional perfect entries",
+      "Deeper gaps never fill",
+      "The algorithm ignores deep gaps"
+     ],
+     "a": 0,
+     "why": "He warns over-zealous orders are fleeting; the rule is designed to avoid missing trades.",
+     "src": "18@43"
+    }
+   ]
+  },
+  {
+   "id": "parent-fvg",
+   "title": "Parent and child gaps (top-down)",
+   "icon": "🔭",
+   "concept": "fvg",
+   "src": [
+    "10@38",
+    "10@40",
+    "18@34",
+    "18@36",
+    "38@11"
+   ],
+   "goals": [
+    "Search timeframes in the right order",
+    "Respect the higher-timeframe gap"
+   ],
+   "cards": [
+    {
+     "h": "Search 5 → 1",
+     "md": "Once you have the displacement leg, look for the FVG on the **5m**. None? Try **4m**, then **3m**, **2m**, **1m**. **Stop at the first timeframe that shows one.** If even the 1m has no FVG inside the leg — **no trade**.",
+     "ex": {
+      "d": "topDownMC"
+     }
+    },
+    {
+     "h": "The higher one is the parent",
+     "md": "A 15m gap is the **parent**; 5m gaps inside it are children that refine the entry. Lower-timeframe imbalances don't form 'before' the higher one — the higher one frames the minimum expectation."
+    },
+    {
+     "h": "Carry the context down",
+     "md": "Shade the 15m leg and gap, then drop to the 5m. If you look at only one timeframe without carrying the higher-timeframe context, you're trading blind."
+    }
+   ],
+   "rules": [
+    "Search 5→4→3→2→1, stop at the first gap",
+    "No gap on any → no trade",
+    "HTF gap is the parent"
+   ],
+   "mistakes": [
+    "Skipping straight to 1m and finding something to trade",
+    "Ignoring the 15m frame"
+   ],
+   "drills": [
+    {
+     "d": "topDownMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "You find an FVG on the 4m in the displacement leg. Do you keep searching on 3m/2m/1m?",
+     "o": [
+      "No — stop at the first timeframe that shows one",
+      "Yes, always use the 1m",
+      "Yes, take the smallest gap"
+     ],
+     "a": 0,
+     "why": "First FVG you come to: if found on 4m you don't need to go lower.",
+     "src": "10@38"
+    },
+    {
+     "q": "No FVG on the 5, 4, 3, 2 or 1-minute inside the leg. What now?",
+     "o": [
+      "No trade",
+      "Use the 15m swing high instead",
+      "Enter at market"
+     ],
+     "a": 0,
+     "why": "If you don't have one on the 1-minute chart, you don't have a trade.",
+     "src": "10@38"
+    },
+    {
+     "q": "Which gap is the 'parent'?",
+     "o": [
+      "The higher-timeframe gap (e.g., 15m)",
+      "The smallest 1m gap",
+      "Whichever formed first on the clock"
+     ],
+     "a": 0,
+     "why": "Higher-timeframe imbalances are parent to the subordinate lower-timeframe ones.",
+     "src": "18@34"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "id": "u08",
+ "title": "Intermarket & SMT",
+ "sub": "Using related markets as the only 'indicators' you need",
+ "color": "#6366f1",
+ "lessons": [
+  {
+   "id": "tandem",
+   "title": "Indices move in tandem",
+   "icon": "🚤",
+   "concept": "smt",
+   "src": [
+    "7@19",
+    "7@21",
+    "13@10",
+    "14@03"
+   ],
+   "goals": [
+    "Use ES/NQ/YM together"
+   ],
+   "cards": [
+    {
+     "h": "All boats rise",
+     "md": "ES, NQ and YM usually move together. If ES shows a clean MSS + FVG and NQ doesn't, ICT may use ES's **timing** to enter NQ. If ES is strong while NQ lags, NQ tends to be pulled along in sympathy."
+    },
+    {
+     "h": "Watch, don't clutter",
+     "md": "He watches the other indices on separate screens rather than putting indicators on his chart. Related markets are the 'indicators' that don't hide price."
+    }
+   ],
+   "rules": [
+    "Check the sister index before entering"
+   ],
+   "mistakes": [
+    "Trading one index in isolation"
+   ],
+   "drills": [
+    {
+     "d": "tandemMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "ES shows MSS + FVG; NQ shows no FVG but is turning at the same time. What did ICT do?",
+     "o": [
+      "Used ES's timing to enter NQ",
+      "Skipped NQ forever",
+      "Shorted NQ"
+     ],
+     "a": 0,
+     "why": "He used the S&P setup as his 'indicator' for the Nasdaq long.",
+     "src": "7@21"
+    }
+   ]
+  },
+  {
+   "id": "smt",
+   "title": "SMT divergence",
+   "icon": "🪞",
+   "concept": "smt",
+   "src": [
+    "7@23",
+    "7@25",
+    "22@44",
+    "29@04",
+    "35@06",
+    "35@07",
+    "38@43"
+   ],
+   "goals": [
+    "Read SMT properly",
+    "Know when it means nothing"
+   ],
+   "cards": [
+    {
+     "h": "A crack in correlation",
+     "md": "**Bullish SMT**: at a key low, one index makes a **lower low** but its sister makes a **higher low**. The one that refused to go lower shows real accumulation; the lower low was just a stop run.\n\n**Bearish SMT**: one makes a **higher high**, the other fails — distribution.",
+     "ex": {
+      "d": "smtMC"
+     }
+    },
+    {
+     "h": "Only with a bias",
+     "md": "SMT **confirms** an idea you already had. By itself it means nothing — ICT blew accounts in the '90s trading divergences alone. Around 8:30, 9:30 and news, divergences appear and disappear; without a bias you'll chase ghosts."
+    },
+    {
+     "h": "How to plot it",
+     "md": "TradingView: add the sister contract with the compare (+) tool. Set the price source to **low** when looking for bullish SMT at lows, **high** for bearish SMT at highs."
+    },
+    {
+     "h": "Typical timing",
+     "md": "After a strong early run (before or around 7 AM), expect a deep retracement and look for SMT near the **9:30** open to set up the next leg."
+    }
+   ],
+   "rules": [
+    "SMT confirms an existing bias; never trade it alone",
+    "Compare lows for bullish, highs for bearish"
+   ],
+   "mistakes": [
+    "Trading every divergence",
+    "Comparing closes instead of highs/lows"
+   ],
+   "drills": [
+    {
+     "d": "smtMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Bullish SMT looks like…",
+     "o": [
+      "NQ makes a lower low while ES makes a higher low",
+      "Both make lower lows",
+      "Both make higher highs"
+     ],
+     "a": 0,
+     "why": "One index refuses the lower low — real accumulation.",
+     "src": "35@08"
+    },
+    {
+     "q": "Should you trade SMT divergence by itself?",
+     "o": [
+      "No — it confirms an idea you already had",
+      "Yes, it's a complete system",
+      "Only on the 1m"
+     ],
+     "a": 0,
+     "why": "By itself it doesn't mean anything; he blew accounts trading it alone in the '90s.",
+     "src": "7@26"
+    },
+    {
+     "q": "To check bullish SMT on TradingView's compare line, set the source to…",
+     "o": [
+      "Low",
+      "Close",
+      "Volume"
+     ],
+     "a": 0,
+     "why": "You're comparing lows, so plot on the low.",
+     "src": "35@07"
+    }
+   ]
+  },
+  {
+   "id": "dxy",
+   "title": "The dollar: risk-on, risk-off",
+   "icon": "💵",
+   "concept": "intermarket",
+   "src": [
+    "20@09",
+    "21@02",
+    "21@05",
+    "40@41",
+    "40@45"
+   ],
+   "goals": [
+    "Use the dollar to frame other markets"
+   ],
+   "cards": [
+    {
+     "h": "Risk-off",
+     "md": "**Dollar up = risk-off**: money flees to safety; foreign currencies and stock indices tend to fall."
+    },
+    {
+     "h": "Risk-on",
+     "md": "**Dollar down = risk-on**: stock indices and foreign currencies find it easier to rally."
+    },
+    {
+     "h": "Use the market with the news",
+     "md": "In Ep 40, USDCAD had the high-impact release. Its drop (dollar weaker) framed a risk-on morning — and the S&P rallied. Use the market that has the news driver to frame the others.",
+     "ex": {
+      "d": "riskOnMC"
+     }
+    },
+    {
+     "h": "Inverse pairs",
+     "md": "EURUSD is roughly the inverse of DXY. In Ep 20, EURUSD ran the previous week's high at the exact moment DXY reached the level ICT expected to be bought — a false breakout short in EURUSD."
+    }
+   ],
+   "rules": [
+    "Dollar up = risk-off; dollar down = risk-on"
+   ],
+   "mistakes": [
+    "Buying indices into a surging dollar without a reason"
+   ],
+   "drills": [
+    {
+     "d": "riskOnMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The dollar index is rallying strongly. Typical effect?",
+     "o": [
+      "Risk-off: indices and foreign currencies tend to fall",
+      "Risk-on: indices rally",
+      "No effect"
+     ],
+     "a": 0,
+     "why": "Dollar up is risk-off; money pours into the dollar and out of risk assets.",
+     "src": "21@02"
+    },
+    {
+     "q": "USDCAD drops on a high-impact Canadian release. What does that suggest for ES that morning?",
+     "o": [
+      "Easier to rally (risk-on)",
+      "Easier to fall",
+      "Nothing"
+     ],
+     "a": 0,
+     "why": "Lower dollar → risk-on → easier for the S&P to go higher.",
+     "src": "40@41"
+    }
+   ]
+  },
+  {
+   "id": "fx-pairs",
+   "title": "Picking the pair",
+   "icon": "🔍",
+   "concept": "intermarket",
+   "src": [
+    "8@12",
+    "17@04",
+    "40@47",
+    "40@48"
+   ],
+   "goals": [
+    "Choose the stronger/weaker pair",
+    "Use institutional price levels"
+   ],
+   "cards": [
+    {
+     "h": "Break a cross into its parts",
+     "md": "For a cross like EURJPY, check each currency (e.g., 6E euro futures vs the yen). Strong euro + weak yen = EURJPY bias up."
+    },
+    {
+     "h": "Relative strength via SMT",
+     "md": "News on EUR, but in a risk-on move GBPUSD refuses to make a lower low while EURUSD does? The one that held is the stronger buy (it'll move in sympathy). Same with AUD vs NZD."
+    },
+    {
+     "h": "Institutional price levels",
+     "md": "In FX, big figures (**.00**) and the **20, 50, 80** levels attract liquidity and commerce. They often line up with projections and old lows as targets."
+    }
+   ],
+   "rules": [
+    "Trade the pair that shows relative strength in your direction",
+    "Note 00/20/50/80 levels"
+   ],
+   "mistakes": [
+    "Picking the pair with the news without checking its correlated pair"
+   ],
+   "drills": [
+    {
+     "d": "pairPickMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Risk-on morning: EURUSD makes a lower low, GBPUSD doesn't. Which is the better buy?",
+     "o": [
+      "GBPUSD — it showed relative strength",
+      "EURUSD",
+      "Neither"
+     ],
+     "a": 0,
+     "why": "The one that fails to make a lower low is the relative strength leader.",
+     "src": "40@45"
+    },
+    {
+     "q": "Which FX price levels does ICT call institutional?",
+     "o": [
+      "00, 20, 50 and 80",
+      "13, 27, 61",
+      "Only 00"
+     ],
+     "a": 0,
+     "why": "He calls the zero, 20, 50 and 80 levels institutional price levels.",
+     "src": "17@04"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,605 @@
+{
+ "id": "u02",
+ "title": "Liquidity",
+ "sub": "Where the orders are and why price goes there",
+ "color": "#8b5cf6",
+ "lessons": [
+  {
+   "id": "bsl-ssl",
+   "title": "Buy-side and sell-side liquidity",
+   "icon": "🧲",
+   "concept": "liquidity",
+   "src": [
+    "2@14",
+    "2@17",
+    "6@02",
+    "6@05",
+    "12@36"
+   ],
+   "goals": [
+    "Name the two kinds of liquidity",
+    "Explain the draw on liquidity"
+   ],
+   "cards": [
+    {
+     "h": "Two pools",
+     "md": "**Buy-side liquidity (BSL)**: buy stops resting above old highs. **Sell-side liquidity (SSL)**: sell stops resting below old lows.\n\nThe algorithm can't see *your* stop, but it knows where stops will be — above highs, below lows, and around imbalances."
+    },
+    {
+     "h": "Draw on liquidity",
+     "md": "Think of price as a paper clip and certain levels as magnets. Price is drawing to one of **two things**: **liquidity** (stops beyond old highs/lows) or an **imbalance** (a fair value gap).\n\nBefore every chart session ask: up for buy stops or an FVG above, or down for sell stops or an FVG below?",
+     "ex": {
+      "d": "liqZones"
+     }
+    },
+    {
+     "h": "Smart money needs a counterparty",
+     "md": "To sell at a high price you need buyers at a high price. When buy stops trigger they become market buy orders — a flood of buyers that smart money sells into. That's why runs on highs often precede declines."
+    }
+   ],
+   "rules": [
+    "Price draws to liquidity or imbalance",
+    "BSL above highs, SSL below lows"
+   ],
+   "mistakes": [
+    "Treating highs as 'resistance' instead of as a pool of orders"
+   ],
+   "drills": [
+    {
+     "d": "liqZones",
+     "args": {
+      "side": "buy"
+     },
+     "w": 2
+    },
+    {
+     "d": "liqZones",
+     "args": {
+      "side": "sell"
+     },
+     "w": 2
+    },
+    {
+     "d": "drawMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price is drawn to one of two things. Which?",
+     "o": [
+      "Liquidity (stops) or an imbalance",
+      "Moving averages or trendlines",
+      "Round numbers or news"
+     ],
+     "a": 0,
+     "why": "ICT: it's drawing to stops (liquidity) or running to an imbalance.",
+     "src": "2@17"
+    },
+    {
+     "q": "When buy stops above a high are triggered they become…",
+     "o": [
+      "Market buy orders that smart money can sell into",
+      "Limit sell orders",
+      "Cancelled orders"
+     ],
+     "a": 0,
+     "why": "Triggered buy stops flood the market with buyers at a high price — the counterparty for shorts.",
+     "src": "2@22"
+    },
+    {
+     "q": "Can the algorithm see your specific stop?",
+     "o": [
+      "No, but it knows where stops will be — beyond highs/lows and imbalances",
+      "Yes, it reads every order",
+      "Only on forex"
+     ],
+     "a": 0,
+     "why": "It can't see Michael's or Renee's stop; it knows where stops are logically placed.",
+     "src": "12@35"
+    }
+   ]
+  },
+  {
+   "id": "stop-hunt",
+   "title": "The stop hunt before the real move",
+   "icon": "🎣",
+   "concept": "sweep",
+   "src": [
+    "2@20",
+    "2@22",
+    "6@07",
+    "25@27",
+    "39@18"
+   ],
+   "goals": [
+    "Anticipate the opposite-side raid",
+    "Know the order of liquidity on a bearish day"
+   ],
+   "cards": [
+    {
+     "h": "Write this in your notes",
+     "md": "Before a **significant move lower**, anticipate a stop hunt on **buy stops** — a short-term high gets taken. Before a significant rally, a short-term low and its sell stops usually get taken first."
+    },
+    {
+     "h": "The sucker play",
+     "md": "In consolidation, price may first break *down* (tripping sell stops and inducing breakout shorts), then run *up* through the highs, punishing those shorts and collecting buy stops — and only then make the real move."
+    },
+    {
+     "h": "Order matters",
+     "md": "On a bearish day you want to see **buy-side taken first** (a run above an old high or the prior day's low from below), then the sell-side targeted. If the low gets taken first and then price rallies, that's not bearish behaviour."
+    }
+   ],
+   "rules": [
+    "Bearish: expect buy stops raided first",
+    "Bullish: expect sell stops raided first"
+   ],
+   "mistakes": [
+    "Shorting the first break lower in a consolidation"
+   ],
+   "drills": [
+    {
+     "d": "sweepTap",
+     "w": 3
+    },
+    {
+     "d": "orderOfLiquidityMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Before a significant move lower, what should you anticipate?",
+     "o": [
+      "A stop hunt above a short-term high (buy stops)",
+      "A gap down at the open",
+      "A long consolidation"
+     ],
+     "a": 0,
+     "why": "ICT's note: anytime a significant move lower is expected, anticipate a raid on buy stops first.",
+     "src": "2@22"
+    },
+    {
+     "q": "On a bearish day, which sequence fits the model?",
+     "o": [
+      "Buy-side taken first, then sell-side targeted",
+      "Sell-side taken first, then a rally through the highs",
+      "Neither side is ever taken"
+     ],
+     "a": 0,
+     "why": "In Ep 25 he stresses the buy-side run first at 9:30; the low being taken first would not be bearish.",
+     "src": "25@28"
+    },
+    {
+     "q": "Why does price drop below a consolidation low before running the highs in his example?",
+     "o": [
+      "To induce shorts and engineer more buy-side liquidity",
+      "Because sellers are stronger",
+      "It's random"
+     ],
+     "a": 0,
+     "why": "The 'sucker play' trips breakout shorts, whose stops then fuel the run on the highs.",
+     "src": "2@21"
+    }
+   ]
+  },
+  {
+   "id": "equal-highs-lows",
+   "title": "Relative equal highs and lows",
+   "icon": "〽️",
+   "concept": "eq",
+   "src": [
+    "2@24",
+    "3@01",
+    "5@25",
+    "19@88",
+    "39@19"
+   ],
+   "goals": [
+    "Spot engineered liquidity",
+    "Read what retail sees there"
+   ],
+   "cards": [
+    {
+     "h": "Too clean to last",
+     "md": "Two or more highs at nearly the same price are **relative equal highs**. Retail sees 'strong resistance' and parks stops just above. To this model that's a clean pool of buy stops — clean, straight edges tend to get disrupted.",
+     "ex": {
+      "d": "eqTap"
+     }
+    },
+    {
+     "h": "Prefer the cleaner, higher pool",
+     "md": "If relative equal highs sit above a single old high, ICT prefers the equal highs as the reference: more stops, more obvious."
+    },
+    {
+     "h": "Not automatic reversals",
+     "md": "Equal lows don't always get hit-and-reversed. Sometimes price **runs through and keeps going** (a large range day). Narrative — where the bigger draw is — decides which."
+    }
+   ],
+   "rules": [
+    "Relative equal highs/lows = engineered liquidity",
+    "Narrative decides sweep-and-reverse vs run-and-continue"
+   ],
+   "mistakes": [
+    "Assuming every equal low is a reversal point"
+   ],
+   "drills": [
+    {
+     "d": "eqTap",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Retail traders see relative equal highs as resistance. This model sees them as…",
+     "o": [
+      "A pool of buy stops likely to be run",
+      "A place to buy",
+      "Meaningless"
+     ],
+     "a": 0,
+     "why": "The books say put stops above resistance; those stops are liquidity.",
+     "src": "2@24"
+    },
+    {
+     "q": "Price runs through relative equal lows. Must it reverse?",
+     "o": [
+      "No — on a large range day it can run through and continue to a bigger draw",
+      "Yes, always",
+      "Only on Mondays"
+     ],
+     "a": 0,
+     "why": "In Ep 39 ICT warns that teaching 'always reverse at equal lows' is wrong; narrative decides.",
+     "src": "39@06"
+    },
+    {
+     "q": "Why do 'clean' straight-edged highs matter?",
+     "o": [
+      "They advertise stops and tend to be disrupted",
+      "They are guaranteed resistance",
+      "They show low volume"
+     ],
+     "a": 0,
+     "why": "ICT notes the market doesn't like to leave clean, straight edges intact.",
+     "src": "5@33"
+    }
+   ]
+  },
+  {
+   "id": "sweep-vs-run",
+   "title": "Sweep vs run",
+   "icon": "🧹",
+   "concept": "sweep",
+   "src": [
+    "23@05",
+    "23@06"
+   ],
+   "goals": [
+    "Use the vocabulary precisely"
+   ],
+   "cards": [
+    {
+     "h": "Two different words",
+     "md": "**Sweep**: price trades just beyond a high or low and **reverses back into the range** (stops taken, then reversal).\n\n**Run**: price trades **through the level and keeps going** — an expansion move.",
+     "ex": {
+      "d": "sweepOrRun"
+     }
+    },
+    {
+     "h": "Why it matters",
+     "md": "If your plan says 'sweep the high', you're looking for a reversal setup after it. If it says 'run the high', you're positioned *with* the move and the level is just a waypoint."
+    }
+   ],
+   "rules": [
+    "Sweep = beyond and back",
+    "Run = through and continue"
+   ],
+   "mistakes": [
+    "Fading a run because you expected a sweep"
+   ],
+   "drills": [
+    {
+     "d": "sweepOrRun",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price pokes 2 points above Tuesday's high, then drops back into the range. That is a…",
+     "o": [
+      "Sweep",
+      "Run",
+      "Breakout"
+     ],
+     "a": 0,
+     "why": "A sweep goes just above/below and reverses back into the range.",
+     "src": "23@05"
+    },
+    {
+     "q": "Price trades straight through the high and never looks back. That is a…",
+     "o": [
+      "Run",
+      "Sweep",
+      "Failure swing"
+     ],
+     "a": 0,
+     "why": "A run goes right over the level and continues.",
+     "src": "23@05"
+    }
+   ]
+  },
+  {
+   "id": "key-levels",
+   "title": "Key liquidity levels: days, sessions, weeks",
+   "icon": "📍",
+   "concept": "levels",
+   "src": [
+    "3@33",
+    "18@18",
+    "18@19",
+    "20@09",
+    "25@21"
+   ],
+   "goals": [
+    "Build the daily level map"
+   ],
+   "cards": [
+    {
+     "h": "Previous days",
+     "md": "Mark the **previous day's high and low** — and ideally the last **three days'** opens, highs, lows and closes. High-frequency algorithms attack previous-day highs and lows; you'll never run out of liquidity pools to watch."
+    },
+    {
+     "h": "Session highs and lows",
+     "md": "Mark the highs and lows of **Asia (7–9 PM NY)**, **London (2–5 AM NY)** and **NY (7–10 AM)**, plus any intraday high/low formed before the 9:30 equities open. They get swept or run."
+    },
+    {
+     "h": "Weekly extremes",
+     "md": "The **previous week's high/low** is a big one: in Ep 20 EURUSD ran just above the prior week's high exactly as the dollar index hit a buying level — a false breakout and a short."
+    },
+    {
+     "h": "Draw them while learning",
+     "md": "Experienced traders keep a naked chart. While learning, **draw the levels** as short line segments so you don't lose your bearings in the noise."
+    }
+   ],
+   "rules": [
+    "Mark PDH/PDL (last 3 days)",
+    "Mark Asia, London and NY session extremes",
+    "Mark previous week high/low"
+   ],
+   "mistakes": [
+    "Cluttering the chart with indicators instead of liquidity levels"
+   ],
+   "drills": [
+    {
+     "d": "levelMapTap",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which daily references does ICT have you mark (from his BabyPips days)?",
+     "o": [
+      "The last three days' highs and lows (open/high/low/close)",
+      "The 200-day moving average",
+      "Pivot points"
+     ],
+     "a": 0,
+     "why": "Studying the last three days' OHLC gives a fresh supply of liquidity pools.",
+     "src": "18@19"
+    },
+    {
+     "q": "London session in New York time is…",
+     "o": [
+      "2:00–5:00 AM",
+      "7:00–10:00 AM",
+      "8:30–11:00 AM"
+     ],
+     "a": 0,
+     "why": "He gives London 2–5 AM NY time and New York 7–10 AM, Asia 7–9 PM.",
+     "src": "3@33"
+    },
+    {
+     "q": "Why draw levels on the chart while learning?",
+     "o": [
+      "To keep your bearings on where liquidity is",
+      "Because the algorithm uses your lines",
+      "To predict the close"
+     ],
+     "a": 0,
+     "why": "It helps you build the idea of where liquidity is and not get lost watching candles.",
+     "src": "2@23"
+    }
+   ]
+  },
+  {
+   "id": "irl-erl",
+   "title": "Internal vs external range liquidity",
+   "icon": "🎯",
+   "concept": "irl",
+   "src": [
+    "3@35",
+    "6@45",
+    "6@46"
+   ],
+   "goals": [
+    "Use internal liquidity for partials and external for final targets"
+   ],
+   "cards": [
+    {
+     "h": "Inside the range",
+     "md": "**Internal range liquidity**: short-term highs/lows (with their stops) or imbalances **inside** the price leg you're trading back into."
+    },
+    {
+     "h": "Outside the range",
+     "md": "**External range liquidity**: the stops beyond the range's extremes — above the swing high or below the swing low that frame it."
+    },
+    {
+     "h": "How it's used",
+     "md": "Typical management: first partial at the **internal** target (e.g., an FVG in discount), final target at the **external** liquidity (e.g., sell stops below the equal lows).",
+     "ex": {
+      "d": "irlErlTap"
+     }
+    }
+   ],
+   "rules": [
+    "Partials at internal, final at external"
+   ],
+   "mistakes": [
+    "Aiming every trade at the furthest external level"
+   ],
+   "drills": [
+    {
+     "d": "irlErlTap",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "An FVG in the middle of the current dealing range is…",
+     "o": [
+      "Internal range liquidity",
+      "External range liquidity",
+      "A long-term high"
+     ],
+     "a": 0,
+     "why": "It's internal relative to the range's high and low.",
+     "src": "6@45"
+    },
+    {
+     "q": "Stops below the lows that frame the range are…",
+     "o": [
+      "External range liquidity",
+      "Internal range liquidity",
+      "An order block"
+     ],
+     "a": 0,
+     "why": "They're outside the range — external.",
+     "src": "6@45"
+    },
+    {
+     "q": "A sensible way to manage a short using both?",
+     "o": [
+      "Partial at the internal FVG, final at the external sell stops",
+      "Final at the internal FVG, ignore external",
+      "Exit at breakeven always"
+     ],
+     "a": 0,
+     "why": "His Ep 6 trade took a partial at the discount FVG and the rest below the equal lows.",
+     "src": "6@45"
+    }
+   ]
+  },
+  {
+   "id": "three-drives",
+   "title": "Three drives into an old high",
+   "icon": "3️⃣",
+   "concept": "liquidity",
+   "src": [
+    "5@15",
+    "5@16",
+    "5@17"
+   ],
+   "goals": [
+    "Recognise liquidity being taken in stages"
+   ],
+   "cards": [
+    {
+     "h": "Stair-step highs",
+     "md": "Three successively higher swing highs pressing toward an old high is a **three drives** pattern (ICT credits Raschke and Connors' *Street Smarts*). Each new high triggers the stops of shorts who sold the last one."
+    },
+    {
+     "h": "It may not need the old high",
+     "md": "Because liquidity is being taken in stages, the third drive **doesn't have to** take out the old high before the reversal. Informed traders are already building shorts. Then you wait for displacement and an FVG.",
+     "ex": {
+      "d": "threeDrivesTap"
+     }
+    }
+   ],
+   "rules": [
+    "Three rising highs into an old high = staged liquidity grab"
+   ],
+   "mistakes": [
+    "Insisting the old high must be taken before shorting"
+   ],
+   "drills": [
+    {
+     "d": "threeDrivesTap",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Three successively higher swing highs into an old high. Must the third take the old high?",
+     "o": [
+      "No — liquidity is already being taken in stages",
+      "Yes, always",
+      "Only on Fridays"
+     ],
+     "a": 0,
+     "why": "ICT says you don't need the third high to take out the old high; it's already running liquidity.",
+     "src": "5@17"
+    },
+    {
+     "q": "After a three-drives pattern, what still confirms the setup?",
+     "o": [
+      "Displacement and an FVG",
+      "An RSI divergence",
+      "A doji"
+     ],
+     "a": 0,
+     "why": "The pattern frames the liquidity; the entry still needs displacement and a gap.",
+     "src": "5@17"
+    }
+   ]
+  },
+  {
+   "id": "purge-revert",
+   "title": "Purge and revert",
+   "icon": "🔁",
+   "concept": "liquidity",
+   "src": [
+    "19@83",
+    "19@84",
+    "19@110"
+   ],
+   "goals": [
+    "Use the last three days' high as a target after a purge"
+   ],
+   "cards": [
+    {
+     "h": "The idea",
+     "md": "When price **purges** sell-side liquidity (takes a short-term low) in a deep discount, it tends to **revert** toward the **highest high of the last three days**, where shorts have trailed their buy stops."
+    },
+    {
+     "h": "In context",
+     "md": "In Ep 19 the S&P had retraced to about 50% of its daily range, purged a short-term low, and then ran to the 15-minute relative equal highs/the 3-day high — framed in advance."
+    }
+   ],
+   "rules": [
+    "After a purge of sell stops, look for a reversion to the 3-day high"
+   ],
+   "mistakes": [
+    "Using it without a discount/narrative context"
+   ],
+   "drills": [
+    {
+     "d": "purgeRevertMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "After a purge of sell-side liquidity, purge-and-revert targets…",
+     "o": [
+      "The high of the last three days",
+      "The low of the week",
+      "The 200-day average"
+     ],
+     "a": 0,
+     "why": "Purge the sell stops, revert back to the high of the last three days.",
+     "src": "19@83"
+    }
+   ]
+  }
+ ]
+}

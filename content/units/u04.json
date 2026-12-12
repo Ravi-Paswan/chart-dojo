@@ -1,0 +1,423 @@
+{
+ "id": "u04",
+ "title": "Dealing ranges: premium, discount, OTE",
+ "sub": "Where in the range you buy and where you sell",
+ "color": "#10b981",
+ "lessons": [
+  {
+   "id": "premium-discount",
+   "title": "Equilibrium, premium and discount",
+   "icon": "⚖️",
+   "concept": "pd",
+   "src": [
+    "2@35",
+    "2@36",
+    "16@32",
+    "22@11"
+   ],
+   "goals": [
+    "Split a range at 50%",
+    "Know which half you sell and buy in"
+   ],
+   "cards": [
+    {
+     "h": "Split the range",
+     "md": "Take a range from its low to its high and mark the **50% level — equilibrium**. Above it is **premium** (expensive), below it is **discount** (cheap).\n\nShorts belong in premium, longs in discount.",
+     "ex": {
+      "d": "pdMC"
+     }
+    },
+    {
+     "h": "Discount → premium → discount",
+     "md": "The algorithm repeatedly moves price from discount to premium and back, reaching for liquidity or imbalances along the way. When you short from premium, the expectation is a reprice into discount."
+    },
+    {
+     "h": "Liquidity makes premium too",
+     "md": "Any time price trades **above an old high** it's in a short-term premium (it's in the buy-side liquidity). **Below an old low** is a discount. Like 'overbought', a premium can stay premium — narrative decides."
+    }
+   ],
+   "rules": [
+    "50% = equilibrium",
+    "Sell premium, buy discount"
+   ],
+   "mistakes": [
+    "Buying in premium because 'it's going up'"
+   ],
+   "drills": [
+    {
+     "d": "pdMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price is above the 50% level of the current range. It is in…",
+     "o": [
+      "Premium",
+      "Discount",
+      "Equilibrium"
+     ],
+     "a": 0,
+     "why": "Above 50% is premium — expensive relative to the range.",
+     "src": "2@35"
+    },
+    {
+     "q": "Price has just traded above an old high. In ICT terms it is in…",
+     "o": [
+      "A short-term premium",
+      "A deep discount",
+      "Neutral territory"
+     ],
+     "a": 0,
+     "why": "Any time price trades above an old high, that is a short-term premium.",
+     "src": "22@11"
+    },
+    {
+     "q": "Can price stay in premium and keep rising?",
+     "o": [
+      "Yes — like overbought, premium alone isn't a sell signal",
+      "No, it must reverse at once",
+      "Only in forex"
+     ],
+     "a": 0,
+     "why": "He compares it to overbought/oversold indicators — narrative decides.",
+     "src": "22@11"
+    }
+   ]
+  },
+  {
+   "id": "premium-rule",
+   "title": "The hard rule: enter only in the right half",
+   "icon": "📏",
+   "concept": "pd",
+   "src": [
+    "25@38",
+    "25@39",
+    "29@05",
+    "40@15",
+    "33@14"
+   ],
+   "goals": [
+    "Filter FVGs with the displacement leg's 50%"
+   ],
+   "cards": [
+    {
+     "h": "Measure the displacement leg",
+     "md": "Put your fib from the displacement **high to low** (bearish). Only an FVG **at or above 50%** of that leg qualifies for a short. An FVG sitting in the discount half is **not** a short entry, however tempting.\n\nBullish: low → high, buy only at or below 50%.",
+     "ex": {
+      "d": "premiumFilterMC"
+     }
+    },
+    {
+     "h": "Why it's a hard line",
+     "md": "ICT calls this a rule that keeps you out of many ill-fated trades. It won't make every trade a winner, but it stops you selling cheap and buying expensive."
+    },
+    {
+     "h": "Use the right range",
+     "md": "Measure the **most recent impulse in the direction you're trading**. A common mistake (Ep 34): measuring the opposite leg and calling it discount. When price is racing to a weekly target, the gap may be premium only on the 1m dealing range — that still counts."
+    }
+   ],
+   "rules": [
+    "Shorts only from FVGs ≥ 50% of the bearish displacement leg",
+    "Longs only from FVGs ≤ 50% of the bullish leg"
+   ],
+   "mistakes": [
+    "Shorting a gap in discount",
+    "Measuring the wrong leg"
+   ],
+   "drills": [
+    {
+     "d": "premiumFilterMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The only FVG in the bearish displacement leg sits below 50% of the leg. Is it a valid short?",
+     "o": [
+      "No — it's in discount; you don't sell there",
+      "Yes, any FVG works",
+      "Yes, if it's on the 1m"
+     ],
+     "a": 0,
+     "why": "From the high to the low, you need price at 50% or higher before selling.",
+     "src": "25@38"
+    },
+    {
+     "q": "For a long, which leg do you measure?",
+     "o": [
+      "The impulse low → high in the direction you're trading",
+      "The previous decline high → low",
+      "The whole week"
+     ],
+     "a": 0,
+     "why": "Use the impulsive swing in your trade direction, then buy its retracement into discount.",
+     "src": "34@17"
+    },
+    {
+     "q": "Why did ICT pass on a 9:30 short in Ep 29?",
+     "o": [
+      "The FVG wasn't above 50% of the displacement leg",
+      "It was a Friday",
+      "The spread was too wide"
+     ],
+     "a": 0,
+     "why": "The displacement leg would require the gap to be above 50% — it wasn't.",
+     "src": "29@05"
+    }
+   ]
+  },
+  {
+   "id": "ote",
+   "title": "Optimal trade entry (62–79%)",
+   "icon": "🎚️",
+   "concept": "ote",
+   "src": [
+    "19@50",
+    "22@48",
+    "38@44",
+    "41@18"
+   ],
+   "goals": [
+    "Mark the OTE zone",
+    "Combine it with a gap"
+   ],
+   "cards": [
+    {
+     "h": "The zone",
+     "md": "OTE is the **62% to 79%** retracement of a swing. For a long: fib from swing low to swing high, buy the pullback into 62–79%. For a short: high to low, sell the rally into 62–79%.",
+     "ex": {
+      "d": "oteTap"
+     }
+    },
+    {
+     "h": "What makes it 'optimal'",
+     "md": "An OTE level that lines up with a **fair value gap** (and an order block) is far stronger than a fib level alone. ICT calls **FVG + order block + OTE** the flagship pattern of the channel."
+    },
+    {
+     "h": "Only the levels you need",
+     "md": "ICT's fib: 0, 0.5 (equilibrium), 0.62, 0.79, 1 — plus negative projections for targets. The 70.5% 'sweet spot' you may see elsewhere isn't mentioned in this playlist."
+    }
+   ],
+   "rules": [
+    "OTE = 62–79% retracement",
+    "OTE + FVG + OB = flagship"
+   ],
+   "mistakes": [
+    "Trading a fib level with no imbalance or narrative"
+   ],
+   "drills": [
+    {
+     "d": "oteTap",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What retracement range does ICT call optimal trade entry?",
+     "o": [
+      "62% to 79%",
+      "38% to 50%",
+      "50% to 61.8%"
+     ],
+     "a": 0,
+     "why": "He states 62 and 79 retracement levels are what he teaches as the OTE range.",
+     "src": "19@49"
+    },
+    {
+     "q": "What does ICT call the 'gold standard' pattern of the channel?",
+     "o": [
+      "FVG + order block + OTE",
+      "Head and shoulders",
+      "A moving average cross"
+     ],
+     "a": 0,
+     "why": "In the final episode he names FVG with an order block and OTE as the flagship pattern.",
+     "src": "41@16"
+    }
+   ]
+  },
+  {
+   "id": "fib-anchoring",
+   "title": "Anchoring the fib: bodies vs wicks",
+   "icon": "📐",
+   "concept": "fib",
+   "src": [
+    "16@09",
+    "16@11",
+    "22@51",
+    "23@12"
+   ],
+   "goals": [
+    "Choose body or wick anchors",
+    "Know when to switch"
+   ],
+   "cards": [
+    {
+     "h": "Normal conditions: bodies",
+     "md": "For swing projections and OTE, ICT anchors on **candle bodies**: the highest open-or-close in the swing high to the lowest open-or-close in the swing low. Wicks are treated as distraction from the bulk of the volume."
+    },
+    {
+     "h": "Volatile events: wicks",
+     "md": "On high-volatility events like **FOMC**, he switches to the **extremes (wicks)** of the range, because the whole range is in play."
+    },
+    {
+     "h": "Same tool, different anchor",
+     "md": "This is why people say 'ICT doesn't know how to use a fib'. He's measuring what the algorithm measures, not where the wicks poke."
+    }
+   ],
+   "rules": [
+    "Default: anchor on bodies",
+    "FOMC/high-volatility: anchor on wicks"
+   ],
+   "mistakes": [
+    "Mixing anchors within one analysis"
+   ],
+   "drills": [
+    {
+     "d": "anchorMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "For swing projections in normal conditions ICT anchors the fib on…",
+     "o": [
+      "Candle bodies (highest/lowest open or close)",
+      "The wick extremes",
+      "The moving average"
+     ],
+     "a": 0,
+     "why": "He anchors on the highest body and the lowest body; wicks are distractions.",
+     "src": "16@09"
+    },
+    {
+     "q": "On an FOMC afternoon he anchors on…",
+     "o": [
+      "The wick extremes",
+      "The bodies",
+      "The opening price only"
+     ],
+     "a": 0,
+     "why": "Because FOMC is more volatile, the extremes of the range are considered.",
+     "src": "23@12"
+    }
+   ]
+  },
+  {
+   "id": "dealing-range",
+   "title": "Picking the dealing range",
+   "icon": "🧮",
+   "concept": "pd",
+   "src": [
+    "19@79",
+    "35@03",
+    "38@23",
+    "16@04"
+   ],
+   "goals": [
+    "Choose the swing points that define the range"
+   ],
+   "cards": [
+    {
+     "h": "Most recent, most energetic",
+     "md": "The dealing range is usually from the **most recent swing low to swing high** (or vice versa) that started the current move — the most energetic, most recent leg."
+    },
+    {
+     "h": "Daily dealing range and bias",
+     "md": "On the daily chart: from the last swing low to the high. When price retraces to about **50% (short-term discount)**, a bullish next day becomes likely, until the draw is reached."
+    },
+    {
+     "h": "Respect the opening price",
+     "md": "When trading the daily range, once price is above the midnight opening price you stop referring to lows below it; use the latest swing low → swing high."
+    }
+   ],
+   "rules": [
+    "Range = latest swing that started the move",
+    "Daily range at ~50% → expect continuation in trend direction"
+   ],
+   "mistakes": [
+    "Anchoring on an old swing that no longer matters"
+   ],
+   "drills": [
+    {
+     "d": "rangePickMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which swing points usually define the dealing range?",
+     "o": [
+      "The most recent swing low and high that started the move",
+      "The year's high and low",
+      "Any two candles"
+     ],
+     "a": 0,
+     "why": "He uses the most recent, most energetic low and high.",
+     "src": "19@93"
+    },
+    {
+     "q": "Daily chart retraces to ~50% of the swing from its low to its high. A likely expectation?",
+     "o": [
+      "Bullish days ahead, until the draw is reached",
+      "A crash",
+      "Nothing at all"
+     ],
+     "a": 0,
+     "why": "Back to equilibrium/short-term discount → bias likely bullish the next day(s).",
+     "src": "19@79"
+    }
+   ]
+  },
+  {
+   "id": "pd-arrays",
+   "title": "PD arrays: the toolbox",
+   "icon": "🧰",
+   "concept": "pd",
+   "src": [
+    "16@50",
+    "16@37",
+    "19@82"
+   ],
+   "goals": [
+    "List the premium and discount arrays used in this course"
+   ],
+   "cards": [
+    {
+     "h": "What's a PD array?",
+     "md": "A **premium array** is a place you'd look to sell; a **discount array** is a place you'd look to buy. In this course they are:\n\n- Old highs/lows (liquidity)\n- Fair value gaps\n- Order blocks (and their mean threshold)\n- Breakers\n- An **old high that's been broken** can act as a discount array (support) when the narrative is bullish."
+    },
+    {
+     "h": "The matrix",
+     "md": "Combine the **range position** (premium/discount) with the **arrays** inside it. A discount array inside a discount is high probability; a discount array sitting in premium is suspect."
+    }
+   ],
+   "rules": [
+    "Buy discount arrays in discount; sell premium arrays in premium"
+   ],
+   "mistakes": [
+    "Treating every broken high as support without narrative"
+   ],
+   "drills": [
+    {
+     "d": "pdArrayMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When the narrative is bullish, a broken old high can act as…",
+     "o": [
+      "A discount array (support)",
+      "A premium array",
+      "Nothing"
+     ],
+     "a": 0,
+     "why": "Old highs being broken become support when the logic says price draws higher.",
+     "src": "16@35"
+    }
+   ]
+  }
+ ]
+}

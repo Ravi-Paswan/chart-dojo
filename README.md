@@ -1,15 +1,28 @@
-# Chart Dojo 🥋🕯️
+# Chart Dojo Pro
 
-Learn **ICT & Smart Money Concepts** by playing. Every question is drawn on a freshly generated chart, so you can't memorise answers. You have to read the price action.
+A structured course on the **ICT 2022 Mentorship** playlist (41 episodes): one stripped-down model, every lesson linked to the timestamp in the source video, and deliberate practice on freshly generated charts.
 
-- **7 units, 21 lessons**: candles → structure → BOS / CHoCH → liquidity & sweeps → FVGs, order blocks & breakers → premium / discount & OTE → killzones (with IST times), Power of 3, Silver Bullet → the full trade model and risk.
-- **Tap-the-chart drills**: tap the FVG, the CHoCH candle, the sweep, the order block, the OTE zone…
-- **Trade Simulator**: long, short or wait on live setups, then watch them play out, scored in R.
-- **Arcade**: Speed Spot (60 s) and Survival (3 lives).
-- XP, levels, daily streak and goal, badges, mastery per concept, a cheat sheet, and **Wick** the mascot.
-- Works offline and installs as an app. Progress is saved on each device; move it between devices with a copy-paste code (Profile → Move your progress).
+- **12 units, 69 lessons, 173 quiz questions.** Each lesson runs goals and sources → explanation cards with worked chart examples → rules and common mistakes → a quiz with shuffled options → chart drills.
+- **Sources everywhere.** Each lesson, quiz explanation and glossary term links to the episode at that minute on YouTube. Videos are never embedded or transcribed.
+- **Unit tests gate the course.** Score 80% to open the next unit.
+- **Spaced repetition.** Every quiz item and drill goes into a Leitner queue (1, 2, 4, 8, 16 days). The daily review pulls due cards first, then weak spots.
+- **Drills on generated charts:** market structure shift, order block series, FVG edges, OTE (62–79%), session windows on a New York time axis, and the full model with the premium/discount filter.
+- **Practice:** setup simulator (long / short / no trade, scored in R), Speed spot, Survival.
+- **Reference:** a cheat sheet built from every lesson's rules, a 66-term glossary, and an episode guide.
+- XP, streaks and badges stay, toned down. Progress lives on each device; move it with a copy-paste code (Profile → Move your progress). Progress from the original Chart Dojo is migrated automatically.
 
-Unofficial study tool, not affiliated with ICT. Charts are simulated. Educational only, not financial advice.
+Unofficial study tool, not affiliated with ICT. Lesson text is paraphrased. Charts are simulated. Educational only, not financial advice; practise on paper or demo.
+
+## Content
+
+The course lives in `content/units/u00–u11.json` (the source of truth). After editing it:
+
+```
+PYTHONUTF8=1 python scripts/build.py      # rebuilds content/curriculum.json + the episode → lesson map
+PYTHONUTF8=1 python scripts/validate.py   # schema, ids, answers, source refs
+```
+
+`BUILD_SPEC.md` holds the build plan and `DRILLS.md` the drill specs. `COURSE.md` is the whole course in one file for review.
 
 ## Run locally
 
@@ -21,7 +34,7 @@ python tools/serve.py        # → http://localhost:8090
 
 ```
 pip install playwright        # uses your installed Chrome
-python tools/learn_test.py    # fuzzes every question generator + plays the whole app
+python tools/learn_test.py    # validates content, fuzzes every generator (200 seeds) + quiz item, plays the whole course
 ```
 
 ## Deploy

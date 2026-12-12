@@ -1,0 +1,430 @@
+{
+ "id": "u07",
+ "title": "Bias & narrative",
+ "sub": "Weekly expansion, daily Power of 3, and when to stand aside",
+ "color": "#d946ef",
+ "lessons": [
+  {
+   "id": "weekly-bias",
+   "title": "Start with the week",
+   "icon": "🗺️",
+   "concept": "bias",
+   "src": [
+    "2@13",
+    "2@14",
+    "40@22",
+    "40@23",
+    "40@24"
+   ],
+   "goals": [
+    "Form a weekly expansion expectation"
+   ],
+   "cards": [
+    {
+     "h": "Higher or lower — that's all",
+     "md": "Before the week opens, ask: is the next **weekly candle** more likely to **expand higher or lower**? You're not predicting the close or the whole range — just which side the action is on."
+    },
+    {
+     "h": "What pulls it",
+     "md": "Look at the weekly and daily charts: is price drawn to an **old high**, an **old low**, an **FVG above**, or an **FVG below**? Context helps: seasonal tendencies, interest-rate expectations, earnings season, the 'tone' of the daily chart. If nothing stands out or the market has no news, it may be a lackluster week."
+    },
+    {
+     "h": "One day is enough",
+     "md": "The weekly range might expand in just one or two days. If you catch a setup in that direction, you're done. Don't try to be right every day."
+    }
+   ],
+   "rules": [
+    "Weekly bias = which side expands",
+    "Draws: old high, old low, FVG above, FVG below"
+   ],
+   "mistakes": [
+    "Trying to predict the weekly close"
+   ],
+   "drills": [
+    {
+     "d": "weeklyDrawMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What are you trying to determine with weekly bias?",
+     "o": [
+      "Whether the weekly candle is likely to expand higher or lower",
+      "The exact weekly close",
+      "The weekly high and low to the tick"
+     ],
+     "a": 0,
+     "why": "You're not predicting the close — just the likely expansion.",
+     "src": "2@13"
+    },
+    {
+     "q": "Which factors did ICT list for a bearish week in Ep 2?",
+     "o": [
+      "Seasonality, expected rate hikes, earnings season, heavy daily tone",
+      "Moon phases",
+      "RSI and MACD"
+     ],
+     "a": 0,
+     "why": "He listed seasonal tendencies, the Fed raising rates, earnings season and the daily chart's tone.",
+     "src": "2@13"
+    }
+   ]
+  },
+  {
+   "id": "power-of-3",
+   "title": "Power of 3 on the daily candle",
+   "icon": "🔺",
+   "concept": "po3",
+   "src": [
+    "9@02",
+    "10@08",
+    "10@14",
+    "10@16",
+    "10@17"
+   ],
+   "goals": [
+    "Read a day as accumulation, manipulation, distribution"
+   ],
+   "cards": [
+    {
+     "h": "Accumulation, manipulation, distribution",
+     "md": "**Bullish day**: open → a false move **below** the open (the **Judas swing**, collecting sell stops) → rally → close near the high. **Bearish day**: open → false rally **above** the open → sell-off → close near the low.",
+     "ex": {
+      "d": "amdMC"
+     }
+    },
+    {
+     "h": "The key to bias",
+     "md": "ICT's 'brass tacks' of daily bias: is today's range more likely to **expand higher or lower than the opening price**? You don't need the close. Hunt your entry on the side of the open where the Judas forms."
+    },
+    {
+     "h": "Opening range projection",
+     "md": "On a bearish day, measure from the **open to the Judas high** and project that distance **below** the open. That band is where short setups and 'close-proximity entries' tend to form. If price leaves the band, don't chase."
+    },
+    {
+     "h": "Distribution late in the day",
+     "md": "On strong trend days the low (bearish) often forms late, around 3:30–3:45 PM. From that low to the close is distribution — not important to predict."
+    }
+   ],
+   "rules": [
+    "Bearish: sell at/above the open; bullish: buy at/below it",
+    "Project open→Judas extreme to the other side"
+   ],
+   "mistakes": [
+    "Trying to predict the close",
+    "Chasing after price leaves the opening-range band"
+   ],
+   "drills": [
+    {
+     "d": "amdMC",
+     "w": 3
+    },
+    {
+     "d": "openingRangeMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "On a bullish Power-of-3 day, where is the Judas swing?",
+     "o": [
+      "A false move below the opening price",
+      "A rally above the open",
+      "At the close"
+     ],
+     "a": 0,
+     "why": "Bullish: open near the low, false move lower makes the low, then rally.",
+     "src": "9@03"
+    },
+    {
+     "q": "The 'key to bias' according to Ep 10 is knowing…",
+     "o": [
+      "Whether the day's range is likely to expand higher or lower than the open",
+      "The exact closing price",
+      "The day's volume"
+     ],
+     "a": 0,
+     "why": "You just need to know if the daily range is more likely to expand higher or lower than the opening price.",
+     "src": "10@18"
+    },
+    {
+     "q": "Bearish day. Open 100, Judas high 104. The opening-range band for short setups extends down to…",
+     "o": [
+      "96",
+      "100",
+      "108"
+     ],
+     "a": 0,
+     "why": "Take the open-to-high range (4) and project it below the open: 100 − 4 = 96.",
+     "src": "10@14"
+    }
+   ]
+  },
+  {
+   "id": "daily-bias",
+   "title": "Daily bias from the draw",
+   "icon": "🧭",
+   "concept": "bias",
+   "src": [
+    "7@03",
+    "7@07",
+    "10@18",
+    "10@22",
+    "37@01"
+   ],
+   "goals": [
+    "Hold a bias until the draw is reached"
+   ],
+   "cards": [
+    {
+     "h": "Where is it drawing next?",
+     "md": "Find the next draw on the daily chart (old high, old low, FVG). Hold that bias **until it's reached**. A daily MSS lower plus a retrace into a daily FVG → expect lower days until the target."
+    },
+    {
+     "h": "Few opposite candles",
+     "md": "In a sustained bearish delivery you'll see very few up-close days (and vice versa). Don't let one opposite day throw you out of your bias — though some days will be losses."
+    },
+    {
+     "h": "Example sequence",
+     "md": "Daily swing low forms → next day washes below the open and closes high → expect bullish days into the FVG above → after a retrace to below equilibrium, expect 'open near the low' days again → stay bullish until the relative equal highs are taken."
+    },
+    {
+     "h": "Counter-bias trades",
+     "md": "You *can* trade against the daily bias intraday, but with reduced size. For learners: don't."
+    }
+   ],
+   "rules": [
+    "Bias holds until the draw is reached",
+    "Counter-bias = smaller size (or not at all while learning)"
+   ],
+   "mistakes": [
+    "Abandoning bias after one opposite day"
+   ],
+   "drills": [
+    {
+     "d": "dailyBiasMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long do you hold a daily bias?",
+     "o": [
+      "Until the draw on liquidity is reached (or clearly invalidated)",
+      "One day only",
+      "Forever"
+     ],
+     "a": 0,
+     "why": "Until it gets that high or low, you stay with that bias.",
+     "src": "7@07"
+    },
+    {
+     "q": "During a sustained bearish delivery, you see one up-close day. What now?",
+     "o": [
+      "Expected occasionally — keep the bearish bias until the draw is hit",
+      "Flip to bullish",
+      "Stop trading for a month"
+     ],
+     "a": 0,
+     "why": "Not every candle is a down-close candle; don't make a big deal of one day.",
+     "src": "10@09"
+    }
+   ]
+  },
+  {
+   "id": "london-tendency",
+   "title": "London often makes the day's extreme",
+   "icon": "🇬🇧",
+   "concept": "bias",
+   "src": [
+    "40@35",
+    "40@36",
+    "21@30",
+    "20@08"
+   ],
+   "goals": [
+    "Use London to confirm the daily direction"
+   ],
+   "cards": [
+    {
+     "h": "70% of the time",
+     "md": "If your directional bias is correct, the **London session** forms the **high or low of the day** most of the time (ICT says about 70%). Bullish: London makes the low; New York then retraces into an OB/FVG to continue higher."
+    },
+    {
+     "h": "Use what happened while you slept",
+     "md": "If you wake at 7 AM and London already made a Judas move above the midnight open (bearish) and turned down, your daily bias has an advantage. Look for the next short-term rally above the 8:30 open for the NY setup."
+    }
+   ],
+   "rules": [
+    "London often sets the day's high/low (≈70% with correct bias)"
+   ],
+   "mistakes": [
+    "Ignoring London's move when planning NY"
+   ],
+   "drills": [
+    {
+     "d": "londonMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How often does ICT say London creates the high or low of the day (with correct bias)?",
+     "o": [
+      "About 70% of the time",
+      "Never",
+      "Exactly 100%"
+     ],
+     "a": 0,
+     "why": "London creates the high or the low most of the time — 70% if your directional bias is correct.",
+     "src": "40@34"
+    }
+   ]
+  },
+  {
+   "id": "neutral",
+   "title": "When to stand aside",
+   "icon": "🧘",
+   "concept": "bias",
+   "src": [
+    "7@10",
+    "9@11",
+    "12@60",
+    "12@62",
+    "19@60",
+    "19@62"
+   ],
+   "goals": [
+    "Recognise no-trade conditions"
+   ],
+   "cards": [
+    {
+     "h": "Hanging around equilibrium",
+     "md": "When the daily chart consolidates around equilibrium, even ICT struggles to read bias. Then you either trade intraday liquidity pools like surgical strikes (small, quick) — or do nothing."
+    },
+    {
+     "h": "Target hit → neutral",
+     "md": "After the draw is reached (e.g., an old daily low taken), the daily is neutral until a new structure forms. 'I don't know' is an honest, professional answer."
+    },
+    {
+     "h": "Choppy, sloppy markets",
+     "md": "If a market is back-and-forth with nothing clean, close the chart. Treat it like a rattlesnake on the trail: back away. You don't need to trade every day."
+    },
+    {
+     "h": "Big overnight move",
+     "md": "If index futures made a huge run overnight (London), **don't chase it** in the NY morning. Expect consolidation; wait for the afternoon and a raid on the morning or lunch extremes."
+    },
+    {
+     "h": "The one-sided test",
+     "md": "High probability = you can easily argue the trade in one direction but struggle to argue the opposite. If both sides are equally easy, it's a coin flip — skip it."
+    }
+   ],
+   "rules": [
+    "No clear draw → no trade",
+    "Big overnight move → avoid the AM, wait for PM",
+    "Only take ideas you can't easily argue the other way"
+   ],
+   "mistakes": [
+    "Trading because you have time in front of the charts"
+   ],
+   "drills": [
+    {
+     "d": "standAsideMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The daily target was just reached and price is back inside the range. ICT's stance?",
+     "o": [
+      "Neutral — no trades until structure gives a new idea",
+      "Immediately reverse",
+      "Double size"
+     ],
+     "a": 0,
+     "why": "He said he was neutral and wasn't taking trades after the outlined move delivered.",
+     "src": "12@61"
+    },
+    {
+     "q": "Nasdaq rallied hugely overnight before NY. What does the model suggest for the NY morning?",
+     "o": [
+      "Don't chase; avoid the AM and wait for the afternoon setup",
+      "Buy at the open",
+      "Short immediately"
+     ],
+     "a": 0,
+     "why": "Big overnight run → avoid the New York session, wait until after lunch.",
+     "src": "9@15"
+    },
+    {
+     "q": "What makes an idea 'high probability' in ICT's one-sided test?",
+     "o": [
+      "It's easy to frame one way and hard to frame the other",
+      "Both directions look equally good",
+      "An indicator agrees"
+     ],
+     "a": 0,
+     "why": "If you can easily frame bullish but it's a stretch to frame bearish, that's high probability.",
+     "src": "12@61"
+    }
+   ]
+  },
+  {
+   "id": "change-gears",
+   "title": "Changing gears intraday",
+   "icon": "⚙️",
+   "concept": "bias",
+   "src": [
+    "38@02",
+    "38@03",
+    "38@09",
+    "38@29",
+    "41@04"
+   ],
+   "goals": [
+    "Spot when the narrative has changed"
+   ],
+   "cards": [
+    {
+     "h": "Signs your intraday bias is wrong",
+     "md": "You expected a run lower; instead multiple lows get taken **with no shorting opportunity**, then the 15m shifts structure higher and a retrace into the new FVG holds. That's the market telling you the narrative is now an afternoon run higher (e.g., to the previous day's high)."
+    },
+    {
+     "h": "No setup, no loss",
+     "md": "If your expected level isn't reached and no setup formed, you didn't lose anything. Missing a level doesn't make you wrong in the account."
+    },
+    {
+     "h": "After a failed expectation on news",
+     "md": "When a high-impact event doesn't deliver what you expected, step away for a while instead of forcing it."
+    }
+   ],
+   "rules": [
+    "Let structure + FVG behaviour change the narrative",
+    "No setup = no loss"
+   ],
+   "mistakes": [
+    "Clinging to the morning plan after structure flips"
+   ],
+   "drills": [
+    {
+     "d": "changeGearsMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Your expected draw lower isn't reached; the 15m shifts higher and a retrace into its FVG holds. The likely new narrative?",
+     "o": [
+      "An afternoon run higher (e.g., to the previous day's high)",
+      "The original short is still valid",
+      "No information"
+     ],
+     "a": 0,
+     "why": "That's how ICT changed gears in Ep 38, targeting the previous day's high.",
+     "src": "38@28"
+    }
+   ]
+  }
+ ]
+}

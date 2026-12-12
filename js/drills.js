@@ -8,8 +8,12 @@
 //   solve() → a correct selection, wrong() → an incorrect selection (both used by tests)
 // }
 // Selections: choice {choice}, zone {zone}, candle {i}, point {i, p}.
+// Optional: times (NY 'HH:MM' per candle, drawn on the x-axis), src ('ep@minute' source for the explanation).
 
 import { makeRng, Builder, mirrorCandles, swings, fvgs, structureLabels, pickInstrument, isBear, isBull } from './market.js';
+import { TIME } from './content.js';
+import { inline } from './md.js';
+import { fromMin, toMin } from './time.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -44,6 +48,7 @@ function zoneQ(r, zones, extra) {
   return {
     kind: 'zone',
     zones: z.map((zz) => zz.id),
+    zoneList: z,
     zoneAnn: z.map((zz) => ({ t: 'zone', id: zz.id, i1: zz.i1, i2: zz.i2, p1: zz.p1, p2: zz.p2, color: 'blue' })),
     check: (s) => ({ ok: !!s && s.zone === good }),
     solve: () => ({ zone: good }),
@@ -77,43 +82,6 @@ function upTrend(b, r, legs, { endOnHigh = true, style = 'n' } = {}) {
     lastL = pv[pv.length - 1].p;
   }
   return pv;
-}
-
-/** Uptrend L0-H1-L1-H2, then one ending: 'bos' | 'choch' | 'sweepLow' | 'sweepHigh'. */
-function structScene(r, variant) {
-  const b = new Builder(r, 2);
-  const pv = upTrend(b, r, 2);
-  const L1 = pv[2];
-  const H2 = pv[3];
-  let sweepI = null;
-  if (variant === 'bos') {
-    b.seg(3, -r.range(1.5, 2.5), 'n', { floor: L1.p + 0.6, ceil: H2.p });
-    b.pivot('L');
-    b.seg(3, H2.p - b.p + r.range(1.5, 2.5), 'i');
-    b.seg(2, -r.range(0.4, 0.8));
-  } else if (variant === 'choch') {
-    b.seg(2, -(H2.p - L1.p) * 0.35, 'n', { floor: L1.p + 0.4, ceil: H2.p });
-    b.seg(3, -(b.p - L1.p) - r.range(1.8, 2.8), 'i');
-    b.seg(3, r.range(0.6, 1.2), 'n', { ceil: L1.p - 0.1 });
-  } else if (variant === 'sweepLow') {
-    b.seg(r.int(3, 4), L1.p + 0.7 - b.p, 'n', { floor: L1.p + 0.25, ceil: H2.p });
-    const o = b.p;
-    const c = o + r.range(0.15, 0.5);
-    b.candle(o, c + r.range(0.05, 0.2), L1.p - r.range(0.5, 1.0), c);
-    sweepI = b.i;
-    b.seg(3, r.range(2.5, 3.5), 'i');
-    b.seg(2, -r.range(0.4, 0.8), 'n', { floor: L1.p + 0.5 });
-  } else if (variant === 'sweepHigh') {
-    b.seg(3, -r.range(1.8, 2.6), 'n', { floor: L1.p + 0.8, ceil: H2.p });
-    const L2 = b.pivot('L');
-    b.seg(3, H2.p - 0.6 - b.p, 'n', { ceil: H2.p - 0.05, floor: L2.p });
-    const o = b.p;
-    const c = o - r.range(0.2, 0.5);
-    b.candle(o, H2.p + r.range(0.5, 1.0), c - 0.1, c);
-    sweepI = b.i;
-    b.seg(3, -r.range(1.5, 2.4), 'i', { floor: L2.p + 0.2 });
-  }
-  return { b, L1, H2, sweepI };
 }
 
 function firstClose(c, from, pred) {
@@ -243,113 +211,6 @@ export const DRILLS = {
     };
   },
 
-  /** Tap the candle that confirms the break of structure (first CLOSE beyond the swing). */
-  bosTap(seed) {
-    const { r, inst } = start(seed);
-    const mir = r.chance(0.5);
-    const { b, H2 } = structScene(r, 'bos');
-    const { candles, piv } = fin(b, mir);
-    const lvl = mir ? -H2.p : H2.p;
-    const beyond = (c) => (mir ? c.c < lvl : c.c > lvl);
-    const ans = firstClose(candles, H2.i + 1, beyond);
-    const word = mir ? 'swing low' : 'swing high';
-    return {
-      concept: 'bos',
-      kind: 'candle',
-      prompt: `Price is trending ${mir ? 'down' : 'up'}. Tap the candle that <b>confirms the break of structure</b> through the marked ${word}.`,
-      candles,
-      inst,
-      ann: [{ t: 'hline', p: lvl, label: word, from: H2.i, color: 'gold' }, ...pivotTags(piv.slice(0, 4))],
-      check: (s) => {
-        if (s && s.i === ans) return { ok: true };
-        if (!s) return { ok: false };
-        const c = candles[s.i];
-        if (s.i < ans && (mir ? c.l < lvl : c.h > lvl)) return { ok: false, msg: 'Only the wick went through. A BOS needs a candle body to close beyond the level.' };
-        if (s.i > ans) return { ok: false, msg: 'Structure was already broken earlier. Look for the first close beyond the level.' };
-        return { ok: false };
-      },
-      solve: () => ({ i: ans }),
-      wrong: () => ({ i: H2.i }),
-      reveal: [{ t: 'mark', i: ans, color: 'gold' }, { t: 'label', i: ans, p: mir ? candles[ans].l : candles[ans].h, text: 'BOS', pos: mir ? 'below' : 'above', color: 'gold' }],
-      why: `A <b>break of structure</b> is confirmed when a candle <b>closes</b> ${mir ? 'below the last swing low' : 'above the last swing high'}. It says the trend is continuing.`,
-    };
-  },
-
-  /** BOS vs CHoCH vs liquidity sweep. */
-  structMC(seed, { variants } = {}) {
-    const { r, inst } = start(seed);
-    const variant = r.pick(variants || ['bos', 'choch', 'sweepLow', 'sweepHigh']);
-    const mir = r.chance(0.5);
-    const { b, L1, H2, sweepI } = structScene(r, variant);
-    const { candles, piv } = fin(b, mir);
-    const M = (p) => (mir ? -p : p);
-    const label = {
-      bos: mir ? 'Bearish BOS: the downtrend continues' : 'Bullish BOS: the uptrend continues',
-      choch: mir ? 'Bullish CHoCH: the trend is shifting up' : 'Bearish CHoCH: the trend is shifting down',
-      sweepLow: mir ? 'Sweep of the high: buy stops taken, then rejected' : 'Sweep of the low: sell stops taken, then rejected',
-      sweepHigh: mir ? 'Sweep of the low: sell stops taken, then rejected' : 'Sweep of the high: buy stops taken, then rejected',
-    };
-    const options = Object.keys(label).map((id) => ({ id, label: label[id] }));
-    let reveal = [];
-    let why = '';
-    const upLike = (c, lv) => (mir ? c.c < M(lv) : c.c > M(lv));
-    const dnLike = (c, lv) => (mir ? c.c > M(lv) : c.c < M(lv));
-    if (variant === 'bos') {
-      const i = firstClose(candles, H2.i + 1, (c) => upLike(c, H2.p));
-      reveal = [{ t: 'mark', i, color: 'gold' }, { t: 'label', i, p: mir ? candles[i].l : candles[i].h, text: 'BOS', pos: mir ? 'below' : 'above', color: 'gold' }];
-      why = `Price closed beyond the last ${mir ? 'low' : 'high'} <b>in the direction of the trend</b>. That is a break of structure (continuation).`;
-    } else if (variant === 'choch') {
-      const i = firstClose(candles, H2.i + 1, (c) => dnLike(c, L1.p));
-      reveal = [{ t: 'mark', i, color: 'bear' }, { t: 'label', i, p: mir ? candles[i].h : candles[i].l, text: 'CHoCH', pos: mir ? 'above' : 'below', color: 'bear' }];
-      why = `In ${mir ? 'a downtrend' : 'an uptrend'}, the key level is the last ${mir ? 'lower high' : 'higher low'}. A candle <b>closed through it, against the trend</b>. That is the first sign of reversal: a change of character (CHoCH), which ICT calls a market structure shift (MSS).`;
-    } else {
-      reveal = [{ t: 'mark', i: sweepI, color: 'violet' }, { t: 'label', i: sweepI, p: (variant === 'sweepLow') !== mir ? candles[sweepI].l : candles[sweepI].h, text: 'sweep', pos: (variant === 'sweepLow') !== mir ? 'below' : 'above', color: 'violet' }];
-      why = 'Only a <b>wick</b> poked through the level and the candle <b>closed back inside</b>. Stops were triggered (liquidity taken) but no break was confirmed. That is a sweep, often followed by a move the other way.';
-    }
-    return {
-      ...choiceQ(r, options, variant),
-      concept: variant === 'bos' ? 'bos' : variant === 'choch' ? 'choch' : 'sweep',
-      prompt: 'Look at the <b>last few candles</b> against the marked levels. What just happened?',
-      candles,
-      inst,
-      ann: [
-        { t: 'hline', p: M(H2.p), label: mir ? 'last low' : 'last high', from: H2.i, color: 'muted' },
-        { t: 'hline', p: M(L1.p), label: mir ? 'last lower high' : 'last higher low', from: L1.i, color: 'muted' },
-        ...pivotTags(piv.slice(0, 4)),
-      ],
-      reveal,
-      why,
-    };
-  },
-
-  /** Tap the CHoCH candle. */
-  chochTap(seed) {
-    const { r, inst } = start(seed);
-    const mir = r.chance(0.5);
-    const { b, L1, H2 } = structScene(r, 'choch');
-    const { candles, piv } = fin(b, mir);
-    const lvl = mir ? -L1.p : L1.p;
-    const ans = firstClose(candles, H2.i + 1, (c) => (mir ? c.c > lvl : c.c < lvl));
-    return {
-      concept: 'choch',
-      kind: 'candle',
-      prompt: `This was ${mir ? 'a downtrend' : 'an uptrend'}. Tap the candle that <b>confirms the change of character</b> (CHoCH / MSS).`,
-      candles,
-      inst,
-      ann: pivotTags(piv.slice(0, 4)),
-      check: (s) => {
-        if (s && s.i === ans) return { ok: true };
-        if (s && s.i < ans && s.i > H2.i) return { ok: false, msg: `Not yet: that candle hasn't closed through the last ${mir ? 'lower high' : 'higher low'}.` };
-        if (s && s.i > ans) return { ok: false, msg: 'The shift was confirmed earlier, by the first close through the level.' };
-        return { ok: false };
-      },
-      solve: () => ({ i: ans }),
-      wrong: () => ({ i: H2.i }),
-      reveal: [{ t: 'hline', p: lvl, label: mir ? 'last lower high' : 'last higher low', from: L1.i, color: 'gold' }, { t: 'mark', i: ans, color: 'gold' }, { t: 'label', i: ans, p: mir ? candles[ans].h : candles[ans].l, text: 'CHoCH', pos: mir ? 'above' : 'below', color: 'gold' }],
-      why: `The level to watch is the last <b>${mir ? 'lower high (LH)' : 'higher low (HL)'}</b>, the swing that kept the trend alive. The first candle to <b>close</b> through it confirms the shift.`,
-    };
-  },
-
   /** Which leg shows displacement? */
   dispZones(seed) {
     const { r, inst } = start(seed);
@@ -395,7 +256,7 @@ export const DRILLS = {
   /** Where is buy-side / sell-side liquidity resting? */
   liqZones(seed, { side } = {}) {
     const { r, inst } = start(seed);
-    const s = side || r.pick(['bsl', 'ssl']);
+    const s = { buy: 'bsl', sell: 'ssl' }[side] || side || r.pick(['bsl', 'ssl']);
     const b = new Builder(r, 3);
     const highs = [];
     const lows = [];
@@ -554,95 +415,17 @@ export const DRILLS = {
           const j = i < 0 ? 0 : i;
           return { i: j, p: candles[j].h + 3 };
         },
-        reveal: mine.filter((f) => f.size >= 0.15).map((f) => ({ t: 'box', i1: f.i - 1, i2: Math.min(candles.length - 1, f.i + 4), p1: f.lo, p2: f.hi, color: d === 'bull' ? 'bull' : 'bear', label: 'FVG' })),
+        reveal: [
+          ...mine.filter((f) => f.size >= 0.15).map((f) => ({ t: 'box', i1: f.i - 1, i2: Math.min(candles.length - 1, f.i + 4), p1: f.lo, p2: f.hi, color: d === 'bull' ? 'bull' : 'bear', label: f === best ? '' : 'FVG' })),
+          { t: 'mark', i: best.i - 1, color: 'gold' },
+          { t: 'mark', i: best.i + 1, color: 'gold' },
+          { t: 'label', i: best.i - 1, p: d === 'bull' ? candles[best.i - 1].l : candles[best.i - 1].h, text: d === 'bull' ? 'c1 high' : 'c1 low', pos: d === 'bull' ? 'below' : 'above', color: 'gold' },
+          { t: 'label', i: best.i + 1, p: d === 'bull' ? candles[best.i + 1].h : candles[best.i + 1].l, text: d === 'bull' ? 'c3 low' : 'c3 high', pos: d === 'bull' ? 'above' : 'below', color: 'gold' },
+        ],
         why: `A ${d === 'bull' ? 'bullish' : 'bearish'} FVG forms when a strong middle candle moves so fast that <b>candle 3's ${d === 'bull' ? 'low' : 'high'} never overlaps candle 1's ${d === 'bull' ? 'high' : 'low'}</b>. That empty space is "inefficient" price that the market often comes back to rebalance.`,
       };
     }
     throw new Error('fvgTap: no gap generated');
-  },
-
-  /** Tap the 50% (consequent encroachment) of the marked FVG. */
-  ceTap(seed) {
-    const { r, inst } = start(seed);
-    const mir = r.chance(0.5);
-    const b = new Builder(r, 0);
-    b.seg(5, -r.range(1, 2));
-    const o1 = b.p;
-    b.candle(o1, o1 + 0.9, o1 - 0.15, o1 + 0.75);
-    const c1h = b.last.h;
-    const big = r.range(3.2, 4.2);
-    b.candle(b.p, b.p + big + 0.1, b.p - 0.1, b.p + big);
-    const o3 = b.p;
-    const gapTop = o3 - r.range(0.2, 0.5);
-    b.candle(o3, o3 + 0.9, gapTop, o3 + 0.7);
-    b.seg(3, 1.2, 'n');
-    b.seg(3, -(b.p - gapTop) + 0.6, 'n', { floor: gapTop + 0.2 });
-    const { candles } = fin(b, mir);
-    const f = fvgs(candles, 0.3).filter((g) => g.dir === (mir ? 'bear' : 'bull')).reduce((a, g) => (!a || g.size > a.size ? g : a), null);
-    void c1h;
-    const mid = (f.lo + f.hi) / 2;
-    const tol = Math.max(0.12, f.size * 0.17);
-    return {
-      concept: 'ce',
-      kind: 'point',
-      prompt: 'Tap the <b>consequent encroachment (CE)</b> of the marked gap, the level traders watch for a reaction.',
-      candles,
-      inst,
-      ann: [{ t: 'box', i1: f.i - 1, i2: 'end', p1: f.lo, p2: f.hi, color: mir ? 'bear' : 'bull', label: 'FVG' }],
-      check: (s) => {
-        if (!s) return { ok: false };
-        if (Math.abs(s.p - mid) <= tol) return { ok: true };
-        if (s.p > f.hi || s.p < f.lo) return { ok: false, msg: 'That is outside the gap. CE is inside it, exactly halfway.' };
-        return { ok: false, msg: 'Inside the gap, but not at the middle. CE is the 50% level.' };
-      },
-      solve: () => ({ i: f.i, p: mid }),
-      wrong: () => ({ i: f.i, p: f.hi + 1 }),
-      reveal: [{ t: 'hline', p: mid, label: 'CE (50%)', from: f.i - 1, color: 'gold', dash: false }],
-      why: '<b>Consequent encroachment</b> is simply the <b>50% level of a fair value gap</b>. A gap that holds at its CE is still respected; a candle body closing through the CE weakens it.',
-    };
-  },
-
-  /** Tap the order block. */
-  obTap(seed) {
-    const { r, inst } = start(seed);
-    const mir = r.chance(0.5);
-    const b = new Builder(r, 3);
-    b.seg(5, 3);
-    const H1 = b.pivot('H');
-    b.seg(r.int(4, 5), -r.range(3.6, 4.6));
-    const o = b.p;
-    const c = o - r.range(0.6, 1.0);
-    b.candle(o, o + 0.15, c - 0.2, c);
-    b.pivot('L');
-    const obEnd = b.i;
-    const ob = b.c[obEnd];
-    b.seg(3, H1.p - b.p + r.range(1.5, 2.5), 'i');
-    b.seg(4, -r.range(1.8, 2.6), 'n', { floor: ob.h + 0.3 });
-    b.seg(3, 1.5);
-    const { candles } = fin(b, mir);
-    let s0 = obEnd;
-    const opp = mir ? isBull : isBear;
-    while (s0 - 1 >= 0 && opp(candles[s0 - 1])) s0--;
-    const okSet = new Set();
-    for (let i = s0; i <= obEnd; i++) okSet.add(i);
-    const obc = candles[obEnd];
-    return {
-      concept: 'ob',
-      kind: 'candle',
-      prompt: `Tap the <b>${mir ? 'bearish' : 'bullish'} order block</b>: the last ${mir ? 'up-close' : 'down-close'} candle before the displacement that broke structure.`,
-      candles,
-      inst,
-      ann: [{ t: 'hline', p: mir ? -H1.p : H1.p, label: mir ? 'swing low' : 'swing high', from: H1.i, color: 'muted' }],
-      check: (s) => {
-        if (s && okSet.has(s.i)) return { ok: true };
-        if (s && s.i > obEnd && s.i <= obEnd + 3) return { ok: false, msg: `That's part of the displacement itself. The OB is the last ${mir ? 'green' : 'red'} candle just before it.` };
-        return { ok: false };
-      },
-      solve: () => ({ i: obEnd }),
-      wrong: () => ({ i: obEnd + 2 }),
-      reveal: [{ t: 'box', i1: obEnd, i2: 'end', p1: obc.h, p2: obc.l, color: mir ? 'bear' : 'bull', label: mir ? 'Bearish OB' : 'Bullish OB' }, { t: 'mark', i: obEnd, color: 'gold' }],
-      why: `The ${mir ? 'bearish' : 'bullish'} order block is the <b>last ${mir ? 'up' : 'down'} candle before a displacement that breaks structure</b>. It marks where large orders were filled. When price returns to it, traders look for a reaction in the direction of the displacement.`,
-    };
   },
 
   /** Premium or discount? */
@@ -690,91 +473,6 @@ export const DRILLS = {
     };
   },
 
-  /** Tap the OTE zone (62–79% retracement). */
-  oteTap(seed) {
-    const { r, inst } = start(seed);
-    const mir = r.chance(0.5);
-    const b = new Builder(r, 2);
-    b.seg(4, -2);
-    const L = b.pivot('L');
-    b.seg(5, r.range(7, 9), 'n');
-    b.seg(2, r.range(1, 2), 'i');
-    const H = b.pivot('H');
-    const R = H.p - L.p;
-    b.seg(3, -R * r.range(0.18, 0.3), 'n', { ceil: H.p, floor: H.p - 0.4 * R });
-    const { candles } = fin(b, mir);
-    const s0 = mir ? -L.p : L.p; // where the leg started
-    const e0 = mir ? -H.p : H.p; // where it ended
-    const at = (f) => e0 + (s0 - e0) * f;
-    const zlo = Math.min(at(0.62), at(0.79));
-    const zhi = Math.max(at(0.62), at(0.79));
-    const tol = 0.04 * R;
-    return {
-      concept: 'ote',
-      kind: 'point',
-      prompt: `Price is pulling back after a ${mir ? 'drop' : 'rally'}. Tap inside the <b>OTE zone</b>, where you'd look to ${mir ? 'sell' : 'buy'}.`,
-      candles,
-      inst,
-      levels: [zlo, zhi],
-      ann: [{ t: 'hline', p: e0, label: mir ? 'swing low' : 'swing high', color: 'muted', from: mir ? L.i : H.i }, { t: 'hline', p: s0, label: mir ? 'swing high' : 'swing low', color: 'muted', from: mir ? H.i : L.i }],
-      check: (s) => {
-        if (!s) return { ok: false };
-        if (s.p >= zlo - tol && s.p <= zhi + tol) return { ok: true };
-        const pos = (s.p - e0) / (s0 - e0);
-        if (pos < 0.62) return { ok: false, msg: `Too shallow: that is only a ${Math.round(Math.max(0, pos) * 100)}% retracement. OTE is 62–79%.` };
-        return { ok: false, msg: `Too deep: that is a ${Math.round(pos * 100)}% retracement. OTE is 62–79%.` };
-      },
-      solve: () => ({ i: candles.length - 1, p: at(0.705) }),
-      wrong: () => ({ i: candles.length - 1, p: at(0.2) }),
-      reveal: [
-        { t: 'box', i1: mir ? H.i : L.i, i2: 'end', p1: at(0.62), p2: at(0.79), color: 'gold', op: 0.15, label: 'OTE 62–79%' },
-        { t: 'hline', p: at(0.5), label: '50%', color: 'muted' },
-        { t: 'hline', p: at(0.705), label: '70.5% sweet spot', color: 'gold' },
-      ],
-      why: `<b>Optimal Trade Entry</b>: draw a Fibonacci from the swing ${mir ? 'high to the swing low' : 'low to the swing high'}. The <b>62% to 79% retracement</b> (70.5% is the "sweet spot") is a deep pullback in ${mir ? 'premium' : 'discount'}, which gives a tight stop and a big reward.`,
-    };
-  },
-
-  /** Killzones & IST conversion. */
-  kzMC(seed) {
-    const r = makeRng(seed);
-    const KZ = [
-      { id: 'asia', name: 'Asian session', from: 20, to: 24 },
-      { id: 'london', name: 'London killzone', from: 2, to: 5 },
-      { id: 'nyam', name: 'New York AM killzone', from: 7, to: 10 },
-      { id: 'lclose', name: 'London close', from: 10, to: 12 },
-    ];
-    const hm = (m) => `${String(Math.floor((m / 60) % 24)).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`;
-    const type = r.pick(['which', 'which', 'ist', 'ist']);
-    if (type === 'which') {
-      const dead = r.chance(0.2);
-      const kz = r.pick(KZ);
-      const mins = dead ? r.int(13 * 60 + 5, 18 * 60 + 50) : kz.from * 60 + r.int(10, (kz.to - kz.from) * 60 - 10);
-      const options = KZ.map((k) => ({ id: k.id, label: `${k.name} (${hm(k.from * 60)}–${hm(k.to * 60)} NY)` }));
-      if (dead) options.splice(r.int(0, 3), 1, { id: 'none', label: 'None: between killzones' });
-      const q = choiceQ(r, dead ? options : options.map((o) => ({ ...o, label: o.label.replace(/ \(.*\)/, '') })), dead ? 'none' : kz.id);
-      return {
-        ...q,
-        concept: 'killzones',
-        prompt: `It's <b>${hm(mins)}</b> in New York. Which killzone is active?`,
-        reveal: [],
-        why: 'Killzones in New York time: <b>London 02:00–05:00</b>, <b>New York AM 07:00–10:00</b>, <b>London close 10:00–12:00</b> and the <b>Asian session 20:00–00:00</b>. Most big moves start inside them, when the major banks are active.',
-      };
-    }
-    const winter = r.chance(0.5);
-    const kz = r.pick([KZ[1], KZ[2], { id: 'sb', name: 'New York AM Silver Bullet', from: 10, to: 11 }]);
-    const off = winter ? 630 : 570; // IST is +10:30 vs EST, +9:30 vs EDT
-    const ans = kz.from * 60 + off;
-    const opts = [ans, ans + 60, ans - 60, ans + (winter ? -30 : 30)].map((m) => ({ id: String(m), label: `${hm(m)} IST` }));
-    return {
-      ...choiceQ(r, opts, String(ans)),
-      concept: 'killzones',
-      prompt: `It's <b>${winter ? 'winter (Nov–Mar)' : 'summer (Mar–Nov)'}</b>, so New York is on <b>${winter ? 'EST, UTC−5' : 'EDT, UTC−4'}</b>. The ${kz.name} starts at ${hm(kz.from * 60)} New York time. What time is that in India?`,
-      reveal: [],
-      why: `India (IST, UTC+5:30) is <b>${winter ? '10h 30m' : '9h 30m'} ahead</b> of New York in ${winter ? 'winter' : 'summer'}. So ${hm(kz.from * 60)} NY = <b>${hm(ans)} IST</b>. India has no daylight saving, so these times shift by 1 hour when the US changes its clocks.`,
-    };
-  },
-
   /** Power of 3: accumulation / manipulation / distribution. */
   amdMC(seed) {
     const { r, inst } = start(seed);
@@ -807,167 +505,389 @@ export const DRILLS = {
     };
   },
 
-  /** Full model: long / short / wait. Returns trade levels + future candles for the simulator. */
-  setupMC(seed, { forceKind, hints = true } = {}) {
-    const { r, inst } = start(seed);
-    const kind = forceKind || (r.chance(0.65) ? 'valid' : 'noMSS');
-    const mir = r.chance(0.5);
-    const b = new Builder(r, 6);
-    b.seg(3, 1.5);
-    const HT = b.pivot('H');
-    b.seg(r.int(4, 5), -r.range(4.5, 5.5));
-    const L1 = b.pivot('L');
-    b.seg(4, r.range(2.2, 3));
-    const H1 = b.pivot('H');
-    b.seg(r.int(3, 4), L1.p + 0.6 - b.p, 'n', { floor: L1.p + 0.2, ceil: H1.p });
-    const o = b.p;
-    const c = o + r.range(0.1, 0.4);
-    b.candle(o, c + 0.15, L1.p - r.range(0.6, 1.0), c);
-    const sweepI = b.i;
-    const sweepLow = b.last.l;
-    let entry = null;
-    let mssI = null;
-    let gap = null;
-    if (kind === 'valid') {
-      const d = H1.p - b.p + r.range(1.2, 2);
-      const legStart = b.i + 1;
-      b.seg(3, d, 'i');
-      const fs = fvgs(b.c, 0.15).filter((f) => f.dir === 'bull' && f.i >= legStart && f.i <= b.i);
-      gap = fs.reduce((a, f) => (!a || f.size > a.size ? f : a), null);
-      if (!gap) return DRILLS.setupMC(seed + 104729, { forceKind, hints });
-      b.seg(1, 0.5, 'n');
-      b.seg(2, (gap.lo + gap.hi) / 2 - b.p, 'n', { floor: gap.lo - 0.05 });
-      entry = (gap.lo + gap.hi) / 2;
-      for (let i = legStart; i < b.c.length; i++) if (b.c[i].c > H1.p) {
-        mssI = i;
-        break;
+  /** Tap the candle that completes the market structure shift (only after sell stops were run). */
+  mssTap(seed) {
+    for (let k = 0; k < 40; k++) {
+      const { r, inst } = start(seed + k * 7919);
+      const mir = r.chance(0.5);
+      const b = new Builder(r, 4);
+      b.seg(4, 2);
+      b.pivot('H');
+      b.seg(r.int(4, 5), -r.range(4, 5));
+      const L1 = b.pivot('L');
+      b.seg(4, r.range(2.2, 3), 'n', { floor: L1.p + 0.3 });
+      const H1 = b.pivot('H');
+      b.seg(r.int(3, 4), L1.p + 0.6 - b.p, 'n', { floor: L1.p + 0.2, ceil: H1.p - 0.1 });
+      b.seg(2, -r.range(1.1, 1.6), 'n', { ceil: H1.p - 0.1 });
+      const runI = b.i;
+      if (b.c[runI].l >= L1.p - 0.3) b.c[runI].l = L1.p - r.range(0.4, 0.8);
+      const runLow = b.c[runI].l;
+      b.pivot('L');
+      b.seg(3, H1.p - b.p + r.range(1.2, 2), 'i');
+      b.seg(3, -r.range(0.6, 1.0), 'n', { floor: H1.p - 0.5 });
+      const { candles } = fin(b, mir);
+      const lvl = mir ? -H1.p : H1.p;
+      const beyond = (c) => (mir ? c.c < lvl : c.c > lvl);
+      const ans = firstClose(candles, runI + 1, beyond);
+      if (ans < 0) continue;
+      // no candle may have closed beyond the short-term high between it forming and the liquidity run
+      if (firstClose(candles, H1.i + 1, beyond) !== ans) continue;
+      const side = mir ? 'buy stops above the old high' : 'sell stops below the old low';
+      return {
+        concept: 'mss',
+        kind: 'candle',
+        prompt: `Price runs the <b>${side}</b>, then turns. Tap the candle that <b>completes the market structure shift</b>.`,
+        candles,
+        inst,
+        ann: [
+          { t: 'hline', p: mir ? -L1.p : L1.p, label: mir ? 'old high (BSL)' : 'old low (SSL)', from: L1.i, color: 'muted' },
+          { t: 'hline', p: lvl, label: 'short-term ' + (mir ? 'low' : 'high'), from: H1.i, color: 'muted' },
+        ],
+        check: (s) => {
+          if (s && s.i === ans) return { ok: true };
+          if (!s) return { ok: false };
+          if (s.i < runI) return { ok: false, msg: 'Liquidity had not been taken yet at that candle. The shift only matters after the stops are run.' };
+          if (s.i === runI) return { ok: false, msg: `That candle is the run on ${mir ? 'buy' : 'sell'}-side liquidity. The shift comes after it.` };
+          if (s.i < ans) return { ok: false, msg: `Not yet: that candle has not closed ${mir ? 'below' : 'above'} the short-term ${mir ? 'low' : 'high'}.` };
+          return { ok: false, msg: 'The shift was already complete earlier, at the first close through the level.' };
+        },
+        solve: () => ({ i: ans }),
+        wrong: () => ({ i: runI }),
+        reveal: [
+          { t: 'mark', i: runI, color: 'violet' },
+          { t: 'label', i: runI, p: mir ? -runLow : runLow, text: 'run', pos: mir ? 'above' : 'below', color: 'violet' },
+          { t: 'mark', i: ans, color: 'gold' },
+          { t: 'label', i: ans, p: mir ? candles[ans].l : candles[ans].h, text: 'MSS', pos: mir ? 'below' : 'above', color: 'gold' },
+        ],
+        why: `First the ${side} are taken. Then an energetic move <b>closes ${mir ? 'below the short-term low' : 'above the short-term high'}</b> that formed before the run. The shift only matters <b>because liquidity was taken first</b>.`,
+      };
+    }
+    throw new Error('mssTap: no scene');
+  },
+
+  /** Tap the order block: the whole consecutive series of opposite-close candles before the displacement. */
+  obTap(seed) {
+    for (let k = 0; k < 40; k++) {
+      const { r, inst } = start(seed + k * 7919);
+      const mir = r.chance(0.5);
+      const b = new Builder(r, 3);
+      b.seg(3, 1.6);
+      const lone = b.i + 1; // a lone down candle mid-trend: not an order block
+      const lo0 = b.p;
+      b.candle(lo0, lo0 + 0.15, lo0 - 0.75, lo0 - 0.6);
+      b.seg(3, 2.2);
+      const H1 = b.pivot('H');
+      b.seg(r.int(3, 4), -r.range(2.6, 3.4));
+      const o0 = b.p;
+      b.candle(o0, o0 + 0.5, o0 - 0.1, o0 + 0.35); // up-close candle: the series starts after it
+      const n = r.int(2, 4);
+      const s0 = b.i + 1;
+      for (let j = 0; j < n; j++) {
+        const o = b.p;
+        const c = o - r.range(0.45, 0.8);
+        b.candle(o, o + r.range(0.05, 0.18), c - r.range(0.05, 0.2), c);
       }
-    } else {
-      b.seg(5, H1.p - 0.8 - b.p, 'c', { ceil: H1.p - 0.3, floor: sweepLow + 0.3 });
-      b.seg(2, -0.8, 'n', { floor: sweepLow + 0.3, ceil: H1.p - 0.3 });
-      entry = b.p;
+      b.pivot('L');
+      const obEnd = b.i;
+      b.seg(3, H1.p - b.p + r.range(1.5, 2.4), 'i');
+      const dispEnd = b.i;
+      b.seg(4, -r.range(1.4, 2), 'n', { floor: b.c[obEnd].h + 0.4 });
+      b.seg(2, 0.9);
+      const { candles } = fin(b, mir);
+      const opp = mir ? isBull : isBear;
+      let ok = opp(candles[lone]) && !opp(candles[s0 - 1]);
+      for (let i = s0; i <= obEnd; i++) ok = ok && opp(candles[i]);
+      if (opp(candles[obEnd + 1])) ok = false;
+      const gaps = fvgs(candles, 0.12).filter((f) => f.dir === (mir ? 'bear' : 'bull') && f.i > obEnd && f.i <= dispEnd + 1);
+      if (!ok || !gaps.length) continue;
+      const box = (i1, i2) => {
+        let lo = Infinity;
+        let hi = -Infinity;
+        for (let i = i1; i <= i2; i++) {
+          lo = Math.min(lo, candles[i].l);
+          hi = Math.max(hi, candles[i].h);
+        }
+        return { i1, i2, p1: lo - 0.05, p2: hi + 0.05 };
+      };
+      const zones = [
+        { ...box(s0, obEnd), good: true, tag: 'series' },
+        { ...box(obEnd, obEnd), good: false, tag: 'last' },
+        { ...box(obEnd + 1, dispEnd), good: false, tag: 'disp' },
+        { ...box(lone, lone), good: false, tag: 'lone' },
+      ];
+      const q = zoneQ(r, zones, {});
+      const tagOf = Object.fromEntries(q.zoneList.map((z) => [z.id, z.tag]));
+      const word = mir ? 'up-close' : 'down-close';
+      const ser = box(s0, obEnd);
+      const g = gaps[0];
+      return {
+        ...q,
+        check: (s) => {
+          if (!s) return { ok: false };
+          const t = tagOf[s.zone];
+          if (t === 'series') return { ok: true };
+          if (t === 'last') return { ok: false, msg: `Close, but the order block is the whole consecutive series of ${word} candles, not just the last one.` };
+          if (t === 'disp') return { ok: false, msg: 'That is the displacement itself. The order block is the series just before it.' };
+          return { ok: false, msg: 'A single opposite candle in the middle of a move is not an order block: no change in delivery, no imbalance after it.' };
+        },
+        concept: 'ob',
+        prompt: `Tap the <b>${mir ? 'bearish' : 'bullish'} order block</b>: where the state of delivery changed before the displacement through the ${mir ? 'swing low' : 'swing high'}.`,
+        candles,
+        inst,
+        ann: [{ t: 'hline', p: mir ? -H1.p : H1.p, label: mir ? 'swing low' : 'swing high', from: H1.i, color: 'muted' }, ...q.zoneAnn],
+        reveal: [
+          { t: 'box', i1: s0, i2: 'end', p1: ser.p1, p2: ser.p2, color: mir ? 'bear' : 'bull', label: mir ? 'Bearish OB' : 'Bullish OB' },
+          { t: 'box', i1: g.i - 1, i2: g.i + 1, p1: g.lo, p2: g.hi, color: 'gold' },
+        ],
+        why: `An order block is the <b>consecutive series of ${word} candles</b> before a displacement ${mir ? 'lower' : 'higher'}, a change in the state of delivery. It is <b>only valid because the displacement left an imbalance</b> (the gap marked in gold).`,
+      };
     }
-    const decision = b.i;
-    const stop = sweepLow - 0.35;
-    const target = HT.p;
-    // future: valid setups reach the target ~68% of the time; "no MSS" is a coin flip
-    const win = r.chance(kind === 'valid' ? 0.68 : 0.5);
-    if (win) {
-      b.seg(r.int(2, 4), r.range(0.4, 1.2), 'n', { floor: stop + 0.3 });
-      b.seg(r.int(3, 5), target + r.range(0.6, 1.2) - b.p, kind === 'valid' ? 'i' : 'n');
-      b.seg(3, -r.range(0.5, 1.2));
-    } else {
-      b.seg(r.int(2, 3), r.range(0.3, 0.8), 'n', { ceil: target - 0.5 });
-      b.seg(r.int(3, 4), stop - r.range(0.8, 1.5) - b.p, 'n');
-      b.seg(3, r.range(-0.6, 0.6));
-    }
-    const { candles, piv } = fin(b, mir);
-    void piv;
-    const M = (p) => (mir ? -p : p);
-    const answer = kind === 'valid' ? (mir ? 'short' : 'long') : 'wait';
-    const options = [
-      { id: 'long', label: 'Go long at the FVG' },
-      { id: 'short', label: 'Go short at the FVG' },
-      { id: 'wait', label: 'Wait: no valid setup yet' },
-    ];
-    const ann = hints
-      ? [
-          { t: 'hline', p: M(L1.p), label: mir ? 'old high (BSL)' : 'old low (SSL)', from: L1.i, to: decision, color: 'muted' },
-          { t: 'hline', p: M(H1.p), label: mir ? 'last higher low' : 'last lower high', from: H1.i, to: decision, color: 'muted' },
-        ]
-      : [];
-    const reveal = [{ t: 'mark', i: sweepI, color: 'violet' }, { t: 'label', i: sweepI, p: mir ? candles[sweepI].h : candles[sweepI].l, text: 'sweep', pos: mir ? 'above' : 'below', color: 'violet' }];
-    if (kind === 'valid') {
-      reveal.push({ t: 'label', i: mssI, p: M(H1.p), text: 'MSS', pos: mir ? 'below' : 'above', color: 'gold' });
-      reveal.push({ t: 'box', i1: gap.i - 1, i2: decision, p1: M(gap.lo), p2: M(gap.hi), color: mir ? 'bear' : 'bull', label: 'FVG entry' });
-    }
+    throw new Error('obTap: no scene');
+  },
+
+  /** Tap the OTE zone (62–79% retracement). */
+  oteTap(seed) {
+    const { r, inst } = start(seed);
+    const mir = r.chance(0.5);
+    const b = new Builder(r, 2);
+    b.seg(4, -2);
+    const L = b.pivot('L');
+    b.seg(5, r.range(7, 9), 'n');
+    b.seg(2, r.range(1, 2), 'i');
+    const H = b.pivot('H');
+    const R = H.p - L.p;
+    b.seg(3, -R * r.range(0.18, 0.3), 'n', { ceil: H.p, floor: H.p - 0.4 * R });
+    const { candles } = fin(b, mir);
+    const s0 = mir ? -L.p : L.p; // where the leg started
+    const e0 = mir ? -H.p : H.p; // where it ended
+    const at = (f) => e0 + (s0 - e0) * f;
+    const zlo = Math.min(at(0.62), at(0.79));
+    const zhi = Math.max(at(0.62), at(0.79));
+    const tol = 0.04 * R;
     return {
-      ...choiceQ(r, options, answer),
-      concept: 'model',
-      prompt: hints ? 'Run the checklist: liquidity taken? structure shifted with displacement? price back in a gap? <b>What do you do?</b>' : '<b>Your call.</b> Long, short, or wait?',
-      candles: candles.slice(0, decision + 1),
-      full: candles,
-      decision,
+      concept: 'ote',
+      kind: 'point',
+      prompt: `Price is pulling back after a ${mir ? 'drop' : 'rally'}. Tap inside the <b>OTE zone</b>, where you would look to ${mir ? 'sell' : 'buy'}.`,
+      candles,
       inst,
-      ann,
-      levels: [M(target), M(stop)],
-      trade: { side: mir ? 'short' : 'long', entry: M(entry), stop: M(stop), target: M(target) },
-      setupKind: kind,
-      reveal,
-      why:
-        kind === 'valid'
-          ? `All three boxes are ticked: <b>${mir ? 'buy-side' : 'sell-side'} liquidity was swept</b>, then a <b>displacement broke the last ${mir ? 'higher low' : 'lower high'}</b> (MSS), and price has returned into the <b>FVG</b> it left. That is the classic ${mir ? 'short' : 'long'}: stop beyond the sweep, target the opposite liquidity.`
-          : `Liquidity was swept, but price never <b>broke the last ${mir ? 'higher low' : 'lower high'} with displacement</b>. Without a market structure shift there is no confirmation and no FVG to enter from. Waiting is a position.`,
+      levels: [zlo, zhi],
+      ann: [{ t: 'hline', p: e0, label: mir ? 'swing low' : 'swing high', color: 'muted', from: mir ? L.i : H.i }, { t: 'hline', p: s0, label: mir ? 'swing high' : 'swing low', color: 'muted', from: mir ? H.i : L.i }],
+      check: (s) => {
+        if (!s) return { ok: false };
+        if (s.p >= zlo - tol && s.p <= zhi + tol) return { ok: true };
+        const pos = (s.p - e0) / (s0 - e0);
+        if (pos < 0.62) return { ok: false, msg: `Too shallow: that is only a ${Math.round(Math.max(0, pos) * 100)}% retracement. OTE is 62–79%.` };
+        return { ok: false, msg: `Too deep: that is a ${Math.round(pos * 100)}% retracement. OTE is 62–79%.` };
+      },
+      solve: () => ({ i: candles.length - 1, p: at(0.7) }),
+      wrong: () => ({ i: candles.length - 1, p: at(0.2) }),
+      reveal: [
+        { t: 'box', i1: mir ? H.i : L.i, i2: 'end', p1: at(0.62), p2: at(0.79), color: 'gold', op: 0.15, label: 'OTE 62–79%' },
+        { t: 'hline', p: at(0.5), label: '50%', color: 'muted' },
+      ],
+      why: `<b>Optimal trade entry</b>: draw the fib from the swing ${mir ? 'high to the swing low' : 'low to the swing high'}. The <b>62% to 79%</b> retracement is a deep pullback into ${mir ? 'premium' : 'discount'}: a tight stop with plenty of room to the target.`,
     };
   },
 
-  /** Position size, R multiples, expectancy. */
-  riskMC(seed) {
+  /** Session windows (index vs FX) from content/time-windows.json. */
+  killzoneMC(seed, { market } = {}) {
     const r = makeRng(seed);
-    const inr = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
-    const type = r.pick(['size', 'size', 'r', 'exp', 'be']);
-    const uniq = (arr) => [...new Set(arr)];
-    if (type === 'size') {
-      const cap = r.pick([50000, 100000, 200000, 500000]);
-      const pct = r.pick([0.5, 1, 1, 2]);
-      const entry = r.pick([480, 735, 1260, 1540, 2450, 2910]);
-      const dist = r.pick([5, 8, 10, 12, 15, 20, 25]);
-      const risk = (cap * pct) / 100;
-      const qty = Math.floor(risk / dist);
-      let opts = uniq([qty, qty * 10, Math.floor(cap / entry), Math.max(1, Math.round(qty / 2)), qty * 2]).filter((v) => v > 0).slice(0, 4);
-      opts = opts.map((v) => ({ id: String(v), label: `${v.toLocaleString('en-IN')} shares` }));
-      return {
-        ...choiceQ(r, opts, String(qty)),
-        concept: 'risk',
-        prompt: `Account ${inr(cap)}. You risk <b>${pct}%</b> per trade. Buy at ${inr(entry)}, stop at ${inr(entry - dist)}. How many shares?`,
-        reveal: [],
-        why: `Risk in rupees = ${inr(cap)} × ${pct}% = <b>${inr(risk)}</b>. Risk per share = ${inr(dist)}. Size = ${inr(risk)} ÷ ${inr(dist)} = <b>${qty} shares</b>. The stop decides the size, never the other way round.`,
-      };
-    }
-    if (type === 'r') {
-      const entry = r.int(100, 900);
-      const dist = r.pick([4, 5, 8, 10]);
-      const k = r.pick([1.5, 2, 2.5, 3, -1, 0.5]);
-      const exit = entry + k * dist;
-      const fmt = (v) => `${v > 0 ? '+' : ''}${v}R`;
-      const opts = uniq([k, -k, k * 2, k + 1]).map((v) => ({ id: String(v), label: fmt(v) }));
-      return {
-        ...choiceQ(r, opts, String(k)),
-        concept: 'risk',
-        prompt: `Long at ${entry}, stop at ${entry - dist}, closed at <b>${exit}</b>. What was the result in <b>R</b>?`,
-        reveal: [],
-        why: `1R = the distance to your stop = ${dist}. The trade made ${exit - entry > 0 ? '+' : ''}${exit - entry} → ${exit - entry} ÷ ${dist} = <b>${fmt(k)}</b>. Measuring in R makes every trade comparable, whatever the size.`,
-      };
-    }
-    if (type === 'exp') {
-      const wr = r.pick([30, 40, 50, 60]);
-      const rr = r.pick([1, 1.5, 2, 3]);
-      const e = Math.round(((wr / 100) * rr - (1 - wr / 100)) * 100) / 100;
-      const opts = uniq([e, Math.round((wr / 100) * rr * 100) / 100, Math.round((e - 0.3) * 100) / 100, Math.round((e + 0.4) * 100) / 100]).map((v) => ({ id: String(v), label: `${v > 0 ? '+' : ''}${v}R per trade` }));
-      return {
-        ...choiceQ(r, opts, String(e)),
-        concept: 'risk',
-        prompt: `You win <b>${wr}%</b> of trades. Winners make <b>${rr}R</b>, losers lose 1R. What is your expectancy?`,
-        reveal: [],
-        why: `Expectancy = win% × avg win − loss% × avg loss = ${wr / 100} × ${rr} − ${(1 - wr / 100).toFixed(1)} × 1 = <b>${e > 0 ? '+' : ''}${e}R</b> per trade. ${e > 0 ? 'Positive: over many trades this makes money.' : 'Negative: this loses over time, however it feels.'}`,
-      };
-    }
-    const rr = r.pick([1, 2, 3, 4]);
-    const be = Math.round(100 / (1 + rr));
-    const opts = uniq([be, 50, Math.round(100 / rr), be + 10]).map((v) => ({ id: String(v), label: `${v}%` }));
+    const W = (list, id) => TIME[list].find((w) => w.id === id);
+    const span = (w) => (w.time ? w.time : `${w.start}–${w.end}`);
+    const qs = [
+      { m: 'fx', ask: 'In <b>FX</b>, when is the <b>New York open killzone</b>?', w: W('fx', 'ny-open'), alt: ['08:30–11:00', '02:00–05:00', '09:30–12:00'] },
+      { m: 'fx', ask: 'In <b>FX</b>, when is the <b>London open killzone</b>?', w: W('fx', 'london-open'), alt: ['07:00–10:00', '00:00–03:00', '03:00–06:00'] },
+      { m: 'fx', ask: 'When is the <b>London close</b> window (profit-taking)?', w: W('fx', 'london-close'), alt: ['10:00–12:00', '11:30–13:00', '15:00–16:00'] },
+      { m: 'fx', ask: 'In FX, by when do you <b>cancel unfilled limit orders</b>?', w: W('fx', 'order-expiry'), alt: ['10:00', '13:30', '16:00'] },
+      { m: 'index', ask: 'For <b>index futures</b>, when is the <b>NY AM session</b>?', w: W('index', 'ny-am'), alt: ['07:00–10:00', '09:30–12:30', '02:00–05:00'] },
+      { m: 'index', ask: 'When is <b>NY lunch</b>, when you take <b>no new trades</b>?', w: W('index', 'ny-lunch'), alt: ['11:00–11:30', '12:30–14:00', '13:30–16:00'] },
+      { m: 'index', ask: 'For <b>index futures</b>, when is the <b>NY PM session</b>?', w: W('index', 'ny-pm'), alt: ['12:00–13:00', '14:00–15:00', '15:00–17:00'] },
+    ].filter((x) => !market || x.m === market);
+    const it = r.pick(qs);
+    const ans = span(it.w);
+    const opts = [ans, ...it.alt].map((s, k) => ({ id: String(k), label: `${s} NY` }));
     return {
-      ...choiceQ(r, opts, String(be)),
-      concept: 'risk',
-      prompt: `Every trade risks 1R to make <b>${rr}R</b>. What win rate do you need just to <b>break even</b>?`,
+      ...choiceQ(r, opts, '0'),
+      concept: 'session',
+      prompt: `${it.ask} <span class="muted">(New York time)</span>`,
       reveal: [],
-      why: `Break-even win rate = 1 ÷ (1 + RR) = 1 ÷ ${1 + rr} ≈ <b>${be}%</b>. With ${rr}:1 trades you can be wrong ${100 - be}% of the time and still not lose.`,
+      why: `<b>${it.w.label}: ${ans} New York time.</b> Index futures: AM session 08:30–11:00 (can run to noon), lunch 12:00–13:00 with no new trades, PM session 13:30–16:00. FX: London 02:00–05:00, New York 07:00–10:00, London close 10:00–11:00.`,
+      src: it.w.src,
     };
+  },
+
+  /** A highlighted candle on an NY-time intraday chart: which session, and may you open a trade? */
+  sessionMC(seed) {
+    const { r } = start(seed);
+    const inst = pickInstrument(r, { names: ['ES', 'NQ'], tfs: ['15m'] });
+    const b = new Builder(r, 0);
+    const t0 = 6 * 60; // 06:00 NY, 15-minute candles to 16:00
+    const N = 40;
+    while (b.c.length < N) b.seg(r.int(3, 5), r.range(-2.5, 2.5), r.pick(['n', 'n', 'c']));
+    const candles = b.finish().slice(0, N);
+    const times = candles.map((_, i) => fromMin(t0 + i * 15));
+    const slots = [
+      { id: 'pre', label: 'Before the NY AM session: wait', from: '06:00', to: '08:15' },
+      { id: 'am', label: 'NY AM session: trades allowed', from: '08:30', to: '10:45' },
+      { id: 'lunch', label: 'NY lunch: no new trades', from: '12:00', to: '12:45' },
+      { id: 'pm', label: 'NY PM session: trades allowed', from: '13:30', to: '15:45' },
+    ];
+    const slot = r.pick(slots);
+    const idxOf = (t) => (toMin(t) - t0) / 15;
+    const i = r.int(idxOf(slot.from), idxOf(slot.to));
+    const regions = TIME.index.filter((w) => ['ny-am', 'ny-lunch', 'ny-pm'].includes(w.id)).map((w) => ({
+      t: 'region', i1: idxOf(w.start), i2: Math.min(N - 1, idxOf(w.end) - 1), color: w.kind === 'no-trade' ? 'bear' : 'blue', op: 0.1, label: w.label.replace(' — no new trades', ''),
+    }));
+    return {
+      ...choiceQ(r, slots.map((s) => ({ id: s.id, label: s.label })), slot.id),
+      concept: 'session',
+      prompt: `The highlighted ${inst.name} candle opened at <b>${times[i]} New York time</b>. Which window is it in?`,
+      candles,
+      inst,
+      times,
+      ann: [{ t: 'mark', i, color: 'gold' }],
+      reveal: regions,
+      why: 'Index futures, New York time: <b>AM session 08:30–11:00</b>, <b>lunch 12:00–13:00 (no new trades)</b>, <b>PM session 13:30–16:00</b>. Outside those windows you wait.',
+      src: '5@10',
+    };
+  },
+
+  /** Full model: long / short / wait. Returns trade levels + future candles for the simulator. */
+  setupMC(seed, { forceKind, hints = true } = {}) {
+    for (let k = 0; k < 80; k++) {
+      const q = setupTry(seed + k * 7919, forceKind, hints);
+      if (q) return q;
+    }
+    throw new Error('setupMC: no scene');
   },
 };
 
-/** Static multiple-choice question from a lesson's bank. */
-export function mcQ(item, seed) {
+function setupTry(seed, forceKind, hints) {
+  const { r, inst } = start(seed);
+  const roll = r();
+  const kind = forceKind || (roll < 0.55 ? 'valid' : roll < 0.8 ? 'noMSS' : 'premium');
+  const mir = r.chance(0.5);
+  const b = new Builder(r, 6);
+  b.seg(3, 1.5);
+  const HT = b.pivot('H');
+  b.seg(r.int(4, 5), -r.range(4.5, 5.5));
+  const L1 = b.pivot('L');
+  b.seg(4, r.range(2.2, 3));
+  const H1 = b.pivot('H');
+  b.seg(r.int(3, 4), L1.p + 0.6 - b.p, 'n', { floor: L1.p + 0.2, ceil: H1.p });
+  const o = b.p;
+  const c = o + r.range(0.1, 0.4);
+  b.candle(o, c + 0.15, L1.p - r.range(0.6, 1.0), c);
+  const sweepI = b.i;
+  const sweepLow = b.last.l;
+  let entry = null;
+  let mssI = null;
+  let gap = null;
+  let mid50 = null;
+  let legStart = null;
+  if (kind === 'valid' || kind === 'premium') {
+    const d = H1.p - b.p + r.range(1.4, 2.2);
+    legStart = b.i + 1;
+    // where the energy is decides where the gap forms: early → low in the leg (discount), late → high (premium)
+    if (kind === 'valid') {
+      b.seg(2, d * 0.62, 'i');
+      b.seg(2, d * 0.38, 'n');
+    } else {
+      // slow, overlapping first half; then one fast three-candle gap high in the leg
+      b.seg(4, d * 0.5, 'n');
+      const o1 = b.p;
+      b.candle(o1, o1 + 0.35, o1 - 0.15, o1 + 0.25);
+      const c1h = b.last.h;
+      const big = d * 0.42;
+      b.candle(b.p, b.p + big + 0.05, b.p - 0.05, b.p + big);
+      const o3 = b.p;
+      b.candle(o3, o3 + 0.3, Math.max(c1h + 0.25, o3 - 0.25), o3 + 0.15);
+    }
+    let legHigh = -Infinity;
+    for (let i = legStart; i <= b.i; i++) legHigh = Math.max(legHigh, b.c[i].h);
+    mid50 = (sweepLow + legHigh) / 2;
+    const fs = fvgs(b.c, 0.15).filter((f) => f.dir === 'bull' && f.i >= legStart && f.i <= b.i);
+    if (!fs.length) return null;
+    if (kind === 'valid') {
+      gap = fs.filter((f) => f.hi <= mid50).reduce((a, f) => (!a || f.size > a.size ? f : a), null);
+    } else {
+      if (fs.some((f) => f.lo < mid50)) return null;
+      gap = fs.reduce((a, f) => (!a || f.size > a.size ? f : a), null);
+    }
+    if (!gap) return null;
+    for (let i = legStart; i < b.c.length; i++) if (b.c[i].c > H1.p) {
+      mssI = i;
+      break;
+    }
+    if (mssI == null) return null;
+    b.seg(2, (gap.lo + gap.hi) / 2 - b.p, 'n', { floor: gap.lo - 0.05 });
+    entry = (gap.lo + gap.hi) / 2;
+  } else {
+    b.seg(5, H1.p - 0.8 - b.p, 'c', { ceil: H1.p - 0.3, floor: sweepLow + 0.3 });
+    b.seg(2, -0.8, 'n', { floor: sweepLow + 0.3, ceil: H1.p - 0.3 });
+    entry = b.p;
+  }
+  const decision = b.i;
+  const stop = sweepLow - 0.35;
+  const target = HT.p;
+  if (kind === 'valid' && target - entry < 1.2 * (entry - stop)) return null; // a valid setup needs room to the target
+  // future: valid setups reach the target ~68% of the time; off-model ones are a coin flip at best
+  const win = r.chance(kind === 'valid' ? 0.68 : 0.45);
+  if (win) {
+    b.seg(r.int(2, 4), r.range(0.4, 1.2), 'n', { floor: stop + 0.3 });
+    b.seg(r.int(3, 5), target + r.range(0.6, 1.2) - b.p, kind === 'valid' ? 'i' : 'n');
+    b.seg(3, -r.range(0.5, 1.2));
+  } else {
+    b.seg(r.int(2, 3), r.range(0.3, 0.8), 'n', { ceil: target - 0.5 });
+    b.seg(r.int(3, 4), stop - r.range(0.8, 1.5) - b.p, 'n');
+    b.seg(3, r.range(-0.6, 0.6));
+  }
+  const { candles } = fin(b, mir);
+  const M = (p) => (mir ? -p : p);
+  const answer = kind === 'valid' ? (mir ? 'short' : 'long') : 'wait';
+  const options = [
+    { id: 'long', label: 'Go long at the FVG' },
+    { id: 'short', label: 'Go short at the FVG' },
+    { id: 'wait', label: 'No trade: the setup is not complete' },
+  ];
+  const ann = hints
+    ? [
+        { t: 'hline', p: M(L1.p), label: mir ? 'old high (BSL)' : 'old low (SSL)', from: L1.i, to: decision, color: 'muted' },
+        { t: 'hline', p: M(H1.p), label: mir ? 'short-term low' : 'short-term high', from: H1.i, to: decision, color: 'muted' },
+      ]
+    : [];
+  const reveal = [{ t: 'mark', i: sweepI, color: 'violet' }, { t: 'label', i: sweepI, p: mir ? candles[sweepI].h : candles[sweepI].l, text: 'run', pos: mir ? 'above' : 'below', color: 'violet' }];
+  if (gap) {
+    reveal.push({ t: 'label', i: mssI, p: M(H1.p), text: 'MSS', pos: mir ? 'below' : 'above', color: 'gold' });
+    reveal.push({ t: 'hline', p: M(mid50), label: '50% of the leg', from: legStart, to: decision, color: 'gold' });
+    reveal.push({ t: 'box', i1: gap.i - 1, i2: decision, p1: M(gap.lo), p2: M(gap.hi), color: kind === 'valid' ? (mir ? 'bear' : 'bull') : 'muted', label: kind === 'valid' ? 'FVG entry' : `FVG in ${mir ? 'discount' : 'premium'}: no trade` });
+  }
+  const half = mir ? 'premium (upper)' : 'discount (lower)';
+  const why = {
+    valid: `Every box is ticked: <b>${mir ? 'buy' : 'sell'}-side liquidity was run</b>, a displacement <b>shifted structure</b> through the short-term ${mir ? 'low' : 'high'}, and price is back in an <b>FVG in the ${half} half of the leg</b>. Stop beyond the run, target the opposite liquidity.`,
+    noMSS: `Liquidity was run, but price never <b>closed through the short-term ${mir ? 'low' : 'high'} with displacement</b>. No market structure shift means no setup. Not trading is a position.`,
+    premium: `Liquidity was run and structure shifted, but the only FVG sits in the <b>${mir ? 'discount (lower)' : 'premium (upper)'} half of the displacement leg</b>. The model only ${mir ? 'sells in premium' : 'buys in discount'}, so there is no trade.`,
+  }[kind];
+  return {
+    ...choiceQ(r, options, answer),
+    concept: 'model',
+    prompt: hints ? 'Run the checklist: liquidity run? structure shifted with displacement? price back in an FVG in the right half of the leg? <b>What do you do?</b>' : '<b>Your call.</b> Long, short, or no trade?',
+    candles: candles.slice(0, decision + 1),
+    full: candles,
+    decision,
+    inst,
+    ann,
+    levels: [M(target), M(stop)],
+    trade: { side: mir ? 'short' : 'long', entry: M(entry), stop: M(stop), target: M(target) },
+    setupKind: kind,
+    reveal,
+    why,
+  };
+}
+
+/** A fixed quiz item from a lesson: {q, o, a, why, src}. Options are shuffled. */
+export function quizQ(item, seed, concept) {
   const r = makeRng(seed);
-  const opts = item.options.map((label, k) => ({ id: String(k), label }));
-  return { ...choiceQ(r, opts, String(item.a)), concept: item.concept, prompt: item.q, reveal: [], why: item.why };
+  const opts = item.o.map((label, k) => ({ id: String(k), label: inline(label) }));
+  return { ...choiceQ(r, opts, String(item.a)), concept, prompt: inline(item.q), reveal: [], why: inline(item.why), src: item.src };
 }

@@ -1,17 +1,34 @@
 {
-  "name": "Chart Dojo: learn ICT & SMC",
-  "short_name": "Chart Dojo",
-  "description": "Learn ICT and Smart Money Concepts by playing: fresh charts, tap-to-answer drills, a trade simulator, XP and streaks.",
+  "name": "Chart Dojo Pro: ICT 2022 Mentorship course",
+  "short_name": "Dojo Pro",
+  "description": "A structured course on the ICT 2022 Mentorship playlist: lessons linked to the source videos, chart drills, spaced review and a setup simulator.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#fff7e8",
-  "theme_color": "#fff7e8",
+  "background_color": "#f4f5f7",
+  "theme_color": "#f4f5f7",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

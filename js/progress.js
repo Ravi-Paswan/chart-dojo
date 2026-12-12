@@ -1,15 +1,25 @@
-// Chart Dojo — progress, XP, levels, streaks, badges. Saved in this browser (localStorage).
+// Chart Dojo Pro — progress, XP, levels, streaks, badges, spaced repetition. Saved in this browser (localStorage).
 //
 // Counters are kept per device (xp[device][day], mastery[device][concept]) so combining two devices is exact:
-// union the devices, take the max of each counter. Lesson stars merge by max, badges by union.
-// Moving devices: exportCode() gives a text code; importCode() on the other device merges it in.
+// union the devices, take the max of each counter. Lesson stars merge by max, badges by union, review-queue
+// cards by most recent answer. Moving devices: exportCode() gives a text code; importCode() merges it in.
+//
+// v1 (the original Chart Dojo) is migrated on first load: XP, streak, badges, mastery, arcade records and
+// settings carry over; lesson stars and unit tests start fresh because the course itself is new. The v1 key
+// is left untouched in storage.
 
-import { LESSONS, UNITS } from './curriculum.js';
+import { LESSONS, UNITS } from './content.js';
 
-const KEY = 'chartdojo.v1';
+const KEY = 'chartdojo.v2';
+const V1_KEY = 'chartdojo.v1';
 const DEV_KEY = 'chartdojo.device';
 
-export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const pad = (n) => String(n).padStart(2, '0');
+export const today = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+export function addDays(day, n) {
+  const [y, m, d] = day.split('-').map(Number);
+  return today(new Date(y, m - 1, d + n));
+}
 
 function deviceId() {
   let id = localStorage.getItem(DEV_KEY);
@@ -23,17 +33,48 @@ export const DEVICE = deviceId();
 
 function blank() {
   return {
-    v: 1,
+    v: 2,
     lessons: {}, // id → {stars, at}
     tests: {}, // unit id → {score, at}
     xp: {}, // device → {day: xp}
     mastery: {}, // device → {concept: {r, w}}
-    arcade: {}, // device → {speed, survival, simR (sum), simN, simDecisions, simCorrect}
+    arcade: {}, // device → {speed, survival, simGain, simLoss, simN, simWaits}
     badges: {}, // id → first earned at
     daily: {}, // day → true when the daily challenge is done
-    settings: { sound: true, haptics: true, goal: 50, unlockAll: false, updatedAt: 0 },
+    reviews: {}, // day → true when the daily review was finished
+    srs: {}, // card key → {box 1–5, due 'YYYY-MM-DD', at ms, n answers}
+    settings: { sound: false, haptics: true, goal: 50, unlockAll: false, updatedAt: 0 },
     updatedAt: 0,
   };
+}
+
+// old concept buckets → new ones (CHoCH and BOS fold into MSS; CE and Silver Bullet aren't in the playlist)
+const CONCEPT_V1 = { choch: 'mss', bos: 'mss', structure: 'swings', killzones: 'session', ce: 'fvg', silverbullet: null };
+
+function migrateV1(s) {
+  const out = blank();
+  out.xp = s.xp || {};
+  out.arcade = s.arcade || {};
+  out.badges = s.badges || {};
+  out.daily = s.daily || {};
+  out.settings = { ...out.settings, ...(s.settings || {}) };
+  if (s.resetAt) out.resetAt = s.resetAt;
+  for (const [dev, cs] of Object.entries(s.mastery || {})) {
+    const o = (out.mastery[dev] = {});
+    for (const [c, m] of Object.entries(cs)) {
+      const to = c in CONCEPT_V1 ? CONCEPT_V1[c] : c;
+      if (!to) continue;
+      const t = (o[to] ||= { r: 0, w: 0 });
+      t.r += m.r || 0;
+      t.w += m.w || 0;
+    }
+  }
+  out.migratedFrom = 1;
+  return out;
+}
+
+function normalize(s) {
+  return { ...blank(), ...s, settings: { ...blank().settings, ...(s.settings || {}) } };
 }
 
 let state = load();
@@ -44,9 +85,19 @@ const emit = () => listeners.forEach((fn) => fn(state));
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.v === 1) return { ...blank(), ...s, settings: { ...blank().settings, ...(s.settings || {}) } };
+    if (s && s.v === 2) return normalize(s);
   } catch {
-    /* corrupt → fresh */
+    /* corrupt → try v1 / fresh */
+  }
+  try {
+    const old = JSON.parse(localStorage.getItem(V1_KEY));
+    if (old && old.v === 1) {
+      const m = migrateV1(old);
+      localStorage.setItem(KEY, JSON.stringify(m));
+      return m;
+    }
+  } catch {
+    /* fresh */
   }
   return blank();
 }
@@ -101,7 +152,7 @@ export function arcadeMax(key, s = state) {
   return Object.values(s.arcade).reduce((t, a) => Math.max(t, a[key] || 0), 0);
 }
 
-const TITLES = ['Fresh Account', 'Chart Watcher', 'Candle Reader', 'Swing Spotter', 'Structure Mapper', 'Liquidity Seeker', 'Gap Hunter', 'Block Builder', 'Killzone Regular', 'Model Trader', 'Smart Money Sensei'];
+const TITLES = ['Student', 'Chart Reader', 'Structure Mapper', 'Liquidity Reader', 'Gap Analyst', 'Range Planner', 'Session Timer', 'Narrative Builder', 'Model Trader', 'Disciplined Trader', 'Mentorship Graduate'];
 export const levelStart = (L) => 50 * L * (L - 1);
 export function level(xp = totalXp()) {
   let L = 1;
@@ -112,17 +163,66 @@ export function level(xp = totalXp()) {
   return { L, title, from, to, pct: (xp - from) / (to - from) };
 }
 
+// ----------------------------------------------------------------------------------------- unlocking
+// A unit opens when the previous unit's test is passed (≥ 80%). Inside a unit, lessons open in order.
+// The unit test opens when every lesson in the unit is finished.
+
+export const PASS = 0.8;
+export const testPassed = (unitId, s = state) => (s.tests[unitId]?.score || 0) >= PASS;
+export function unitUnlocked(unitId) {
+  if (state.settings.unlockAll) return true;
+  const k = UNITS.findIndex((u) => u.id === unitId);
+  return k <= 0 || testPassed(UNITS[k - 1].id);
+}
 export function lessonUnlocked(id) {
   if (state.settings.unlockAll) return true;
-  const idx = LESSONS.findIndex((l) => l.id === id);
-  return idx <= 0 || !!state.lessons[LESSONS[idx - 1].id];
+  const l = LESSONS.find((x) => x.id === id);
+  if (!l || !unitUnlocked(l.unit)) return false;
+  const u = UNITS.find((x) => x.id === l.unit);
+  const k = u.lessons.findIndex((x) => x.id === id);
+  return k <= 0 || !!state.lessons[u.lessons[k - 1].id];
 }
 export function testUnlocked(unitId) {
   if (state.settings.unlockAll) return true;
-  return UNITS.find((u) => u.id === unitId).lessons.every((l) => state.lessons[l.id]);
+  return unitUnlocked(unitId) && UNITS.find((u) => u.id === unitId).lessons.every((l) => state.lessons[l.id]);
 }
-export function nextLesson() {
-  return LESSONS.find((l) => !state.lessons[l.id]) || null;
+/** What to do next: the first unfinished open lesson, else an open unit test that isn't passed yet. */
+export function nextStep() {
+  for (const u of UNITS) {
+    if (!unitUnlocked(u.id)) break;
+    const l = u.lessons.find((x) => !state.lessons[x.id]);
+    if (l) return { type: 'lesson', lesson: l, unit: u };
+    if (!testPassed(u.id)) return { type: 'test', unit: u };
+  }
+  return null;
+}
+export const nextLesson = () => {
+  const n = nextStep();
+  return n && n.type === 'lesson' ? n.lesson : null;
+};
+
+// ------------------------------------------------------------------------------------ spaced repetition
+// Leitner boxes 1–5 with intervals of 1, 2, 4, 8 and 16 days. A right answer moves a card up a box, a wrong
+// one sends it back to box 1 (due tomorrow). Card keys: 'q:<lesson>:<n>' (quiz item), 'd:<lesson>:<drill>'.
+
+export const BOX_DAYS = [1, 2, 4, 8, 16];
+export function srsRecord(key, ok) {
+  if (!key) return;
+  const c = state.srs[key] || { box: 1, n: 0 }; // a new card starts in box 1, so a right first answer moves it to box 2
+  const box = ok ? Math.min(5, c.box + 1) : 1;
+  state.srs[key] = { box, due: addDays(today(), BOX_DAYS[box - 1]), at: Date.now(), n: (c.n || 0) + 1 };
+  save();
+}
+export function srsDue(day = today(), s = state) {
+  return Object.entries(s.srs)
+    .filter(([, c]) => c.due <= day)
+    .sort((a, b) => (a[1].due < b[1].due ? -1 : a[1].due > b[1].due ? 1 : a[1].box - b[1].box))
+    .map(([k]) => k);
+}
+export function srsStats(s = state) {
+  const boxes = [0, 0, 0, 0, 0];
+  for (const c of Object.values(s.srs)) boxes[c.box - 1]++;
+  return { total: Object.keys(s.srs).length, boxes, due: srsDue(today(), s).length };
 }
 
 // --------------------------------------------------------------------------------------------- writes
@@ -166,6 +266,10 @@ export function markDaily() {
   state.daily[today()] = true;
   save();
 }
+export function markReview() {
+  state.reviews[today()] = true;
+  save();
+}
 export function setSetting(k, v) {
   state.settings[k] = v;
   state.settings.updatedAt = Date.now();
@@ -182,23 +286,26 @@ export function resetAll() {
 
 // ---------------------------------------------------------------------------------------------- badges
 
+const passedTests = (s) => UNITS.filter((u) => testPassed(u.id, s)).length;
 export const BADGES = [
-  { id: 'first', icon: '🎓', name: 'First Candle', desc: 'Finish your first lesson', test: (s) => Object.keys(s.lessons).length >= 1 },
-  { id: 'perfect', icon: '💎', name: 'Flawless', desc: 'Finish a lesson with 3 stars', test: (s) => Object.values(s.lessons).some((l) => l.stars >= 3) },
-  { id: 'streak3', icon: '🔥', name: 'On Fire', desc: '3-day streak', test: (s) => streak(s) >= 3 },
-  { id: 'streak7', icon: '📅', name: 'Weekly Ritual', desc: '7-day streak', test: (s) => streak(s) >= 7 },
-  { id: 'streak30', icon: '🏆', name: 'Unbreakable', desc: '30-day streak', test: (s) => streak(s) >= 30 },
-  { id: 'gaps', icon: '🕳️', name: 'Gap Hunter', desc: 'Spot 25 fair value gaps', test: (s) => mastery('fvg', s).r >= 25 },
-  { id: 'sweeps', icon: '🧹', name: 'Stop Hunter', desc: 'Identify 20 liquidity sweeps', test: (s) => mastery('sweep', s).r >= 20 },
+  { id: 'first', icon: '🎓', name: 'First lesson', desc: 'Finish your first lesson', test: (s) => Object.keys(s.lessons).length >= 1 },
+  { id: 'perfect', icon: '💎', name: 'Flawless', desc: 'Finish a lesson with no mistakes', test: (s) => Object.values(s.lessons).some((l) => l.stars >= 3) },
+  { id: 'streak3', icon: '🔥', name: 'Three days', desc: '3-day streak', test: (s) => streak(s) >= 3 },
+  { id: 'streak7', icon: '📅', name: 'Weekly ritual', desc: '7-day streak', test: (s) => streak(s) >= 7 },
+  { id: 'streak30', icon: '🏆', name: 'Unbroken', desc: '30-day streak', test: (s) => streak(s) >= 30 },
+  { id: 'review5', icon: '🧠', name: 'Spaced out', desc: 'Finish 5 daily reviews', test: (s) => Object.keys(s.reviews || {}).length >= 5 },
+  { id: 'box5', icon: '🗃️', name: 'Long-term memory', desc: 'Move 25 review cards to the top box', test: (s) => Object.values(s.srs || {}).filter((c) => c.box >= 5).length >= 25 },
+  { id: 'gaps', icon: '🕳️', name: 'Gap reader', desc: 'Spot 25 fair value gaps', test: (s) => mastery('fvg', s).r >= 25 },
+  { id: 'sweeps', icon: '🧹', name: 'Liquidity reader', desc: 'Read 20 liquidity runs', test: (s) => mastery('sweep', s).r >= 20 },
   { id: 'ote', icon: '🎯', name: 'Sniper', desc: '15 correct OTE entries', test: (s) => mastery('ote', s).r >= 15 },
-  { id: 'units', icon: '🗺️', name: 'Map Maker', desc: 'Pass 3 unit tests', test: (s) => Object.values(s.tests).filter((t) => t.score >= 0.8).length >= 3 },
-  { id: 'graduate', icon: '🥋', name: 'Dojo Graduate', desc: 'Pass every unit test', test: (s) => UNITS.every((u) => (s.tests[u.id]?.score || 0) >= 0.8) },
-  { id: 'sim10', icon: '📈', name: 'In the Green', desc: 'Reach +10R total in the Trade Simulator', test: (s) => simR(s) >= 10 },
-  { id: 'patience', icon: '🧘', name: 'Patience Pays', desc: 'Correctly wait on 10 no-trade setups', test: (s) => arcadeSum('simWaits', s) >= 10 },
-  { id: 'speed15', icon: '⚡', name: 'Quick Eyes', desc: 'Score 15 in Speed Spot', test: (s) => arcadeMax('speed', s) >= 15 },
+  { id: 'units', icon: '🗺️', name: 'Map maker', desc: 'Pass 3 unit tests', test: (s) => passedTests(s) >= 3 },
+  { id: 'graduate', icon: '🥋', name: 'Graduate', desc: 'Pass every unit test', test: (s) => passedTests(s) === UNITS.length },
+  { id: 'sim10', icon: '📈', name: 'In the green', desc: 'Reach +10R total in the simulator', test: (s) => simR(s) >= 10 },
+  { id: 'patience', icon: '🧘', name: 'Patience pays', desc: 'Correctly stand aside on 10 no-setup charts', test: (s) => arcadeSum('simWaits', s) >= 10 },
+  { id: 'speed15', icon: '⚡', name: 'Quick eyes', desc: 'Score 15 in Speed Spot', test: (s) => arcadeMax('speed', s) >= 15 },
   { id: 'survive20', icon: '❤️', name: 'Survivor', desc: 'Reach 20 in Survival', test: (s) => arcadeMax('survival', s) >= 20 },
   { id: 'xp1000', icon: '⭐', name: 'Grinder', desc: 'Earn 1,000 XP', test: (s) => totalXp(s) >= 1000 },
-  { id: 'xp5000', icon: '🌟', name: 'Obsessed', desc: 'Earn 5,000 XP', test: (s) => totalXp(s) >= 5000 },
+  { id: 'xp5000', icon: '🌟', name: 'Committed', desc: 'Earn 5,000 XP', test: (s) => totalXp(s) >= 5000 },
 ];
 
 /** Award any newly-earned badges; returns the new ones. */
@@ -241,7 +348,9 @@ function merge(a, b) {
       for (const [k, v] of Object.entries(ar)) o[k] = Math.max(o[k] || 0, v);
     }
     for (const [id, at] of Object.entries(s.badges || {})) out.badges[id] = Math.min(out.badges[id] || Infinity, at);
+    for (const [k, c] of Object.entries(s.srs || {})) if (!out.srs[k] || c.at > out.srs[k].at) out.srs[k] = c;
     Object.assign(out.daily, s.daily || {});
+    Object.assign(out.reviews, s.reviews || {});
   }
   const newer = (a.settings?.updatedAt || 0) >= (b.settings?.updatedAt || 0) ? a : b;
   out.settings = { ...blank().settings, ...newer.settings };
@@ -250,22 +359,22 @@ function merge(a, b) {
 
 /** A copy-paste code holding all progress (base64 of the JSON, prefixed so we can recognise it). */
 export function exportCode() {
-  const json = JSON.stringify(state);
-  const bytes = new TextEncoder().encode(json);
+  const bytes = new TextEncoder().encode(JSON.stringify(state));
   let bin = '';
   for (const b of bytes) bin += String.fromCharCode(b);
-  return `DOJO1:${btoa(bin)}`;
+  return `DOJO2:${btoa(bin)}`;
 }
 
-/** Merge a code from another device into this one. Returns true on success. */
+/** Merge a code from another device into this one (DOJO2, or DOJO1 from the original app). True on success. */
 export function importCode(code) {
-  const m = String(code || '').trim().match(/^DOJO1:([A-Za-z0-9+/=\s]+)$/);
+  const m = String(code || '').trim().match(/^DOJO([12]):([A-Za-z0-9+/=\s]+)$/);
   if (!m) return false;
   try {
-    const bin = atob(m[1].replace(/\s+/g, ''));
-    const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
-    if (!data || data.v !== 1) return false;
-    state = merge(state, data);
+    const bin = atob(m[2].replace(/\s+/g, ''));
+    let data = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+    if (data && data.v === 1) data = migrateV1(data);
+    if (!data || data.v !== 2) return false;
+    state = merge(state, normalize(data));
     save();
     checkBadges();
     return true;
@@ -274,4 +383,4 @@ export function importCode(code) {
   }
 }
 
-export const _test = { merge, blank };
+export const _test = { merge, blank, migrateV1 };

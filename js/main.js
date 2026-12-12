@@ -1,35 +1,53 @@
-// Chart Dojo — app shell: routing, screens, the quiz runner, arcade modes and the trade simulator.
+// Chart Dojo Pro — app shell: routing, screens, the lesson flow, the quiz runner, review, practice and reference.
 
-import { DRILLS, mcQ } from './drills.js';
+import { DRILLS, quizQ } from './drills.js';
 import { drawChart } from './chart.js';
-import { UNITS, LESSONS, CONCEPTS, lessonById, unitById } from './curriculum.js';
+import { UNITS, LESSONS, CONCEPTS, GLOSSARY, EPISODES, PLAYLIST, lessonById, unitById, episode, refLabel } from './content.js';
 import { makeRng } from './market.js';
+import { md, inline, esc } from './md.js';
 import * as P from './progress.js';
 import { sound, buzz, confetti } from './fx.js';
-import { wick, TIPS_GOOD, TIPS_BAD } from './mascot.js';
+import { wick } from './mascot.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const view = $('#view');
 const rnd = () => (Math.random() * 2 ** 31) >>> 0;
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 let cleanup = null; // current screen's teardown (timers, listeners)
 
-// -------------------------------------------------------------------------------------------- helpers
+// ---------------------------------------------------------------------------------------- questions
+// A spec is either a quiz item {quiz, lesson, n} or a drill {d, args, lesson}. Specs carry a review-queue key.
+
+const hasDrill = (d) => typeof DRILLS[d] === 'function';
 
 function makeQ(spec, seed = rnd()) {
-  if (spec.mc) return mcQ({ ...spec.mc, concept: spec.mc.concept || spec.concept }, seed);
-  return DRILLS[spec.drill](seed, spec.args || {});
+  const q = spec.quiz ? quizQ(spec.quiz, seed, spec.lesson.concept) : DRILLS[spec.d](seed, spec.args || {});
+  if (spec.lesson && !q.concept) q.concept = spec.lesson.concept;
+  if (spec._retry) q._retry = true; // second tries don't count twice in the review queue
+  return q;
 }
+const quizSpecs = (l) => l.quiz.map((quiz, n) => ({ quiz, lesson: l, n, key: `q:${l.id}:${n}` }));
+const drillSpecs = (l) => l.drills.filter((d) => hasDrill(d.d)).map((d) => ({ ...d, lesson: l, key: `d:${l.id}:${d.d}` }));
+
+/** Review-queue key → spec (null if the item no longer exists or its drill isn't built yet). */
+function specFromKey(key) {
+  const [t, id, x] = key.split(':');
+  const l = lessonById(id);
+  if (!l) return null;
+  if (t === 'q') return l.quiz[+x] ? { quiz: l.quiz[+x], lesson: l, n: +x, key } : null;
+  const d = l.drills.find((dd) => dd.d === x);
+  return d && hasDrill(x) ? { ...d, lesson: l, key } : null;
+}
+
 function weighted(r, list) {
   const tot = list.reduce((t, x) => t + (x.w || 1), 0);
   let k = r() * tot;
   for (const x of list) if ((k -= x.w || 1) < 0) return x;
   return list[list.length - 1];
 }
-function shuffle(a) {
-  return makeRng(rnd()).shuffle(a);
-}
-function unlockedLessons() {
+const shuffle = (a) => makeRng(rnd()).shuffle(a);
+const sample = (a, n) => shuffle(a).slice(0, n);
+
+function openLessons() {
   const s = P.get();
   const done = LESSONS.filter((l) => s.lessons[l.id]);
   const next = P.nextLesson();
@@ -39,8 +57,8 @@ function unlockedLessons() {
 function drillPool(lessons) {
   const seen = new Set();
   const out = [];
-  for (const l of lessons) for (const d of l.drills) {
-    const k = d.drill + JSON.stringify(d.args);
+  for (const l of lessons) for (const d of drillSpecs(l)) {
+    const k = d.d + JSON.stringify(d.args || {});
     if (!seen.has(k)) {
       seen.add(k);
       out.push({ ...d, w: 1 });
@@ -48,6 +66,26 @@ function drillPool(lessons) {
   }
   return out;
 }
+
+/** A source ref: {ep, t, url} from curriculum.json, or 'ep@minute' from a drill. */
+function srcRef(src) {
+  if (!src) return null;
+  if (typeof src === 'object') return src;
+  const m = String(src).match(/^(\d+)@(\d+)$/);
+  if (!m) return null;
+  const e = episode(+m[1]);
+  if (!e) return null;
+  const t = +m[2] * 60;
+  return { ep: e.ep, t, url: `https://www.youtube.com/watch?v=${e.videoId}&t=${t}s` };
+}
+function srcChip(src) {
+  const r = srcRef(src);
+  if (!r) return '';
+  const e = episode(r.ep);
+  return `<a class="src-chip" href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(e ? e.topic : '')}">▶ ${esc(refLabel(r))}</a>`;
+}
+
+// ------------------------------------------------------------------------------------------- chrome
 
 function toast(html, kind = '') {
   const t = document.createElement('div');
@@ -61,31 +99,26 @@ function gainXp(n) {
   const up = P.addXp(n);
   if (up) {
     sound('level');
-    confetti(160);
-    toast(`<b>Level ${up.L}!</b> You are now a <b>${esc(up.title)}</b>`, 'gold');
+    toast(`Level ${up.L} · <b>${esc(up.title)}</b>`, 'gold');
   }
 }
 function badgeToasts() {
-  for (const b of P.checkBadges()) {
-    toast(`${b.icon} Badge unlocked: <b>${esc(b.name)}</b>`, 'violet');
-  }
+  for (const b of P.checkBadges()) toast(`${b.icon} Badge: <b>${esc(b.name)}</b>`, 'violet');
 }
 
-// -------------------------------------------------------------------------------------------- chrome
-
 function renderTop() {
-  const xp = P.totalXp();
-  const lv = P.level(xp);
-  const st = P.streak();
+  const lv = P.level(P.totalXp());
   const todayXp = P.xpOn(P.today());
   const goal = P.get().settings.goal;
   const pct = Math.min(1, todayXp / goal);
+  const due = P.srsStats().due;
   $('#top').innerHTML = `
-    <a href="#/" class="brand" aria-label="Chart Dojo home">${wick('happy', 30, 'brand-wick')}<span>Chart Dojo</span></a>
+    <a href="#/" class="brand" aria-label="Chart Dojo Pro home"><span class="brand-mark" aria-hidden="true"></span><span>Chart Dojo <b>Pro</b></span></a>
     <div class="top-stats">
-      <span class="pill" title="Day streak">🔥 <b>${st}</b></span>
+      ${due ? `<a href="#/review" class="pill" title="Review cards due">Review <b>${due}</b></a>` : ''}
+      <span class="pill" title="Day streak">🔥 <b>${P.streak()}</b></span>
       <span class="pill ring-pill" title="Daily goal: ${todayXp}/${goal} XP">
-        <svg viewBox="0 0 36 36" width="22" height="22"><circle cx="18" cy="18" r="15" class="ring-bg"/><circle cx="18" cy="18" r="15" class="ring-fg" style="stroke-dasharray:${(pct * 94.2).toFixed(1)} 94.2"/></svg>
+        <svg viewBox="0 0 36 36" width="18" height="18"><circle cx="18" cy="18" r="15" class="ring-bg"/><circle cx="18" cy="18" r="15" class="ring-fg" style="stroke-dasharray:${(pct * 94.2).toFixed(1)} 94.2"/></svg>
         <b>${todayXp}</b>
       </span>
       <a href="#/me" class="pill lv-pill" title="${esc(lv.title)}">Lv <b>${lv.L}</b></a>
@@ -93,133 +126,154 @@ function renderTop() {
 }
 
 function setChrome(mode) {
-  document.body.dataset.mode = mode; // 'main' shows top bar + nav; 'focus' hides them (quizzes)
+  document.body.dataset.mode = mode; // 'main' shows top bar + nav; 'focus' hides them (lessons, quizzes)
   const tab = (location.hash.split('/')[1] || '').split('?')[0];
-  document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.tab === (tab || 'learn')));
+  const map = { '': 'learn', unit: 'learn', practice: 'practice', sim: 'practice', speed: 'practice', survival: 'practice', ref: 'ref', me: 'me' };
+  document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.tab === (map[tab] || 'learn')));
 }
+
+const DISCLAIMER = '<p class="disclaimer">Unofficial study tool for the ICT 2022 Mentorship playlist. Not affiliated with ICT (Inner Circle Trader). Lesson text is paraphrased; each lesson links to the original video at the timestamp. Charts are simulated. Educational only, not financial advice. Practise on paper or demo.</p>';
 
 // ---------------------------------------------------------------------------------------------- home
-
-function greeting(xp) {
-  const s = P.get();
-  const todayXp = P.xpOn(P.today());
-  const h = new Date().getHours();
-  const hi = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-  if (xp === 0) return 'Hi, I’m <b>Wick</b>! 👋 I’ll teach you how <b>smart money</b> moves the chart. Ready?';
-  if (todayXp >= s.settings.goal) return `Daily goal smashed! 🎯 <b>${todayXp} XP</b> today. Want to try the <b>Trade Simulator</b>?`;
-  const st = P.streak();
-  if (st >= 2 && todayXp === 0) return `${hi}! Your <b>🔥 ${st}-day streak</b> is waiting. One lesson keeps it alive!`;
-  return `${hi}! <b>${s.settings.goal - todayXp} XP</b> to go for today’s goal. You’ve got this 💪`;
-}
 
 function home() {
   setChrome('main');
   const s = P.get();
-  const xp = P.totalXp();
-  const lv = P.level(xp);
-  const next = P.nextLesson();
+  const step = P.nextStep();
+  const st = P.srsStats();
   const dailyDone = !!s.daily[P.today()];
-  const reviewable = LESSONS.some((l) => s.lessons[l.id]);
+  const anyDone = LESSONS.some((l) => s.lessons[l.id]);
+  const doneN = LESSONS.filter((l) => s.lessons[l.id]).length;
+  let cont = '<div class="done-all">Every unit passed. Keep the skill sharp with daily review and the simulator.</div>';
+  if (step && step.type === 'lesson') {
+    const k = UNITS.indexOf(step.unit);
+    cont = `<div class="eyebrow">Unit ${k} · ${esc(step.unit.title)}</div>
+      <h2 class="cont-title">${esc(step.lesson.title)}</h2>
+      <a class="btn primary big" href="#/lesson/${step.lesson.id}" data-testid="continue">${doneN === 0 ? 'Start the course' : 'Continue'} →</a>`;
+  } else if (step) {
+    cont = `<div class="eyebrow">Unit ${UNITS.indexOf(step.unit)} · ${esc(step.unit.title)}</div>
+      <h2 class="cont-title">Unit test</h2><p class="muted small">Score 80% to open the next unit.</p>
+      <a class="btn primary big" href="#/test/${step.unit.id}" data-testid="continue">Take the unit test →</a>`;
+  }
   view.innerHTML = `
-    <section class="hero card">
-      <div class="hero-greet">${wick(xp === 0 ? 'wow' : P.xpOn(P.today()) >= s.settings.goal ? 'cheer' : 'happy', 78, 'bob')}<div class="bubble">${greeting(xp)}</div></div>
-      <div class="hero-lv">
-        <div class="lv-badge">${lv.L}</div>
-        <div class="grow">
-          <div class="lv-title">${esc(lv.title)}</div>
-          <div class="bar"><i style="width:${(lv.pct * 100).toFixed(1)}%"></i></div>
-          <div class="muted small">${xp - lv.from} / ${lv.to - lv.from} XP to level ${lv.L + 1}</div>
-        </div>
-      </div>
-      ${next ? `<a class="btn primary big" href="#/lesson/${next.id}" data-testid="continue">${LESSONS.indexOf(next) === 0 ? 'Start learning' : 'Continue'}: ${esc(next.title)} →</a>` : '<div class="done-all">🥋 Every lesson finished. Keep your edge sharp in the Arcade.</div>'}
+    <section class="card hero">
+      ${cont}
+      <div class="hero-meta muted small">${doneN} of ${LESSONS.length} lessons · ${UNITS.filter((u) => P.testPassed(u.id)).length} of ${UNITS.length} units passed</div>
     </section>
 
     <div class="quick">
-      <a class="card quick-card ${dailyDone ? 'is-done' : ''}" href="#/daily" data-testid="daily">
-        <span class="qi">📆</span><b>Daily challenge</b><span class="muted small">${dailyDone ? 'Done today ✓' : '5 questions · +30 XP bonus'}</span>
+      <a class="card quick-card ${anyDone ? '' : 'is-locked'}" href="${anyDone ? '#/review' : '#/'}" data-testid="review">
+        <b>Daily review</b><span class="muted small">${anyDone ? (st.due ? `${st.due} card${st.due === 1 ? '' : 's'} due` : 'Nothing due · practise weak spots') : 'Finish a lesson first'}</span>
       </a>
-      <a class="card quick-card ${reviewable ? '' : 'is-locked'}" href="${reviewable ? '#/review' : '#/'}">
-        <span class="qi">🧠</span><b>Review weak spots</b><span class="muted small">${reviewable ? 'Practise what you miss most' : 'Finish a lesson first'}</span>
+      <a class="card quick-card ${dailyDone ? 'is-done' : ''}" href="#/daily" data-testid="daily">
+        <b>Daily challenge</b><span class="muted small">${dailyDone ? 'Done today ✓' : '5 questions · +30 XP'}</span>
       </a>
     </div>
 
+    <h2 class="sec">Course <span class="muted small">ICT 2022 Mentorship · ${PLAYLIST?.episodes || EPISODES.length} episodes</span></h2>
     ${UNITS.map((u, ui) => unitHtml(u, ui)).join('')}
-
-    <p class="disclaimer">Unofficial study tool for concepts popularised by ICT (Inner Circle Trader) and the "Smart Money Concepts" community. Not affiliated with them. Charts are simulated. Educational only, not financial advice. Trading involves risk of loss.</p>`;
+    ${DISCLAIMER}`;
 }
 
 function unitHtml(u, ui) {
   const s = P.get();
+  const open = P.unitUnlocked(u.id);
   const doneN = u.lessons.filter((l) => s.lessons[l.id]).length;
-  const testOpen = P.testUnlocked(u.id);
+  const passed = P.testPassed(u.id);
   const t = s.tests[u.id];
+  const testOpen = P.testUnlocked(u.id);
+  const current = open && !passed;
   return `
-    <section class="unit" style="--u:${u.color}">
-      <header class="unit-head">
-        <div><div class="unit-no">Unit ${ui + 1}</div><h2>${esc(u.title)}</h2><div class="muted small">${esc(u.sub)}</div></div>
-        <div class="unit-count">${doneN}/${u.lessons.length}</div>
-      </header>
-      <div class="path">
-        ${u.lessons.map((l, k) => {
-          const open = P.lessonUnlocked(l.id);
-          const st = s.lessons[l.id]?.stars || 0;
-          const isNext = P.nextLesson()?.id === l.id;
-          return `<a class="node ${open ? '' : 'is-locked'} ${st ? 'is-done' : ''} ${isNext ? 'is-next' : ''}" style="--x:${[0, 1, 0, -1][k % 4]}" href="${open ? `#/lesson/${l.id}` : '#/'}" data-lesson="${l.id}" aria-label="${esc(l.title)}${open ? '' : ' (locked)'}">
-            <span class="node-btn">${open ? l.icon : '🔒'}</span>
-            <span class="node-label">${esc(l.title)}</span>
-            <span class="stars">${[1, 2, 3].map((n) => `<i class="${n <= st ? 'on' : ''}">★</i>`).join('')}</span>
-          </a>`;
+    <details class="unit ${open ? '' : 'is-locked'} ${passed ? 'is-passed' : ''}" style="--u:${u.color}" ${current ? 'open' : ''} data-unit="${u.id}">
+      <summary class="unit-head">
+        <span class="unit-no">${String(ui).padStart(2, '0')}</span>
+        <span class="grow"><b class="unit-title">${esc(u.title)}</b><span class="muted small unit-sub">${esc(u.sub)}</span>
+          <span class="bar thin"><i style="width:${(doneN / u.lessons.length) * 100}%"></i></span></span>
+        <span class="unit-count muted small">${passed ? 'Passed' : open ? `${doneN}/${u.lessons.length}` : 'Locked'}</span>
+      </summary>
+      <ol class="lesson-list">
+        ${u.lessons.map((l) => {
+          const lo = P.lessonUnlocked(l.id);
+          const stars = s.lessons[l.id]?.stars || 0;
+          return `<li><a class="lrow ${lo ? '' : 'is-locked'} ${stars ? 'is-done' : ''}" href="${lo ? `#/lesson/${l.id}` : '#/'}" data-lesson="${l.id}" aria-label="${esc(l.title)}${lo ? '' : ' (locked)'}">
+            <span class="lrow-icon" aria-hidden="true">${l.icon}</span><span class="grow">${esc(l.title)}</span>
+            <span class="lrow-state">${stars ? `<span class="stars">${[1, 2, 3].map((n) => `<i class="${n <= stars ? 'on' : ''}">★</i>`).join('')}</span>` : lo ? '<span class="muted small">Start</span>' : '<span class="lock" aria-hidden="true">🔒</span>'}</span>
+          </a></li>`;
         }).join('')}
-        <a class="node test ${testOpen ? '' : 'is-locked'} ${t && t.score >= 0.8 ? 'is-done' : ''}" href="${testOpen ? `#/test/${u.id}` : '#/'}" aria-label="Unit test">
-          <span class="node-btn">${testOpen ? '🏁' : '🔒'}</span>
-          <span class="node-label">Unit test</span>
-          <span class="muted small">${t ? `best ${Math.round(t.score * 100)}%` : 'pass with 80%'}</span>
-        </a>
-      </div>
-    </section>`;
+        <li><a class="lrow test ${testOpen ? '' : 'is-locked'} ${passed ? 'is-done' : ''}" href="${testOpen ? `#/test/${u.id}` : '#/'}" data-test="${u.id}">
+          <span class="lrow-icon" aria-hidden="true">🏁</span><span class="grow">Unit test</span>
+          <span class="lrow-state muted small">${t ? `best ${Math.round(t.score * 100)}%` : 'pass with 80%'}</span>
+        </a></li>
+      </ol>
+    </details>`;
 }
 
 // -------------------------------------------------------------------------------------------- lesson
+// Pages: intro (goals + sources) → cards (with worked chart examples) → rules & common mistakes → quiz → drills.
 
 function lessonScreen(id) {
   const lesson = lessonById(id);
   if (!lesson || !P.lessonUnlocked(id)) return go('#/');
   setChrome('focus');
+  const unit = unitById(lesson.unit);
+  const pages = ['intro', ...lesson.cards.map((_, k) => k), 'rules'];
   let k = 0;
   const draw = () => {
-    const c = lesson.cards[k];
+    const pg = pages[k];
+    let body = '';
+    if (pg === 'intro') {
+      body = `<div class="eyebrow">Unit ${UNITS.indexOf(unit)} · ${esc(unit.title)}</div>
+        <h1>${lesson.icon} ${esc(lesson.title)}</h1>
+        <h3 class="box-h">In this lesson you will</h3>
+        <ul class="goals">${lesson.goals.map((g) => `<li>${inline(g)}</li>`).join('')}</ul>
+        <h3 class="box-h">Sources</h3>
+        <p class="muted small">Watch alongside: each chip opens the episode at that minute on YouTube.</p>
+        <div class="src-strip" data-testid="sources">${lesson.src.map(srcChip).join('')}</div>`;
+    } else if (pg === 'rules') {
+      body = `<div class="eyebrow">${esc(lesson.title)} · summary</div>
+        <h1>Before the quiz</h1>
+        <section class="callout rules"><h3>Rules</h3><ul>${lesson.rules.map((x) => `<li>${inline(x)}</li>`).join('')}</ul></section>
+        <section class="callout mistakes"><h3>Common mistakes</h3><ul>${lesson.mistakes.map((x) => `<li>${inline(x)}</li>`).join('')}</ul></section>`;
+    } else {
+      const c = lesson.cards[pg];
+      const ex = c.ex && hasDrill(c.ex.d);
+      body = `<div class="eyebrow">${esc(lesson.title)} · ${pg + 1}/${lesson.cards.length}</div>
+        <h1>${esc(c.h)}</h1>
+        <div class="lesson-text">${md(c.md)}</div>
+        ${ex ? '<figure class="example"><div class="ex-chart"></div><figcaption><span class="muted small ex-cap"></span><button class="btn ghost small ex-new" type="button">New example</button></figcaption></figure>' : ''}`;
+    }
     view.innerHTML = `
       <div class="focus">
         <header class="q-top">
           <a class="q-close" href="#/" aria-label="Close lesson">✕</a>
-          <div class="q-bar"><i style="width:${((k + 1) / (lesson.cards.length + 1)) * 100}%"></i></div>
-          <span class="q-hud">${lesson.icon}</span>
+          <div class="q-bar"><i style="width:${((k + 1) / (pages.length + 1)) * 100}%"></i></div>
+          <span class="q-hud muted small">${k + 1}/${pages.length}</span>
         </header>
-        <article class="lesson-card"><div class="lesson-wick">${wick(k === lesson.cards.length - 1 ? 'wow' : 'think', 52)}</div>
-          <div class="muted small">${esc(lesson.title)} · ${k + 1}/${lesson.cards.length}</div>
-          <h1>${esc(c.h)}</h1>
-          <div class="lesson-text">${c.html}</div>
-          ${c.live === 'kz' ? kzTable() : ''}
-          ${c.ex ? '<figure class="example"><div class="ex-chart"></div><figcaption><span class="muted small ex-cap"></span><button class="btn ghost small ex-new" type="button">↻ New example</button></figcaption></figure>' : ''}
-        </article>
+        <article class="lesson-card" data-page="${pg}">${body}</article>
         <footer class="q-foot">
           ${k > 0 ? '<button class="btn ghost" type="button" data-act="back">Back</button>' : '<span></span>'}
-          <button class="btn primary" type="button" data-act="next" data-testid="lesson-next">${k < lesson.cards.length - 1 ? 'Next' : 'Practice →'}</button>
+          <button class="btn primary" type="button" data-act="next" data-testid="lesson-next">${pg === 'rules' ? 'Start the quiz →' : 'Next'}</button>
         </footer>
       </div>`;
-    if (c.ex) {
+    const c = typeof pg === 'number' ? lesson.cards[pg] : null;
+    if (c && c.ex && hasDrill(c.ex.d)) {
       const ex = () => {
-        const q = makeQ(c.ex);
-        drawChart($('.ex-chart'), { candles: q.candles, inst: q.inst, levels: q.levels, ann: [...(q.ann || []).filter((a) => a.t !== 'zone'), ...q.reveal] });
-        $('.ex-cap').innerHTML = q.answerLabel && q.kind === 'choice' ? `Answer: <b>${q.answerLabel}</b>` : 'Worked example';
+        const q = makeQ({ d: c.ex.d, args: c.ex.args, lesson });
+        if (!q.candles) {
+          $('.example').hidden = true;
+          return;
+        }
+        drawChart($('.ex-chart'), { candles: q.candles, inst: q.inst, levels: q.levels, times: q.times, ann: [...(q.ann || []).filter((a) => a.t !== 'zone'), ...(q.reveal || [])] });
+        $('.ex-cap').innerHTML = q.answerLabel && q.kind === 'choice' ? `Worked example · <b>${q.answerLabel}</b>` : 'Worked example';
       };
       ex();
       $('.ex-new').onclick = ex;
     }
     $('[data-act=next]').onclick = () => {
-      if (k < lesson.cards.length - 1) {
+      if (k < pages.length - 1) {
         k++;
         draw();
+        window.scrollTo(0, 0);
       } else practice();
     };
     const back = $('[data-act=back]');
@@ -229,54 +283,47 @@ function lessonScreen(id) {
     };
   };
   const practice = () => {
-    const mcs = shuffle(lesson.mc).slice(0, 3).map((m) => ({ mc: m, concept: lesson.concept }));
     const r = makeRng(rnd());
-    const items = [];
-    for (let n = 0; n < 7 - mcs.length; n++) items.push(weighted(r, lesson.drills));
+    const drills = drillSpecs(lesson);
+    const extra = drills.length ? Array.from({ length: Math.min(5, Math.max(3, drills.length * 2)) }, () => weighted(r, drills)) : [];
     runQuiz({
       title: lesson.title,
-      queue: shuffle([...items, ...mcs]),
+      queue: [...shuffle(quizSpecs(lesson)), ...extra],
       retryWrong: true,
+      exit: '#/',
       onFinish: (res) => {
         const stars = res.mistakes === 0 ? 3 : res.mistakes <= 2 ? 2 : 1;
+        const first = !P.get().lessons[lesson.id];
         P.finishLesson(lesson.id, stars);
-        gainXp(20 + (stars === 3 ? 10 : 0));
-        return { stars, bonus: 20 + (stars === 3 ? 10 : 0), headline: stars === 3 ? 'Flawless!' : 'Lesson complete!' };
+        const bonus = (first ? 20 : 5) + (stars === 3 ? 10 : 0);
+        gainXp(bonus);
+        const nx = P.nextStep();
+        return {
+          stars,
+          bonus,
+          headline: stars === 3 ? 'Lesson complete, no mistakes' : 'Lesson complete',
+          extra: `<p class="muted small">The quiz items and drills from this lesson are now in your review queue.</p>`,
+          nextHref: nx ? (nx.type === 'lesson' ? `#/lesson/${nx.lesson.id}` : `#/test/${nx.unit.id}`) : '#/',
+          nextLabel: nx ? (nx.type === 'lesson' ? `Next: ${nx.lesson.title}` : 'Take the unit test') : 'Done',
+        };
       },
     });
   };
   draw();
 }
 
-function kzTable() {
-  const now = new Date();
-  const m = now.toLocaleString('en-US', { timeZone: 'America/New_York', timeZoneName: 'shortOffset' }).match(/GMT([+-]\d+)/);
-  const ny = m ? Number(m[1]) * 60 : -300;
-  const local = -now.getTimezoneOffset();
-  const fmt = (nyMin, off) => {
-    const t = (((nyMin - ny + off) % 1440) + 1440) % 1440;
-    return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-  };
-  const rows = [['Asian session', 20 * 60, 24 * 60], ['London killzone', 120, 300], ['New York AM', 420, 600], ['NY Silver Bullet', 600, 660], ['London close', 600, 720]];
-  const showLocal = local !== 330;
-  return `<table class="kz">
-    <thead><tr><th></th><th>New York</th><th>India (IST)</th>${showLocal ? '<th>Your time</th>' : ''}</tr></thead>
-    <tbody>${rows.map(([n, a, b]) => `<tr><td>${n}</td><td>${fmt(a, ny)}–${fmt(b, ny)}</td><td><b>${fmt(a, 330)}–${fmt(b, 330)}</b></td>${showLocal ? `<td>${fmt(a, local)}–${fmt(b, local)}</td>` : ''}</tr>`).join('')}</tbody>
-  </table>
-  <p class="muted small">New York is on ${ny === -240 ? 'summer time (EDT, UTC−4)' : 'winter time (EST, UTC−5)'} today. India doesn’t change its clocks, so these IST times move by an hour when the US does.</p>`;
-}
-
 // ------------------------------------------------------------------------------------------- quizzes
 
 /**
- * opts: { title, queue: [spec] | next: () => spec, retryWrong, mode: 'learn'|'test'|'speed'|'survival',
- *         seconds, lives, xpEach, onFinish(res) → {stars?, bonus?, headline, extra?} }
+ * opts: { title, queue: [spec] | next: () => spec, retryWrong, mode: 'learn'|'test'|'review'|'speed'|'survival',
+ *         seconds, lives, xpEach, exit, onFinish(res) → {stars?, bonus?, headline, extra?, nextHref?, nextLabel?} }
  */
 function runQuiz(opts) {
   setChrome('focus');
   const queue = opts.queue ? opts.queue.slice() : [];
   const retried = new Set();
   const mode = opts.mode || 'learn';
+  const timed = mode === 'speed' || mode === 'survival';
   let idx = 0;
   let correct = 0;
   let answered = 0;
@@ -296,8 +343,8 @@ function runQuiz(opts) {
   const total = () => (opts.queue ? queue.length : 0);
   function hud() {
     if (mode === 'speed') return `⏱ <b class="${timeLeft <= 10 ? 't-bear' : ''}">${timeLeft}s</b> · <b>${correct}</b>`;
-    if (mode === 'survival') return `${'❤️'.repeat(lives)}${'🖤'.repeat(Math.max(0, (opts.lives || 0) - lives))} · <b>${correct}</b>`;
-    return combo >= 2 ? `🔥 ${combo}` : '';
+    if (mode === 'survival') return `${'●'.repeat(lives)}${'○'.repeat(Math.max(0, (opts.lives || 0) - lives))} · <b>${correct}</b>`;
+    return `${Math.min(idx + 1, total())}/${total()}`;
   }
   function barPct() {
     if (mode === 'speed') return (timeLeft / opts.seconds) * 100;
@@ -323,14 +370,16 @@ function runQuiz(opts) {
 
   function draw() {
     const isChart = !!q.candles;
+    const isQuiz = !!q._spec.quiz;
     view.innerHTML = `
       <div class="focus quiz" data-kind="${q.kind}">
         <header class="q-top">
           <button class="q-close" type="button" aria-label="Quit">✕</button>
           <div class="q-bar"><i style="width:${barPct()}%"></i></div>
-          <span class="q-hud" aria-live="polite">${hud()}</span>
+          <span class="q-hud muted small" aria-live="polite">${hud()}</span>
         </header>
         <div class="q-body">
+          <div class="eyebrow">${isQuiz ? 'Quiz' : 'Drill'}${q._spec.lesson ? ` · ${esc(q._spec.lesson.title)}` : ''}${q._retry ? ' · second try' : ''}</div>
           <p class="q-prompt">${q.prompt}</p>
           ${isChart ? '<div class="q-chart"></div>' : ''}
           ${q.kind === 'candle' || q.kind === 'point' ? `<div class="q-nudge"><span class="muted small">${q.kind === 'candle' ? 'Tap a candle, fine-tune with ◀ ▶' : 'Tap the chart, fine-tune with the arrows'}</span>
@@ -338,7 +387,7 @@ function runQuiz(opts) {
               <button type="button" data-n="-1,0" aria-label="Left">◀</button><button type="button" data-n="1,0" aria-label="Right">▶</button>
               ${q.kind === 'point' ? '<button type="button" data-n="0,1" aria-label="Up">▲</button><button type="button" data-n="0,-1" aria-label="Down">▼</button>' : ''}
             </div></div>` : ''}
-          ${q.kind === 'choice' ? `<div class="q-options">${q.options.map((o, k) => `<button type="button" class="opt" data-choice="${esc(o.id)}"><span class="key">${k + 1}</span>${o.label}</button>`).join('')}</div>` : ''}
+          ${q.kind === 'choice' ? `<div class="q-options">${q.options.map((o, k) => `<button type="button" class="opt" data-choice="${esc(o.id)}"><span class="key">${k + 1}</span><span>${o.label}</span></button>`).join('')}</div>` : ''}
           ${q.kind === 'zone' ? `<div class="q-options zones">${q.zones.map((z) => `<button type="button" class="opt" data-zone="${z}">Zone ${z}</button>`).join('')}</div>` : ''}
         </div>
         <footer class="q-foot">
@@ -351,6 +400,7 @@ function runQuiz(opts) {
         candles: q.candles,
         inst: q.inst,
         levels: q.levels,
+        times: q.times,
         ann: [...(q.ann || [])],
         tap: q.kind === 'candle' || q.kind === 'point' || q.kind === 'zone' ? q.kind : null,
         onSelect: (s) => {
@@ -361,7 +411,7 @@ function runQuiz(opts) {
       });
     } else chart = null;
     $('.q-close').onclick = () => {
-      if (mode === 'speed' || mode === 'survival' || answered === 0 || confirm('Quit? Progress in this session is lost (XP you earned stays).')) {
+      if (timed || answered === 0 || confirm('Quit? This session is lost (XP you earned stays).')) {
         ended = true;
         clearInterval(timer);
         go(opts.exit || '#/');
@@ -400,6 +450,7 @@ function runQuiz(opts) {
     answered++;
     const res = q.check(sel) || { ok: false };
     P.record(q.concept, res.ok);
+    if (q._spec.key && !q._retry && !timed) P.srsRecord(q._spec.key, res.ok);
     if (chart) {
       chart.lock();
       chart.addAnn(q.reveal || []);
@@ -414,29 +465,31 @@ function runQuiz(opts) {
     });
     const foot = $('.q-foot');
     const fb = $('.q-feedback');
+    const src = q.src || (q._spec.quiz && q._spec.quiz.src);
+    const why = `${q.why ? `<div class="why">${q.why}</div>` : ''}${src ? `<div class="why-src">${srcChip(src)}</div>` : ''}`;
     if (res.ok) {
       correct++;
       combo++;
       bestCombo = Math.max(bestCombo, combo);
-      const gain = (opts.xpEach ?? 10) + (mode !== 'speed' && mode !== 'survival' && combo >= 3 ? 5 : 0);
+      const gain = opts.xpEach ?? 10;
       xpEarned += gain;
       gainXp(gain);
       sound('good');
-      buzz(15);
+      buzz(12);
       foot.classList.add('good');
-      fb.innerHTML = `${wick('cheer', 46, 'fb-wick')}<b>${TIPS_GOOD[correct % TIPS_GOOD.length]}</b> +${gain} XP ${combo >= 3 ? `· 🔥 ${combo} in a row` : ''}<div class="why">${q.why || ''}</div>`;
+      fb.innerHTML = `<b>Correct</b> <span class="muted small">+${gain} XP</span>${why}`;
     } else {
       mistakes++;
       combo = 0;
       sound('bad');
-      buzz([30, 40, 30]);
+      buzz([25, 30, 25]);
       foot.classList.add('bad');
-      fb.innerHTML = `${wick('sad', 46, 'fb-wick')}<b>${TIPS_BAD[mistakes % TIPS_BAD.length]}</b> ${res.msg || ''}${q.kind === 'choice' && q.answerLabel ? `<div>Answer: <b>${q.answerLabel}</b></div>` : ''}<div class="why">${q.why || ''}</div>`;
+      fb.innerHTML = `<b>Not quite.</b> ${res.msg || ''}${q.kind === 'choice' && q.answerLabel ? `<div>Answer: <b>${q.answerLabel}</b></div>` : ''}${why}`;
       if (mode === 'survival') lives--;
       if (mode === 'speed') timeLeft = Math.max(0, timeLeft - 5);
-      if (opts.retryWrong && !retried.has(idx)) {
-        retried.add(idx);
-        queue.push(q._spec);
+      if (opts.retryWrong && !retried.has(q._spec)) {
+        retried.add(q._spec);
+        queue.push({ ...q._spec, _retry: true });
       }
     }
     idx++;
@@ -459,22 +512,23 @@ function runQuiz(opts) {
     const out = opts.onFinish ? opts.onFinish(res) || {} : {};
     badgeToasts();
     sound('win');
-    if ((out.stars || 0) >= 2 || out.celebrate) confetti();
+    if (out.celebrate) confetti(70);
     const acc = answered ? Math.round((correct / answered) * 100) : 0;
     view.innerHTML = `
       <div class="focus result">
         <div class="result-card card">
-          ${wick(out.celebrate || (out.stars || 0) >= 2 ? 'cheer' : 'happy', 104, 'bob')}${out.stars ? `<div class="big-stars">${[1, 2, 3].map((n) => `<i class="${n <= out.stars ? 'on' : ''}" style="--d:${n}">★</i>`).join('')}</div>` : `<div class="result-emoji">${out.emoji || '🏁'}</div>`}
-          <h1>${esc(out.headline || 'Done!')}</h1>
+          ${wick(out.celebrate || (out.stars || 0) >= 2 ? 'cheer' : 'happy', 56)}
+          ${out.stars ? `<div class="big-stars" aria-label="${out.stars} of 3 stars">${[1, 2, 3].map((n) => `<i class="${n <= out.stars ? 'on' : ''}">★</i>`).join('')}</div>` : ''}
+          <h1>${esc(out.headline || 'Done')}</h1>
           ${out.extra || ''}
           <div class="result-stats">
             <div><b>+${xpEarned + (out.bonus || 0)}</b><span>XP</span></div>
             <div><b>${acc}%</b><span>accuracy</span></div>
-            <div><b>${bestCombo}</b><span>best streak</span></div>
+            <div><b>${correct}/${answered}</b><span>correct</span></div>
           </div>
           <div class="result-actions">
             <a class="btn primary big" href="${out.nextHref || opts.exit || '#/'}" data-testid="result-continue">${esc(out.nextLabel || 'Continue')}</a>
-            ${out.retry !== false ? '<button class="btn ghost" type="button" data-act="retry">Play again</button>' : ''}
+            ${out.retry !== false ? '<button class="btn ghost" type="button" data-act="retry">Go again</button>' : ''}
           </div>
         </div>
       </div>`;
@@ -506,20 +560,29 @@ function testScreen(unitId) {
   const u = unitById(unitId);
   if (!u || !P.testUnlocked(unitId)) return go('#/');
   const r = makeRng(rnd());
-  const drills = u.lessons.flatMap((l) => l.drills);
-  const mcs = shuffle(u.lessons.flatMap((l) => l.mc.map((m) => ({ mc: m, concept: l.concept })))).slice(0, 3);
-  const items = Array.from({ length: 7 }, () => weighted(r, drills));
+  const quiz = sample(u.lessons.flatMap(quizSpecs), 8);
+  const drills = u.lessons.flatMap(drillSpecs);
+  const items = drills.length ? Array.from({ length: 4 }, () => weighted(r, drills)) : sample(u.lessons.flatMap(quizSpecs).filter((x) => !quiz.includes(x)), 4);
   runQuiz({
     title: `${u.title}: unit test`,
-    queue: shuffle([...items, ...mcs]),
+    queue: shuffle([...quiz, ...items]),
     mode: 'test',
     onFinish: (res) => {
       const score = res.correct / Math.max(1, res.answered);
-      const pass = score >= 0.8;
-      const first = !(P.get().tests[u.id]?.score >= 0.8);
+      const pass = score >= P.PASS;
+      const first = !P.testPassed(u.id);
       P.finishTest(u.id, score);
       if (pass && first) gainXp(50);
-      return { emoji: pass ? '🏆' : '📚', headline: pass ? 'Unit passed!' : 'Not yet: you need 80%', bonus: pass && first ? 50 : 0, celebrate: pass, extra: `<p class="muted">${pass ? 'The next unit is open.' : 'Review the lessons and try again.'}</p>` };
+      const k = UNITS.indexOf(u);
+      const nu = UNITS[k + 1];
+      return {
+        headline: pass ? `Unit passed · ${Math.round(score * 100)}%` : `${Math.round(score * 100)}% · you need 80%`,
+        bonus: pass && first ? 50 : 0,
+        celebrate: pass && first,
+        extra: `<p class="muted">${pass ? (nu ? `Unit ${k + 1}, ${esc(nu.title)}, is open.` : 'That was the last unit.') : 'Revisit the lessons in this unit, or run a daily review, then try again.'}</p>`,
+        nextHref: pass && nu ? `#/lesson/${nu.lessons[0].id}` : '#/',
+        nextLabel: pass && nu ? `Start unit ${k + 1}` : 'Back to the course',
+      };
     },
   });
 }
@@ -528,7 +591,8 @@ function dailyScreen() {
   const day = P.today();
   const seed = [...day].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
   const r = makeRng(seed);
-  const pool = drillPool(unlockedLessons());
+  const lessons = openLessons();
+  const pool = [...drillPool(lessons), ...lessons.flatMap(quizSpecs).map((x) => ({ ...x, w: 0.5 }))];
   const items = Array.from({ length: 5 }, () => weighted(r, pool));
   runQuiz({
     title: 'Daily challenge',
@@ -540,32 +604,48 @@ function dailyScreen() {
         P.markDaily();
         gainXp(30);
       }
-      return { emoji: '📆', headline: first ? 'Daily challenge done!' : 'Done again!', bonus: first ? 30 : 0, celebrate: first, extra: '<p class="muted">Come back tomorrow to keep your streak alive 🔥</p>', retry: false };
+      return { headline: first ? 'Daily challenge done' : 'Done again', bonus: first ? 30 : 0, extra: '<p class="muted">A new one unlocks tomorrow.</p>', retry: false };
     },
   });
 }
 
+/** Daily review: due cards from the Leitner queue first, then weak spots from finished lessons. */
 function reviewScreen() {
   const done = LESSONS.filter((l) => P.get().lessons[l.id]);
   if (!done.length) return go('#/');
-  const pool = done.flatMap((l) => l.drills.map((d) => {
-    const m = P.mastery(l.concept);
-    return { ...d, w: 1 + 4 * ((m.w + 1) / (m.r + m.w + 2)) };
-  }));
-  const r = makeRng(rnd());
+  const due = P.srsDue().map(specFromKey).filter(Boolean).slice(0, 15);
+  const queue = [...due];
+  if (queue.length < 6) {
+    const pool = done.flatMap((l) => [...quizSpecs(l), ...drillSpecs(l)]).map((x) => {
+      const m = P.mastery(x.lesson.concept);
+      return { ...x, w: 1 + 4 * ((m.w + 1) / (m.r + m.w + 2)) };
+    });
+    const r = makeRng(rnd());
+    while (queue.length < 8) queue.push(weighted(r, pool));
+  }
   runQuiz({
-    title: 'Review',
-    queue: Array.from({ length: 8 }, () => weighted(r, pool)),
+    title: 'Daily review',
+    queue,
     mode: 'review',
-    onFinish: () => ({ emoji: '🧠', headline: 'Review complete!' }),
+    onFinish: () => {
+      const first = !P.get().reviews[P.today()];
+      P.markReview();
+      if (first) gainXp(20);
+      const st = P.srsStats();
+      return {
+        headline: 'Review complete',
+        bonus: first ? 20 : 0,
+        extra: `<p class="muted small">${due.length ? `${due.length} due card${due.length === 1 ? '' : 's'} reviewed.` : 'Nothing was due, so you practised weak spots.'} ${st.due ? `${st.due} still due.` : 'Your queue is clear for today.'}</p>`,
+      };
+    },
   });
 }
 
-const SPEED_DRILLS = ['swingTap', 'fvgTap', 'sweepTap', 'eqTap', 'trendMC', 'liqZones', 'pdMC', 'bosTap', 'obTap', 'structMC', 'chochTap', 'dispZones'];
+const SPEED_DRILLS = ['swingTap', 'fvgTap', 'sweepTap', 'eqTap', 'trendMC', 'liqZones', 'pdMC', 'obTap', 'mssTap', 'dispZones'];
 function arcadePool(filter) {
-  let pool = drillPool(unlockedLessons());
-  if (filter) pool = pool.filter((d) => filter.includes(d.drill));
-  if (pool.length < 3) pool = drillPool(LESSONS.slice(0, 6)).filter((d) => !filter || filter.includes(d.drill));
+  let pool = drillPool(openLessons());
+  if (filter) pool = pool.filter((d) => filter.includes(d.d));
+  if (pool.length < 3) pool = drillPool(LESSONS).filter((d) => !filter || filter.includes(d.d)).slice(0, 8);
   return pool;
 }
 
@@ -576,12 +656,12 @@ function speedScreen() {
     mode: 'speed',
     seconds: 60,
     xpEach: 3,
-    exit: '#/arcade',
+    exit: '#/practice',
     next: () => weighted(r, pool),
     onFinish: (res) => {
       const best = P.arcadeMax('speed');
       P.arcadeRecord({ speed: res.correct });
-      return { emoji: '⚡', headline: `${res.correct} spotted in 60s`, celebrate: res.correct > best, extra: `<p class="muted">${res.correct > best ? '🎉 New personal best!' : `Best: ${best}`}</p>` };
+      return { headline: `${res.correct} in 60 seconds`, extra: `<p class="muted">${res.correct > best ? 'New personal best.' : `Best: ${best}`}</p>` };
     },
   });
 }
@@ -593,36 +673,33 @@ function survivalScreen() {
     mode: 'survival',
     lives: 3,
     xpEach: 3,
-    exit: '#/arcade',
+    exit: '#/practice',
     next: () => weighted(r, pool),
     onFinish: (res) => {
       const best = P.arcadeMax('survival');
       P.arcadeRecord({ survival: res.correct });
-      return { emoji: '❤️', headline: `Survived ${res.correct} questions`, celebrate: res.correct > best, extra: `<p class="muted">${res.correct > best ? '🎉 New personal best!' : `Best: ${best}`}</p>` };
+      return { headline: `${res.correct} in a row before three misses`, extra: `<p class="muted">${res.correct > best ? 'New personal best.' : `Best: ${best}`}</p>` };
     },
   });
 }
 
-// ---------------------------------------------------------------------------------------------- arcade
+// ---------------------------------------------------------------------------------------------- practice
 
-function arcadeScreen() {
+function practiceScreen() {
   setChrome('main');
   const simR = P.simR();
   view.innerHTML = `
-    <h1 class="page-title">Arcade</h1>
+    <h1 class="page-title">Practice</h1>
     <a class="card arcade-card sim" href="#/sim" data-testid="sim">
-      <span class="ai">📊</span>
-      <div><b>Trade Simulator</b><p class="muted small">10 live setups. Take the trade or wait, then watch it play out. Score in R.</p><span class="pill">Total ${simR >= 0 ? '+' : ''}${simR}R</span></div>
+      <div><b>Setup simulator</b><p class="muted small">10 charts. Long, short or no trade, then watch it play out. Scored in R, judged on decisions.</p><span class="pill">Total ${simR >= 0 ? '+' : ''}${simR}R</span></div>
     </a>
     <a class="card arcade-card" href="#/speed">
-      <span class="ai">⚡</span>
-      <div><b>Speed Spot</b><p class="muted small">60 seconds. Spot as many FVGs, sweeps and swings as you can. A wrong answer costs 5s.</p><span class="pill">Best ${P.arcadeMax('speed')}</span></div>
+      <div><b>Speed spot</b><p class="muted small">60 seconds of recognition drills: gaps, runs, swings, order blocks. A miss costs 5 seconds.</p><span class="pill">Best ${P.arcadeMax('speed')}</span></div>
     </a>
     <a class="card arcade-card" href="#/survival">
-      <span class="ai">❤️</span>
-      <div><b>Survival</b><p class="muted small">Mixed questions from everything you’ve unlocked. Three lives.</p><span class="pill">Best ${P.arcadeMax('survival')}</span></div>
+      <div><b>Survival</b><p class="muted small">Mixed drills from the lessons you have opened. Three misses and you are out.</p><span class="pill">Best ${P.arcadeMax('survival')}</span></div>
     </a>
-    <p class="muted small center">Arcade questions come from the lessons you’ve unlocked.</p>`;
+    <p class="muted small center">Drills come from the lessons you have opened. Trade the Day, the full-session simulator, is coming.</p>`;
 }
 
 function simScreen() {
@@ -645,7 +722,6 @@ function simScreen() {
       stop = q.trade.stop;
       target = q.trade.target;
     } else {
-      // wrong-way trade: stop beyond the recent extreme, target 2R
       const recent = q.candles.slice(-10);
       stop = side === 'long' ? Math.min(...recent.map((c) => c.l)) - 0.35 : Math.max(...recent.map((c) => c.h)) + 0.35;
       target = entry + (entry - stop) * 2;
@@ -664,9 +740,9 @@ function simScreen() {
 
   const header = () => `
     <header class="q-top">
-      <a class="q-close" href="#/arcade" aria-label="Quit simulator">✕</a>
+      <a class="q-close" href="#/practice" aria-label="Quit simulator">✕</a>
       <div class="q-bar"><i style="width:${(round / ROUNDS) * 100}%"></i></div>
-      <span class="q-hud">${round + (round < ROUNDS ? 1 : 0)}/${ROUNDS} · <b class="${totalR >= 0 ? 't-bull' : 't-bear'}">${totalR >= 0 ? '+' : ''}${totalR.toFixed(1)}R</b></span>
+      <span class="q-hud muted small">${round + (round < ROUNDS ? 1 : 0)}/${ROUNDS} · <b class="${totalR >= 0 ? 't-bull' : 't-bear'}">${totalR >= 0 ? '+' : ''}${totalR.toFixed(1)}R</b></span>
     </header>`;
 
   function play() {
@@ -677,15 +753,15 @@ function simScreen() {
       <div class="focus quiz">
         ${header()}
         <div class="q-body">
-          <p class="q-prompt">${q.prompt} <span class="muted small">(${q.inst.name} · ${q.inst.tf})</span></p>
+          <p class="q-prompt">${q.prompt}</p>
           <div class="q-chart"></div>
           <div class="q-options sim-opts">
             <button type="button" class="opt long" data-side="long">▲ Long</button>
             <button type="button" class="opt short" data-side="short">▼ Short</button>
-            <button type="button" class="opt" data-side="wait">⏸ Wait</button>
+            <button type="button" class="opt" data-side="wait">No trade</button>
           </div>
         </div>
-        <footer class="q-foot"><div class="q-feedback" aria-live="assertive"></div><button class="btn primary q-check" type="button" hidden>Next setup</button></footer>
+        <footer class="q-foot"><div class="q-feedback" aria-live="assertive"></div><button class="btn primary q-check" type="button" hidden>Next chart</button></footer>
       </div>`;
     drawChart($('.q-chart'), { candles: q.candles, inst: q.inst, ann: [] });
     view.querySelectorAll('[data-side]').forEach((b) => (b.onclick = () => decide(q, b.dataset.side)));
@@ -702,8 +778,7 @@ function simScreen() {
     P.record('model', right);
     if (right) gainXp(15);
     sound(right ? 'good' : 'bad');
-    let res = null;
-    if (side !== 'wait') res = outcome(q, side);
+    const res = side !== 'wait' ? outcome(q, side) : null;
     const tradeAnn = res
       ? [
           { t: 'hline', p: res.entry, label: 'entry', color: 'blue', dash: false, from: q.decision },
@@ -714,8 +789,7 @@ function simScreen() {
     const ann = [...q.reveal, ...tradeAnn];
     const levels = res ? [res.stop, res.target] : [];
     let k = q.candles.length;
-    const stopAt = res ? q.decision + 1 + res.at + 3 : q.full.length;
-    const end = Math.min(q.full.length, stopAt);
+    const end = Math.min(q.full.length, res ? q.decision + 1 + res.at + 3 : q.full.length);
     clearInterval(anim);
     anim = setInterval(() => {
       if (ended || !$('.q-chart')) return clearInterval(anim);
@@ -735,18 +809,17 @@ function simScreen() {
     if (side === 'wait' && right) waits++;
     P.arcadeRecord({ simGain: Math.max(0, R), simLoss: Math.max(0, -R), simN: 1, simWaits: side === 'wait' && right ? 1 : 0 });
     round++;
-    const foot = $('.q-foot');
-    foot.classList.add(right ? 'good' : 'bad');
-    const idea = q.setupKind === 'valid' ? `This was a <b>valid ${q.trade.side}</b> setup.` : 'There was <b>no valid setup</b>: no market structure shift.';
+    $('.q-foot').classList.add(right ? 'good' : 'bad');
+    const idea = q.setupKind === 'valid' ? `This was a <b>valid ${q.trade.side}</b>.` : '<b>There was no valid setup.</b>';
     const result = res ? `Result: <b class="${R >= 0 ? 't-bull' : 't-bear'}">${R >= 0 ? '+' : ''}${R}R</b>.` : 'You stayed flat: <b>0R</b>.';
-    let lesson = '';
-    if (right && R < 0) lesson = 'Right decision, losing trade. That happens. The edge plays out over many trades.';
-    else if (!right && R > 0) lesson = 'It paid this time, but it wasn’t the model. Lucky trades build bad habits.';
-    $('.q-feedback').innerHTML = `<b>${right ? 'Good decision' : 'Off-model'}</b>${right ? ' +15 XP' : ''}. ${idea} ${result}${lesson ? `<div class="why">${lesson}</div>` : ''}<div class="why">${q.why}</div>`;
+    let note = '';
+    if (right && R < 0) note = 'Right decision, losing trade. That happens; the edge shows over many trades.';
+    else if (!right && R > 0) note = 'It paid this time, but it was not the model. Lucky trades build bad habits.';
+    $('.q-feedback').innerHTML = `<b>${right ? 'On model' : 'Off model'}</b>${right ? ' <span class="muted small">+15 XP</span>' : ''}. ${idea} ${result}${note ? `<div class="why">${note}</div>` : ''}<div class="why">${q.why}</div>`;
     $('.q-hud').innerHTML = `${round}/${ROUNDS} · <b class="${totalR >= 0 ? 't-bull' : 't-bear'}">${totalR >= 0 ? '+' : ''}${totalR.toFixed(1)}R</b>`;
     const btn = $('.q-check');
     btn.hidden = false;
-    btn.textContent = round >= ROUNDS ? 'See results' : 'Next setup';
+    btn.textContent = round >= ROUNDS ? 'See results' : 'Next chart';
     btn.onclick = play;
     btn.focus({ preventScroll: true });
   }
@@ -755,7 +828,6 @@ function simScreen() {
     ended = true;
     badgeToasts();
     sound('win');
-    if (totalR > 0) confetti();
     const W = 300;
     const H = 90;
     const lo = Math.min(0, ...equity);
@@ -765,16 +837,15 @@ function simScreen() {
     view.innerHTML = `
       <div class="focus result">
         <div class="result-card card">
-          ${wick(totalR > 0 ? 'cheer' : totalR < 0 ? 'sad' : 'think', 104, 'bob')}
           <h1>${totalR >= 0 ? '+' : ''}${totalR.toFixed(1)}R this session</h1>
           <svg class="equity" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${zeroY}" y2="${zeroY}" class="eq-zero"/><polyline points="${pts}" class="${totalR >= 0 ? 'eq-up' : 'eq-dn'}"/></svg>
           <div class="result-stats">
             <div><b>${decisionsRight}/${ROUNDS}</b><span>on-model decisions</span></div>
-            <div><b>${waits}</b><span>good waits</span></div>
+            <div><b>${waits}</b><span>correct no-trades</span></div>
             <div><b>${P.simR() >= 0 ? '+' : ''}${P.simR()}R</b><span>all-time</span></div>
           </div>
-          <p class="muted small">Judge yourself on decisions, not on one session’s P&amp;L. On-model trades win more often over time.</p>
-          <div class="result-actions"><a class="btn primary big" href="#/arcade">Done</a><button class="btn ghost" type="button" data-act="again">Play again</button></div>
+          <p class="muted small">Judge yourself on decisions, not on one session's P&amp;L.</p>
+          <div class="result-actions"><a class="btn primary big" href="#/practice">Done</a><button class="btn ghost" type="button" data-act="again">Go again</button></div>
         </div>
       </div>`;
     $('[data-act=again]').onclick = () => route(true);
@@ -787,30 +858,40 @@ function simScreen() {
   play();
 }
 
-// ---------------------------------------------------------------------------------------------- sheet
+// --------------------------------------------------------------------------------------------- reference
 
-function sheetScreen() {
+function refScreen(tab = 'sheet') {
   setChrome('main');
-  const exFor = {};
-  for (const l of LESSONS) for (const c of l.cards) if (c.ex && !exFor[l.concept]) exFor[l.concept] = c.ex;
+  const tabs = [['sheet', 'Cheat sheet'], ['glossary', 'Glossary'], ['episodes', 'Episodes']];
+  let body = '';
+  if (tab === 'glossary') {
+    body = `<input class="search" type="search" placeholder="Search ${GLOSSARY.length} terms" data-search aria-label="Search the glossary">
+      <dl class="glossary">${GLOSSARY.map((g) => `<div class="g-item" data-text="${esc((g.term + ' ' + g.def).toLowerCase())}"><dt>${esc(g.term)}</dt><dd>${inline(g.def)} ${srcChip(g.src)}${lessonById(g.lesson) ? ` <a class="small" href="#/lesson/${g.lesson}">Lesson</a>` : ''}</dd></div>`).join('')}</dl>`;
+  } else if (tab === 'episodes') {
+    body = `<p class="muted small">All ${EPISODES.length} episodes of the playlist, with the lessons that cite each one. Links open YouTube.</p>
+      <ol class="episodes">${EPISODES.map((e) => `<li class="card ep"><div class="ep-head"><b>Ep ${e.ep}</b> <span class="muted small">${esc(e.duration)} · ${esc(e.published)}</span></div>
+        <div class="ep-topic">${esc(e.topic)}</div><p class="small muted">${esc(e.summary)}</p>
+        <div class="ep-links"><a class="src-chip" href="${esc(e.url)}" target="_blank" rel="noopener">▶ Watch</a>${(e.lessons || []).map((id) => lessonById(id)).filter(Boolean).map((l) => `<a class="tag" href="#/lesson/${l.id}">${esc(l.title)}</a>`).join('')}</div></li>`).join('')}</ol>`;
+  } else {
+    body = `<input class="search" type="search" placeholder="Search the rules" data-search aria-label="Search the cheat sheet">
+      ${UNITS.map((u, k) => `<section class="sheet-unit"><h2 class="sec">${String(k).padStart(2, '0')} · ${esc(u.title)}</h2>
+        ${u.lessons.map((l) => `<details class="card sheet-item" data-text="${esc((l.title + ' ' + l.rules.join(' ')).toLowerCase())}"><summary><b>${l.icon} ${esc(l.title)}</b>${P.get().lessons[l.id] ? '<span class="muted small">✓</span>' : ''}</summary>
+          <ul>${l.rules.map((x) => `<li>${inline(x)}</li>`).join('')}</ul>
+          <div class="src-strip small">${l.src.slice(0, 3).map(srcChip).join('')}</div></details>`).join('')}</section>`).join('')}`;
+  }
   view.innerHTML = `
-    <h1 class="page-title">Cheat sheet</h1>
-    <p class="muted">Every concept on one page. Tap <b>Example</b> to generate a fresh chart.</p>
-    <div class="sheet">
-      ${Object.entries(CONCEPTS).map(([id, c]) => {
-        const m = P.mastery(id);
-        return `<details class="card sheet-item" data-concept="${id}">
-          <summary><b>${esc(c.name)}</b>${m.pct != null ? `<span class="pill small">${Math.round(m.pct * 100)}%</span>` : ''}</summary>
-          <p>${esc(c.short)}</p>
-          ${exFor[id] ? '<button class="btn ghost small" type="button" data-ex>Example ↻</button><div class="sheet-chart"></div>' : ''}
-        </details>`;
-      }).join('')}
-    </div>`;
-  view.querySelectorAll('[data-ex]').forEach((b) => (b.onclick = () => {
-    const item = b.closest('[data-concept]');
-    const q = makeQ(exFor[item.dataset.concept]);
-    drawChart(item.querySelector('.sheet-chart'), { candles: q.candles, inst: q.inst, levels: q.levels, ann: [...(q.ann || []).filter((a) => a.t !== 'zone'), ...q.reveal] });
-  }));
+    <h1 class="page-title">Reference</h1>
+    <nav class="seg" aria-label="Reference sections">${tabs.map(([id, name]) => `<a href="#/ref/${id}" class="${id === tab ? 'on' : ''}">${name}</a>`).join('')}</nav>
+    <div class="ref-body" data-tab="${tab}">${body}</div>
+    ${DISCLAIMER}`;
+  const search = $('[data-search]');
+  if (search) search.oninput = () => {
+    const t = search.value.trim().toLowerCase();
+    view.querySelectorAll('[data-text]').forEach((el) => {
+      el.hidden = !!t && !el.dataset.text.includes(t);
+      if (t && el.tagName === 'DETAILS') el.open = !el.hidden;
+    });
+  };
 }
 
 // -------------------------------------------------------------------------------------------- profile
@@ -821,6 +902,7 @@ function meScreen() {
   const xp = P.totalXp();
   const lv = P.level(xp);
   const done = Object.keys(s.lessons).length;
+  const st = P.srsStats();
   let r = 0;
   let w = 0;
   for (const id of Object.keys(CONCEPTS)) {
@@ -831,18 +913,23 @@ function meScreen() {
   view.innerHTML = `
     <h1 class="page-title">Profile</h1>
     <section class="card prof-head">
-      <div class="lv-badge big">${lv.L}</div>
-      <div><div class="lv-title">${esc(lv.title)}</div><div class="muted small">${xp.toLocaleString('en-IN')} XP total</div></div>
+      <div class="lv-badge">${lv.L}</div>
+      <div class="grow"><div class="lv-title">${esc(lv.title)}</div>
+        <div class="bar thin"><i style="width:${(lv.pct * 100).toFixed(1)}%"></i></div>
+        <div class="muted small">${xp.toLocaleString('en-US')} XP · ${xp - lv.from}/${lv.to - lv.from} to level ${lv.L + 1}</div></div>
     </section>
     <div class="stat-grid">
-      <div class="card stat"><b>🔥 ${P.streak()}</b><span>day streak</span></div>
+      <div class="card stat"><b>${P.streak()}</b><span>day streak</span></div>
       <div class="card stat"><b>${done}/${LESSONS.length}</b><span>lessons</span></div>
       <div class="card stat"><b>${r + w ? Math.round((r / (r + w)) * 100) : 0}%</b><span>accuracy</span></div>
-      <div class="card stat"><b>${P.simR() >= 0 ? '+' : ''}${P.simR()}R</b><span>simulator</span></div>
+      <div class="card stat"><b>${st.total}</b><span>review cards</span></div>
     </div>
 
-    <h2 class="sec">Badges <span class="muted small">${Object.keys(s.badges).length}/${P.BADGES.length}</span></h2>
-    <div class="badges">${P.BADGES.map((b) => `<div class="badge ${s.badges[b.id] ? 'on' : ''}" title="${esc(b.desc)}"><span>${b.icon}</span><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join('')}</div>
+    <h2 class="sec">Review queue</h2>
+    <div class="card srs">
+      <div class="srs-boxes">${st.boxes.map((n, k) => `<div><b>${n}</b><span>box ${k + 1}<br><small class="muted">${P.BOX_DAYS[k]}d</small></span></div>`).join('')}</div>
+      <p class="muted small">Right answers move a card up a box and it comes back later (1, 2, 4, 8, 16 days). A miss sends it back to box 1. ${st.due ? `<b>${st.due} due now.</b>` : 'Nothing due right now.'}</p>
+    </div>
 
     <h2 class="sec">Mastery</h2>
     <div class="card mastery">${Object.entries(CONCEPTS).map(([id, cc]) => {
@@ -851,12 +938,15 @@ function meScreen() {
       return `<div class="m-row"><span>${esc(cc.name)}</span><div class="bar small ${m.pct != null && m.pct < 0.6 ? 'weak' : ''}"><i style="width:${pct.toFixed(0)}%"></i></div><span class="muted small">${m.r + m.w ? `${Math.round(pct)}% · ${m.r + m.w}` : '–'}</span></div>`;
     }).join('')}</div>
 
+    <h2 class="sec">Badges <span class="muted small">${Object.keys(s.badges).filter((id) => P.BADGES.some((b) => b.id === id)).length}/${P.BADGES.length}</span></h2>
+    <div class="badges">${P.BADGES.map((b) => `<div class="badge ${s.badges[b.id] ? 'on' : ''}" title="${esc(b.desc)}"><span>${b.icon}</span><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join('')}</div>
+
     <h2 class="sec">Move your progress</h2>
     <div class="card transfer">
-      <p class="small">Your progress is saved on this device. To continue on another phone, tablet or computer, copy your code here and paste it there. Progress from both devices is combined, so nothing is lost.</p>
+      <p class="small">Progress is saved on this device. To continue on another device, copy your code here and paste it there. Progress from both devices is combined.</p>
       <div class="transfer-btns">
-        <button class="btn primary" type="button" data-act="export" data-testid="export">📋 Copy my code</button>
-        <button class="btn ghost" type="button" data-act="import" data-testid="import">📥 Paste a code</button>
+        <button class="btn primary" type="button" data-act="export" data-testid="export">Copy my code</button>
+        <button class="btn ghost" type="button" data-act="import" data-testid="import">Paste a code</button>
       </div>
       <textarea class="code-box" data-testid="code-box" rows="3" placeholder="Your code appears here, or paste one from another device" hidden></textarea>
       <button class="btn primary" type="button" data-act="apply" data-testid="apply-code" hidden>Add this progress</button>
@@ -867,13 +957,13 @@ function meScreen() {
       <label class="row"><span>Sound effects</span><input type="checkbox" data-set="sound" ${s.settings.sound ? 'checked' : ''}></label>
       <label class="row"><span>Vibration</span><input type="checkbox" data-set="haptics" ${s.settings.haptics ? 'checked' : ''}></label>
       <label class="row"><span>Daily XP goal</span><select data-set="goal">${[30, 50, 100, 200].map((g) => `<option value="${g}" ${s.settings.goal === g ? 'selected' : ''}>${g} XP</option>`).join('')}</select></label>
-      <label class="row"><span>Unlock every lesson<br><small class="muted">For when you already know the basics</small></span><input type="checkbox" data-set="unlockAll" ${s.settings.unlockAll ? 'checked' : ''}></label>
+      <label class="row"><span>Unlock every unit<br><small class="muted">Skip the unit tests if you already know the material</small></span><input type="checkbox" data-set="unlockAll" ${s.settings.unlockAll ? 'checked' : ''}></label>
       <button class="btn danger ghost" type="button" data-act="reset">Reset all progress</button>
     </div>
-    <p class="disclaimer">Unofficial study tool for concepts popularised by ICT and the Smart Money Concepts community; not affiliated with them. Charts are simulated. Educational only, not financial advice.</p>`;
+    ${s.migratedFrom === 1 ? '<p class="muted small">Your XP, streak, badges and stats came over from the original Chart Dojo. The course is new, so lessons start fresh.</p>' : ''}
+    ${DISCLAIMER}`;
   view.querySelectorAll('[data-set]').forEach((inp) => (inp.onchange = () => {
-    const k = inp.dataset.set;
-    P.setSetting(k, inp.type === 'checkbox' ? inp.checked : Number(inp.value));
+    P.setSetting(inp.dataset.set, inp.type === 'checkbox' ? inp.checked : Number(inp.value));
     renderTop();
   }));
   const box = $('.code-box');
@@ -885,7 +975,7 @@ function meScreen() {
     box.select();
     try {
       await navigator.clipboard.writeText(box.value);
-      toast('📋 Code copied! Paste it on your other device: Profile → Paste a code.');
+      toast('Code copied. On the other device: Profile → Paste a code.');
     } catch {
       toast('Select the code and copy it.');
     }
@@ -899,17 +989,16 @@ function meScreen() {
   apply.onclick = () => {
     if (P.importCode(box.value)) {
       sound('win');
-      confetti();
-      toast('✅ Progress added!');
+      toast('Progress added.');
       meScreen();
       renderTop();
     } else {
       sound('bad');
-      toast('That code didn’t work. Copy the whole thing, starting with DOJO1:');
+      toast('That code did not work. Copy the whole thing, starting with DOJO.');
     }
   };
   $('[data-act=reset]').onclick = () => {
-    if (confirm('Reset ALL progress (XP, stars, badges) on this device? This can’t be undone.')) {
+    if (confirm('Reset ALL progress (XP, lessons, review queue, badges) on this device? This cannot be undone.')) {
       P.resetAll();
       meScreen();
       renderTop();
@@ -936,11 +1025,13 @@ function route() {
     test: () => testScreen(b),
     daily: dailyScreen,
     review: reviewScreen,
-    arcade: arcadeScreen,
+    practice: practiceScreen,
+    arcade: practiceScreen,
     speed: speedScreen,
     survival: survivalScreen,
     sim: simScreen,
-    sheet: sheetScreen,
+    ref: () => refScreen(b || 'sheet'),
+    sheet: () => refScreen('sheet'),
     me: meScreen,
   }[a] || home;
   renderTop();
@@ -948,7 +1039,7 @@ function route() {
   window.scrollTo(0, 0);
 }
 
-window.dojo = { P, DRILLS, makeQ, route, _quiz: null, _sim: null };
+window.dojo = { P, DRILLS, makeQ, specFromKey, route, _quiz: null, _sim: null };
 P.onChange(() => {
   if (document.body.dataset.mode === 'main') renderTop();
 });
@@ -963,8 +1054,7 @@ document.addEventListener('keydown', (e) => {
       b.click();
     }
   } else if (/^[1-4]$/.test(e.key)) {
-    const opts = view.querySelectorAll('.q-options .opt');
-    opts[Number(e.key) - 1]?.click();
+    view.querySelectorAll('.q-options .opt')[Number(e.key) - 1]?.click();
   } else if (e.key.startsWith('Arrow')) {
     const btn = view.querySelector(`[data-n="${{ ArrowLeft: '-1,0', ArrowRight: '1,0', ArrowUp: '0,1', ArrowDown: '0,-1' }[e.key]}"]`);
     if (btn) {

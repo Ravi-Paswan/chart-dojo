@@ -52,8 +52,9 @@ export function drawChart(host, opts) {
   const padP = (hi - lo) * 0.1 || 1;
   lo -= padP;
   hi += padP;
+  const times = opts.times || null; // NY 'HH:MM' per candle → x-axis labels
   const TOP = 22;
-  const BOT = 8;
+  const BOT = times ? 20 : 8;
   const y = (p) => TOP + ((hi - p) / (hi - lo)) * (H - TOP - BOT);
   const invY = (py) => hi - ((py - TOP) / (H - TOP - BOT)) * (hi - lo);
 
@@ -74,7 +75,17 @@ export function drawChart(host, opts) {
     t.textContent = inst.fmt(p);
   }
   const title = el('text', { x: 6, y: 14, class: 'ch-title' }, gGrid);
-  title.textContent = `${inst.name} · ${inst.tf}`;
+  title.textContent = `${inst.name} · ${inst.tf}${times ? ' · New York time' : ''}`;
+  if (times) {
+    const every = Math.max(1, Math.ceil(n / 7));
+    const hourly = times.map((t, i) => (t.endsWith(':00') ? i : -1)).filter((i) => i >= 0);
+    const ticks = hourly.length >= 3 ? hourly.filter((_, k) => k % Math.max(1, Math.ceil(hourly.length / 7)) === 0) : times.map((_, i) => i).filter((i) => i % every === 0);
+    for (const i of ticks) {
+      el('line', { x1: x(i), x2: x(i), y1: TOP, y2: H - BOT, class: 'ch-vgrid' }, gGrid);
+      const t = el('text', { x: x(i), y: H - 6, 'text-anchor': 'middle', class: 'ch-axis' }, gGrid);
+      t.textContent = times[i];
+    }
+  }
 
   function drawCandles() {
     gCandles.innerHTML = '';
@@ -97,7 +108,10 @@ export function drawChart(host, opts) {
   function drawAnn() {
     gBack.innerHTML = '';
     gFront.innerHTML = '';
-    for (const a of ann) {
+    // tappable zones: draw bigger ones first so a zone nested inside another stays on top and tappable
+    const area = (a) => (a.t === 'zone' ? Math.abs(a.p1 - a.p2) * ((a.i2 === 'end' ? n : a.i2 ?? n) - (a.i1 ?? 0) + 1) : 0);
+    const ordered = ann.filter((a) => a.t !== 'zone').concat(ann.filter((a) => a.t === 'zone').sort((p, q) => area(q) - area(p)));
+    for (const a of ordered) {
       const c = col(a.color);
       if (a.t === 'box' || a.t === 'zone') {
         const [x1, x2] = xr(a.i1, a.i2);

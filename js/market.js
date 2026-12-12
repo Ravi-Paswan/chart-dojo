@@ -171,19 +171,24 @@ export function structureLabels(piv) {
 
 // ----------------------------------------------------------------------------------------- instruments
 
+// The 2022 playlist teaches index futures (ES, NQ) and FX majors with the dollar index. `scale` maps one
+// abstract unit to the instrument's price; `tick` rounds axis labels to something the instrument can print.
 export const INSTRUMENTS = [
-  { name: 'NIFTY 50', base: 22450, scale: 11, dp: 0 },
-  { name: 'BANKNIFTY', base: 48200, scale: 28, dp: 0 },
-  { name: 'EUR/USD', base: 1.085, scale: 0.0004, dp: 5 },
-  { name: 'GBP/USD', base: 1.272, scale: 0.0005, dp: 5 },
-  { name: 'XAU/USD', base: 2350, scale: 2.2, dp: 2 },
-  { name: 'NAS100', base: 18400, scale: 9, dp: 1 },
-  { name: 'BTC/USD', base: 67000, scale: 110, dp: 0 },
-  { name: 'RELIANCE', base: 2900, scale: 3.2, dp: 1 },
+  { name: 'ES', long: 'E-mini S&P 500', base: 5320, scale: 2.5, dp: 2 },
+  { name: 'NQ', long: 'E-mini Nasdaq-100', base: 18650, scale: 9, dp: 2 },
+  { name: 'EURUSD', long: 'Euro / US dollar', base: 1.085, scale: 0.0004, dp: 5 },
+  { name: 'GBPUSD', long: 'British pound / US dollar', base: 1.272, scale: 0.0005, dp: 5 },
+  { name: 'USDCAD', long: 'US dollar / Canadian dollar', base: 1.362, scale: 0.0004, dp: 5 },
+  { name: 'DXY', long: 'US dollar index', base: 104.2, scale: 0.035, dp: 3 },
 ];
-export const TIMEFRAMES = ['1m', '5m', '15m', '1H', '4H'];
+export const TIMEFRAMES = ['1m', '5m', '15m', '1H'];
 
-export function pickInstrument(r) {
-  const inst = r.pick(INSTRUMENTS);
-  return { ...inst, tf: r.pick(TIMEFRAMES), fmt: (u) => (inst.base + u * inst.scale).toLocaleString('en-IN', { minimumFractionDigits: inst.dp, maximumFractionDigits: inst.dp }) };
+export function instrument(name, tf) {
+  const inst = INSTRUMENTS.find((x) => x.name === name) || INSTRUMENTS[0];
+  return { ...inst, tf, fmt: (u) => (inst.base + u * inst.scale).toLocaleString('en-US', { minimumFractionDigits: inst.dp, maximumFractionDigits: inst.dp, useGrouping: false }) };
+}
+
+export function pickInstrument(r, { names, tfs } = {}) {
+  const list = names ? INSTRUMENTS.filter((x) => names.includes(x.name)) : INSTRUMENTS.filter((x) => x.name !== 'DXY');
+  return instrument(r.pick(list).name, r.pick(tfs || TIMEFRAMES));
 }

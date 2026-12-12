@@ -1,0 +1,357 @@
+{
+ "id": "u00",
+ "title": "Start here",
+ "sub": "How this course works, NY time, and the futures basics",
+ "color": "#64748b",
+ "lessons": [
+  {
+   "id": "orientation",
+   "title": "What you are learning (and what you aren't)",
+   "icon": "🧭",
+   "concept": "mindset",
+   "src": [
+    "1@01",
+    "1@03",
+    "1@07",
+    "2@09",
+    "1@27"
+   ],
+   "goals": [
+    "Know the scope of the 2022 model",
+    "Know what 'success' looks like in the first year"
+   ],
+   "cards": [
+    {
+     "h": "One stripped-down model",
+     "md": "The 2022 mentorship deliberately leaves most of the ICT 'candy store' out. You learn **one** repeatable framework: where price is likely to go (liquidity), **when** to look (time windows), and **one** entry pattern (a fair value gap after a market structure shift).\n\nIt is taught on **index futures** (ES, NQ) but the same logic is shown on forex."
+    },
+    {
+     "h": "Yearner → Learner → Earner",
+     "md": "Wanting results is the *yearner* stage. The *learner* backtests and journals. The *earner* trades independently, without signals or a teacher's calls.\n\nThe goal of this app is to get you to stage two and keep you there long enough to reach stage three."
+    },
+    {
+     "h": "Consistency over perfection",
+     "md": "You do not need a trade every day. **One good setup a week** is a realistic target while learning. You will be wrong sometimes — the model is about logic you can repeat, not a promise of winners."
+    }
+   ],
+   "rules": [
+    "Learn on paper/demo first",
+    "Think in repeatable setups, not individual trades",
+    "Aim for one quality setup a week"
+   ],
+   "mistakes": [
+    "Expecting a setup every session",
+    "Jumping to live money after a few good demo trades",
+    "Relying on someone else's calls"
+   ],
+   "drills": [],
+   "quiz": [
+    {
+     "q": "What is the core idea the 2022 mentorship teaches?",
+     "o": [
+      "One repeatable model built on liquidity, time and a fair value gap entry",
+      "Dozens of patterns to pick from each day",
+      "Indicator crossovers with ICT names"
+     ],
+     "a": 0,
+     "why": "ICT strips everything down to one model so a beginner can find the same setup again and again.",
+     "src": "1@03"
+    },
+    {
+     "q": "A realistic early target for setups is…",
+     "o": [
+      "About one good setup a week",
+      "Five trades a day",
+      "One trade every session without exception"
+     ],
+     "a": 0,
+     "why": "ICT says a trained trader should find at least one good setup a week — consistency, not volume.",
+     "src": "1@27"
+    },
+    {
+     "q": "Which instruments are the main teaching vehicle?",
+     "o": [
+      "Index futures like ES and NQ",
+      "Only crypto",
+      "Only individual stocks"
+     ],
+     "a": 0,
+     "why": "The mentorship is predominantly index futures, with forex examples showing the same logic.",
+     "src": "2@01"
+    }
+   ]
+  },
+  {
+   "id": "demo-first",
+   "title": "Demo first, responsibility always",
+   "icon": "🛡️",
+   "concept": "mindset",
+   "src": [
+    "13@04",
+    "24@07",
+    "24@31",
+    "25@01",
+    "41@49"
+   ],
+   "goals": [
+    "Know the learning sequence",
+    "Own every button you press"
+   ],
+   "cards": [
+    {
+     "h": "The learning sequence",
+     "md": "1. **Backtest**: mark up old charts with the model.\n2. **Forward test**: watch it live, paper trade.\n3. Build a written trading plan.\n4. Only after months of consistent demo results do *you* decide about live money.\n\nICT suggests roughly **3 months of backtesting plus 2–3 months of forward testing** before you can call a model yours."
+    },
+    {
+     "h": "Nobody makes you click",
+     "md": "Commentary like 'watch this level' is a study prompt, not a signal. If you take a trade, the result — good or bad — is yours. That is also why your eventual success will be yours."
+    },
+    {
+     "h": "Are you ready?",
+     "md": "If you feel butterflies, nausea or a tug-of-war while in a position, your risk is too high or your preparation too thin. Before entering you should already know: the trigger, the stop, the size, the target and whether you'll take partials."
+    }
+   ],
+   "rules": [
+    "Backtest → forward test → plan → (maybe) live",
+    "Know entry, stop, size and target before you enter"
+   ],
+   "mistakes": [
+    "Treating a study prompt as a trade call",
+    "Deciding the stop after you're in"
+   ],
+   "drills": [],
+   "quiz": [
+    {
+     "q": "Roughly how long does ICT suggest backtesting plus forward testing before a model is 'yours'?",
+     "o": [
+      "About 6 months (≈3 back + 2–3 forward)",
+      "One week",
+      "Two days of demo trading"
+     ],
+     "a": 0,
+     "why": "He suggests three months of serious backtesting and two to three months of forward testing.",
+     "src": "25@56"
+    },
+    {
+     "q": "Which of these must be decided BEFORE you enter?",
+     "o": [
+      "Trigger, stop, size and target",
+      "Only the entry price",
+      "Nothing — decide once you see how it moves"
+     ],
+     "a": 0,
+     "why": "Retail traders work it out after entry. A prepared trader knows every element in advance.",
+     "src": "13@06"
+    },
+    {
+     "q": "Feeling butterflies while in a trade usually means…",
+     "o": [
+      "You aren't ready or you're risking too much",
+      "The trade will win",
+      "You should add to the position"
+     ],
+     "a": 0,
+     "why": "ICT calls that anxiety a sign you're not ready and need to desensitise yourself to results.",
+     "src": "13@06"
+    }
+   ]
+  },
+  {
+   "id": "ny-time",
+   "title": "Everything runs on New York time",
+   "icon": "🕗",
+   "concept": "time",
+   "src": [
+    "5@09",
+    "21@13",
+    "25@48",
+    "18@31"
+   ],
+   "goals": [
+    "Set charts to New York time",
+    "Convert NY windows to your local time, including daylight saving"
+   ],
+   "cards": [
+    {
+     "h": "Set the chart clock to New York",
+     "md": "Every time window in this course is **New York local time** (America/New_York). Set your charting platform's time zone to New York and the windows will line up, no matter where you live."
+    },
+    {
+     "h": "Daylight saving is handled for you",
+     "md": "New York switches between EST (UTC−5) and EDT (UTC−4). If your chart is set to New York, you never have to think about it.\n\nFor India (IST, UTC+5:30, no DST): NY 8:30 AM is **6:00 PM IST** in summer (EDT, mid-March to early November) and **7:00 PM IST** in winter (EST). NY midnight is 9:30 AM IST in summer and 10:30 AM IST in winter. The app shows both clocks."
+    },
+    {
+     "h": "The algorithmic day starts at midnight NY",
+     "md": "The trading day, for this model, begins at **00:00 New York time** — not in Wellington or Sydney. That midnight candle's open is one of the two reference prices you'll use every day."
+    }
+   ],
+   "rules": [
+    "Chart time zone = New York",
+    "The day starts at midnight NY"
+   ],
+   "mistakes": [
+    "Using local time on the chart",
+    "Forgetting the US DST switch when converting manually"
+   ],
+   "drills": [
+    {
+     "d": "tzConvert",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which clock do the model's time windows use?",
+     "o": [
+      "New York local time",
+      "Your local time",
+      "London time"
+     ],
+     "a": 0,
+     "why": "ICT repeats this constantly: set TradingView to New York or nothing lines up.",
+     "src": "5@09"
+    },
+    {
+     "q": "When does the algorithmic trading day begin?",
+     "o": [
+      "Midnight New York time",
+      "When Wellington opens",
+      "At 9:30 AM New York"
+     ],
+     "a": 0,
+     "why": "He states the algorithm runs on New York time and the day begins at midnight.",
+     "src": "25@47"
+    },
+    {
+     "q": "In June (US daylight time), NY 8:30 AM is what time in India?",
+     "o": [
+      "6:00 PM IST",
+      "7:00 PM IST",
+      "8:00 PM IST"
+     ],
+     "a": 0,
+     "why": "In June New York is on EDT (UTC−4). 08:30 EDT = 12:30 UTC = 18:00 IST, because IST is UTC+5:30.",
+     "src": "21@13"
+    },
+    {
+     "q": "In January (US standard time), NY 8:30 AM is what time in India?",
+     "o": [
+      "7:00 PM IST",
+      "6:00 PM IST",
+      "8:30 PM IST"
+     ],
+     "a": 0,
+     "why": "In winter New York is on EST (UTC−5). 08:30 EST = 13:30 UTC = 19:00 IST.",
+     "src": "21@13"
+    }
+   ]
+  },
+  {
+   "id": "futures-basics",
+   "title": "Index futures basics",
+   "icon": "📄",
+   "concept": "futures",
+   "src": [
+    "2@04",
+    "5@02",
+    "5@04",
+    "10@46",
+    "38@41"
+   ],
+   "goals": [
+    "Ticks, handles and contract values",
+    "Month codes, expiry and rollover"
+   ],
+   "cards": [
+    {
+     "h": "Ticks and handles",
+     "md": "A **handle** (a point) is **4 ticks**.\n\n- **ES** (E-mini S&P 500): $12.50 per tick, **$50 per point**.\n- **NQ** (E-mini Nasdaq-100): **$20 per point**.\n- **Micros** (MES, MNQ) are one tenth: $5 and $2 per point.\n\nMicros let a small account follow the same logic with less leverage."
+    },
+    {
+     "h": "Month codes and expiry",
+     "md": "Index futures trade in four delivery months: **H = March, M = June, U = September, Z = December**. `ESH2022` = E-mini S&P, March 2022.\n\nContracts expire on the **third Friday** of the delivery month. Don't trade the expiring contract after that."
+    },
+    {
+     "h": "When to roll",
+     "md": "About a week before expiry, compare **open interest** (barchart.com). When the next contract's open interest is larger than the front month's, switch to it — that's where the liquidity is."
+    },
+    {
+     "h": "Respect the leverage",
+     "md": "NQ can move 100 points in a minute in fast markets. Cheap 'discount' margin lets you hold far more than your account can survive. ICT's view: roughly $10k is the absolute minimum for one NQ mini in volatile conditions — learners should use micros."
+    }
+   ],
+   "rules": [
+    "1 point = 4 ticks",
+    "ES $50/pt, NQ $20/pt; micros are 1/10",
+    "Roll when the next month's open interest is larger"
+   ],
+   "mistakes": [
+    "Trading the expiring month",
+    "Sizing by margin instead of by risk"
+   ],
+   "drills": [
+    {
+     "d": "contractMath",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How much is one point (handle) worth on one ES contract?",
+     "o": [
+      "$50",
+      "$20",
+      "$5"
+     ],
+     "a": 0,
+     "why": "ES is $12.50 per tick × 4 ticks = $50 per point.",
+     "src": "2@05"
+    },
+    {
+     "q": "What does the letter Z mean in a futures symbol like ESZ2022?",
+     "o": [
+      "December delivery",
+      "March delivery",
+      "Micro contract"
+     ],
+     "a": 0,
+     "why": "H = March, M = June, U = September, Z = December.",
+     "src": "5@02"
+    },
+    {
+     "q": "When do index futures contracts expire?",
+     "o": [
+      "The third Friday of the delivery month",
+      "The last day of every month",
+      "The first Monday of the quarter"
+     ],
+     "a": 0,
+     "why": "ICT: the third Friday of the delivery month is expiration.",
+     "src": "5@03"
+    },
+    {
+     "q": "When should you roll to the next contract month?",
+     "o": [
+      "When its open interest becomes larger than the front month's",
+      "On the first day of the delivery month",
+      "Whenever price looks better there"
+     ],
+     "a": 0,
+     "why": "He monitors open interest the week before expiry and trades the contract with more liquidity.",
+     "src": "5@04"
+    },
+    {
+     "q": "An MNQ (micro Nasdaq) contract is worth how much per point?",
+     "o": [
+      "$2",
+      "$20",
+      "$50"
+     ],
+     "a": 0,
+     "why": "Micros are one tenth of the mini: NQ $20 → MNQ $2 per point.",
+     "src": "3@10"
+    }
+   ]
+  }
+ ]
+}

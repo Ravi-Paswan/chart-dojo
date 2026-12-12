@@ -1,0 +1,48 @@
+{
+ "tz": "America/New_York",
+ "note": "All times are New York local. Convert with Intl.DateTimeFormat / Temporal using the IANA zone so US daylight saving is automatic. Never hard-code IST offsets: NY 08:30 = 18:00 IST in EDT (mid-Mar→early Nov) and 19:00 IST in EST.",
+ "dayStart": "00:00",
+ "references": [
+  {"id": "open-midnight", "label": "Midnight opening price", "time": "00:00", "use": "Frames the daily candle (Power of 3) and London", "src": "21@15"},
+  {"id": "open-0830", "label": "8:30 opening price", "time": "08:30", "use": "Frames the New York session; US news embargo lifts", "src": "21@16"},
+  {"id": "equities-open", "label": "Equities open", "time": "09:30", "use": "Volatility; first move often opposite to the day's real move", "src": "6@33"}
+ ],
+ "index": [
+  {"id": "ny-am", "label": "NY AM session", "start": "08:30", "end": "11:00", "softEnd": "12:00", "kind": "trade", "src": "5@12"},
+  {"id": "ny-lunch", "label": "NY lunch — no new trades", "start": "12:00", "end": "13:00", "kind": "no-trade", "src": "5@10"},
+  {"id": "ny-pm", "label": "NY PM session", "start": "13:30", "end": "16:00", "kind": "trade", "src": "5@32"},
+  {"id": "last-hour", "label": "Last hour / market-on-close", "start": "15:00", "end": "16:00", "kind": "watch", "src": "32@11"},
+  {"id": "moc-accel", "label": "MOC acceleration", "start": "15:40", "end": "15:50", "kind": "watch", "src": "5@26"}
+ ],
+ "fx": [
+  {"id": "asia", "label": "Asia", "start": "19:00", "end": "21:00", "kind": "watch", "src": "3@33"},
+  {"id": "london-open", "label": "London open killzone", "start": "02:00", "end": "05:00", "kind": "trade", "src": "20@08"},
+  {"id": "ny-open", "label": "New York open killzone (FX)", "start": "07:00", "end": "10:00", "kind": "trade", "src": "17@11"},
+  {"id": "london-close", "label": "London close (profit-taking)", "start": "10:00", "end": "11:00", "kind": "manage", "src": "40@17"},
+  {"id": "order-expiry", "label": "Cancel unfilled limit orders", "time": "11:30", "kind": "rule", "src": "18@48"}
+ ],
+ "events": [
+  {"id": "fomc", "label": "FOMC statement", "time": "14:00", "note": "Initial leg, another leg, fake-out, then the real setup (often ~14:30). Learners: study, don't trade.", "src": "23@01"},
+  {"id": "nfp", "label": "Non-farm payrolls (first Friday)", "time": "08:30", "note": "Can be wild or a dud. Learners: don't trade. NFP week: aim to be done by Wednesday's NY session.", "src": "37@02"},
+  {"id": "sunday-open", "label": "Futures reopen (Sunday)", "time": "18:00", "dow": "Sun", "note": "Plot the Sunday opening gap all week.", "src": "34@00"},
+  {"id": "holiday-early-close", "label": "US holiday early close", "time": "13:00", "note": "Reopens 18:00; gaps can follow.", "src": "11@04"}
+ ],
+ "weekly": [
+  {"rule": "Aim to finish the week's trading by Wednesday's NY session (especially NFP weeks).", "src": "37@11"},
+  {"rule": "Fridays after a strong week: expect position squaring/retracement.", "src": "16@31"},
+  {"rule": "Late April into May: indices tend to be weak (tendency only).", "src": "25@12"}
+ ],
+ "contracts": {
+  "monthCodes": {"H": "March", "M": "June", "U": "September", "Z": "December"},
+  "expiry": "Third Friday of the delivery month",
+  "roll": "When the next contract's open interest exceeds the front month (check ~1 week before expiry)",
+  "specs": [
+   {"sym": "ES", "name": "E-mini S&P 500", "perPoint": 50, "tick": 0.25, "perTick": 12.5},
+   {"sym": "MES", "name": "Micro E-mini S&P 500", "perPoint": 5, "tick": 0.25, "perTick": 1.25},
+   {"sym": "NQ", "name": "E-mini Nasdaq-100", "perPoint": 20, "tick": 0.25, "perTick": 5},
+   {"sym": "MNQ", "name": "Micro E-mini Nasdaq-100", "perPoint": 2, "tick": 0.25, "perTick": 0.5},
+   {"sym": "YM", "name": "E-mini Dow", "perPoint": 5, "tick": 1, "perTick": 5}
+  ],
+  "specsNote": "Contract multipliers are exchange facts, not from the playlist (ICT states ES $50/pt and NQ $20/pt). Re-check CME specs before shipping."
+ }
+}

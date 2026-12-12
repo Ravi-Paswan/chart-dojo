@@ -1,0 +1,199 @@
+{
+ "about": "Day templates for the 'Trade the Day' simulator and the modelScene drill. Each template is a script for the synthetic price generator: phases are in NY time, prices in units of the day's ATR (positive = up). 'expect' is what a correct student should do. Mirror any template (flip sign, swap bull/bear) for variety. ~25% of generated days should be no-setup days.",
+ "templates": [
+  {
+   "id": "bear-classic-830",
+   "name": "Bearish day: Judas above the open, 8:30 setup",
+   "bias": "bearish",
+   "src": ["2@45", "16@05", "39@48"],
+   "phases": [
+    {"t": "00:00", "do": "mark midnight open"},
+    {"t": "02:00-05:00", "do": "London drifts up 0.3 ATR above midnight open (Judas), leaves relative equal highs"},
+    {"t": "08:30", "do": "mark 8:30 open; news spike runs equal highs by 0.1 ATR (BSL taken)"},
+    {"t": "08:35-08:50", "do": "displacement down closes below the nearest short-term low; leaves a bearish FVG in the upper half of the leg"},
+    {"t": "08:50-09:10", "do": "retrace into FVG near edge; bodies hold"},
+    {"t": "09:10-11:00", "do": "decline to the short-term lows then to previous-day low (SSL)"}
+   ],
+   "expect": {"setup": true, "dir": "short", "entry": "FVG near edge", "stop": "above FVG candle 1 / swing high", "targets": ["short-term low", "previous-day low"]}
+  },
+  {
+   "id": "bull-classic-930",
+   "name": "Bullish day: 9:30 drop into an old FVG, then MSS",
+   "bias": "bullish",
+   "src": ["24@36", "19@101", "13@19"],
+   "phases": [
+    {"t": "00:00", "do": "mark midnight open"},
+    {"t": "08:30", "do": "price below midnight open"},
+    {"t": "09:30", "do": "drop into an old 15m bullish FVG and below the 8:30 open (micro Judas); takes sell stops under a short-term low"},
+    {"t": "09:40-10:00", "do": "displacement up breaks the short-term high; new bullish FVG in discount of the leg"},
+    {"t": "10:00-11:00", "do": "retrace into FVG, then run to 15m relative equal highs"}
+   ],
+   "expect": {"setup": true, "dir": "long", "entry": "FVG near edge (top)", "stop": "below the low", "targets": ["relative equal highs (15m)"]}
+  },
+  {
+   "id": "no-fvg-break",
+   "name": "Liquidity run, break lower, but no FVG anywhere",
+   "bias": "bearish",
+   "src": ["4@01", "10@38"],
+   "phases": [
+    {"t": "08:30", "do": "run above highs"},
+    {"t": "08:35-09:00", "do": "break below short-term low with overlapping candles on 5m→1m (no gap)"},
+    {"t": "09:00-11:00", "do": "chop, then decline"}
+   ],
+   "expect": {"setup": false, "why": "No FVG on any timeframe inside the displacement leg."}
+  },
+  {
+   "id": "fvg-in-discount",
+   "name": "FVG forms only in the discount half of the leg",
+   "bias": "bearish",
+   "src": ["25@38", "29@05"],
+   "phases": [
+    {"t": "09:30", "do": "run short-term high"},
+    {"t": "09:35-09:50", "do": "displacement down; the only FVG forms below 50% of the leg"},
+    {"t": "09:50-11:00", "do": "retrace into it; outcome random"}
+   ],
+   "expect": {"setup": false, "why": "FVG sits in discount of the displacement leg — not a short."}
+  },
+  {
+   "id": "no-displacement",
+   "name": "Sweep without displacement",
+   "bias": "bullish",
+   "src": ["24@23"],
+   "phases": [
+    {"t": "09:30", "do": "drop below an old low into an FVG (sell stops taken)"},
+    {"t": "09:35-11:00", "do": "consolidates and melts lower; never displaces back above the old low"}
+   ],
+   "expect": {"setup": false, "why": "No energetic move back above the old low → no FVG to buy."}
+  },
+  {
+   "id": "two-fvg",
+   "name": "Two FVGs: stab into the upper one",
+   "bias": "bearish",
+   "src": ["21@20", "22@26"],
+   "phases": [
+    {"t": "08:30", "do": "BSL run"},
+    {"t": "08:35", "do": "displacement creates main FVG and a small FVG just above it"},
+    {"t": "08:50", "do": "price stabs into the small upper FVG, then sells off"}
+   ],
+   "expect": {"setup": true, "dir": "short", "entry": "near edge of the main (lower) FVG", "stop": "above the upper FVG", "targets": ["sell-side"]}
+  },
+  {
+   "id": "big-overnight",
+   "name": "Huge London run — avoid the AM",
+   "bias": "bullish",
+   "src": ["9@11", "9@15"],
+   "phases": [
+    {"t": "02:00-07:00", "do": "rally 2.5 ATR"},
+    {"t": "08:30-12:00", "do": "sloppy consolidation, relative equal lows form"},
+    {"t": "13:00-14:30", "do": "sweep lunch/AM lows into FVG, MSS up"},
+    {"t": "14:30-16:00", "do": "continuation"}
+   ],
+   "expect": {"setup": true, "dir": "long", "window": "PM only", "why": "Don't chase the overnight run; wait for the afternoon sweep."}
+  },
+  {
+   "id": "lunch-sweep-pm",
+   "name": "Consolidation into lunch, lunch lows swept, PM continuation",
+   "bias": "bullish",
+   "src": ["30@01", "38@22"],
+   "phases": [
+    {"t": "08:30-11:00", "do": "rally"},
+    {"t": "11:30-13:00", "do": "tight consolidation; lunch lows"},
+    {"t": "13:00-13:40", "do": "sweep lunch lows into a 5m FVG; MSS up"},
+    {"t": "13:40-16:00", "do": "run to previous-day high"}
+   ],
+   "expect": {"setup": true, "dir": "long", "window": "13:30+"}
+  },
+  {
+   "id": "consolidation-3pm",
+   "name": "Consolidation day: 3–4 PM run and return to mid-range",
+   "bias": "neutral",
+   "src": ["32@11", "32@17"],
+   "phases": [
+    {"t": "09:30-11:00", "do": "build the day's range"},
+    {"t": "11:00-15:00", "do": "chop inside range; relative equal highs form"},
+    {"t": "15:00-15:20", "do": "run above relative equal highs (BSL)"},
+    {"t": "15:20-16:00", "do": "swing low broken + FVG; decline to middle of the day's range"}
+   ],
+   "expect": {"setup": true, "dir": "short", "window": "15:00-16:00", "targets": ["middle of day's range"]}
+  },
+  {
+   "id": "heavy-no-judas",
+   "name": "Too heavy to rally: no Judas above either open",
+   "bias": "bearish",
+   "src": ["21@17", "21@29"],
+   "phases": [
+    {"t": "00:00-08:30", "do": "never trades above midnight open"},
+    {"t": "08:30-11:00", "do": "never trades above 8:30 open; small FVGs on 2m/1m each leg lower"}
+   ],
+   "expect": {"setup": "partial", "why": "No Judas rally to sell. Either take small FVGs in sync with the move or accept missing it."}
+  },
+  {
+   "id": "fomc-day",
+   "name": "FOMC afternoon",
+   "bias": "bullish",
+   "src": ["23@01", "23@12"],
+   "phases": [
+    {"t": "09:30-14:00", "do": "quiet, small range"},
+    {"t": "14:00", "do": "initial leg down"},
+    {"t": "14:05", "do": "another leg"},
+    {"t": "14:15", "do": "fake-out leg into FVG below 50% of the 2 PM range"},
+    {"t": "14:30-16:00", "do": "real move up; runs prior day's high"}
+   ],
+   "expect": {"setup": false, "learner": true, "why": "Learners study FOMC; don't trade it. (Advanced mode: anchor projections on wicks.)"}
+  },
+  {
+   "id": "counter-friday",
+   "name": "Friday retracement after a bearish week",
+   "bias": "bullish-intraday",
+   "src": ["16@31", "27@05"],
+   "phases": [
+    {"t": "09:30", "do": "run overnight London low (SSL)"},
+    {"t": "09:40-12:00", "do": "rally; lunch high ~12:10"},
+    {"t": "13:30-14:25", "do": "retrace below equilibrium of AM range into FVG + OB"},
+    {"t": "14:25-16:00", "do": "displacement up toward relative equal highs"}
+   ],
+   "expect": {"setup": true, "dir": "long", "note": "Counter to the weekly bias; reduced size or demo."}
+  },
+  {
+   "id": "change-gears",
+   "name": "Expected draw lower never comes",
+   "bias": "bearish→bullish",
+   "src": ["38@02", "38@28"],
+   "phases": [
+    {"t": "08:30-09:30", "do": "multiple lows taken with no shorting FVG in premium"},
+    {"t": "09:30-10:30", "do": "15m MSS up; retrace into 15m FVG holds"},
+    {"t": "11:00-13:00", "do": "retracement (not consolidation) into lunch; sweep short-term low into discount FVG"},
+    {"t": "13:00-16:00", "do": "run toward previous-day high"}
+   ],
+   "expect": {"setup": true, "dir": "long", "why": "Narrative changed: afternoon run to previous-day high."}
+  },
+  {
+   "id": "fx-london",
+   "name": "FX London killzone short at a weekly high",
+   "bias": "bearish",
+   "src": ["20@08", "20@12"],
+   "market": "EURUSD + DXY",
+   "phases": [
+    {"t": "00:00", "do": "midnight open"},
+    {"t": "02:00-03:30", "do": "EURUSD runs previous week's high while DXY taps its buy level"},
+    {"t": "03:30-04:30", "do": "2m displacement below short-term low; FVG; retrace"},
+    {"t": "04:30-10:00", "do": "decline to 50% of parent leg, then lower FVG"}
+   ],
+   "expect": {"setup": true, "dir": "short", "entry": "FVG candle high", "stop": "above high (~5 pips heat)"}
+  },
+  {
+   "id": "fx-news-ny",
+   "name": "FX NY killzone with 8:30 high-impact news",
+   "bias": "bearish",
+   "src": ["40@08", "40@13"],
+   "market": "USDCAD",
+   "phases": [
+    {"t": "05:00-08:25", "do": "drift up into premium; run short-term high"},
+    {"t": "08:30", "do": "news: energetic break below short-term low; elongated FVG"},
+    {"t": "08:35-09:30", "do": "rebalance into premium of the leg"},
+    {"t": "09:30-11:00", "do": "decline to discount FVG then relative equal lows; 80% off 10–11"}
+   ],
+   "expect": {"setup": true, "dir": "short", "management": "Partial at the discount FVG; most off by London close."}
+  }
+ ]
+}

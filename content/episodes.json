@@ -1,0 +1,738 @@
+{
+ "playlist": {
+  "title": "2022 ICT Mentorship",
+  "channel": "The Inner Circle Trader",
+  "url": "https://www.youtube.com/playlist?list=PLVgHx4Z63paYiFGQ56PjTF1PGePL3r69s",
+  "count": 41,
+  "note": "Episode topics are our descriptive labels; the official titles are '2022 ICT Mentorship Episode N'."
+ },
+ "episodes": [
+  {
+   "ep": 1,
+   "videoId": "kt6V4ai60fI",
+   "url": "https://www.youtube.com/watch?v=kt6V4ai60fI",
+   "duration": "30:48",
+   "durationSec": 1848,
+   "published": "2022-01-19",
+   "topic": "Introduction: what the mentorship is and isn't",
+   "summary": "Stripped-down model for index futures (also FX); demo first; consistency over perfection; one good setup a week; TradingView; independence from the teacher.",
+   "lessons": [
+    "orientation"
+   ]
+  },
+  {
+   "ep": 2,
+   "videoId": "tmeCWULSTHc",
+   "url": "https://www.youtube.com/watch?v=tmeCWULSTHc",
+   "duration": "49:36",
+   "durationSec": 2976,
+   "published": "2022-01-22",
+   "topic": "Elements to a trade setup",
+   "summary": "Weekly bias, draw on liquidity (stops or imbalance), stop hunt before big moves, relative equal highs, break of structure on 1–3m, first FVG, premium/discount of the range, nearest target.",
+   "lessons": [
+    "bsl-ssl",
+    "equal-highs-lows",
+    "futures-basics",
+    "fvg",
+    "journal",
+    "model-steps",
+    "orientation",
+    "premium-discount",
+    "stop-hunt",
+    "targets",
+    "weekly-bias"
+   ]
+  },
+  {
+   "ep": 3,
+   "videoId": "nQfHZ2DEJ8c",
+   "url": "https://www.youtube.com/watch?v=nQfHZ2DEJ8c",
+   "duration": "52:27",
+   "durationSec": 3147,
+   "published": "2022-01-26",
+   "topic": "Internal range liquidity & market structure shift",
+   "summary": "Intraday MSS = short-term swing broken only after liquidity is taken; FVG as earliest entry; order block = change in state of delivery; session times; internal range liquidity; the two-FVG rule; homework & journaling.",
+   "lessons": [
+    "equal-highs-lows",
+    "index-sessions",
+    "irl-erl",
+    "journal",
+    "key-levels",
+    "mss",
+    "order-block",
+    "targets",
+    "two-fvgs",
+    "two-strategies"
+   ]
+  },
+  {
+   "ep": 4,
+   "videoId": "L-ReMHiavPM",
+   "url": "https://www.youtube.com/watch?v=L-ReMHiavPM",
+   "duration": "8:43",
+   "durationSec": 523,
+   "published": "2022-01-28",
+   "topic": "Worked examples of MSS + FVG",
+   "summary": "No FVG = no trade; journal time to retrace, time to target and heat.",
+   "lessons": [
+    "journal",
+    "no-setup"
+   ]
+  },
+  {
+   "ep": 5,
+   "videoId": "N29ZJ-o31xs",
+   "url": "https://www.youtube.com/watch?v=N29ZJ-o31xs",
+   "duration": "46:04",
+   "durationSec": 2764,
+   "published": "2022-02-02",
+   "topic": "Intraday order flow & the daily range",
+   "summary": "Futures month codes & rollover, 15m bellwether, AM/lunch/PM split, pre-8:30 swing highs/lows, three drives, displacement, the two patterns, afternoon trend & market-on-close.",
+   "lessons": [
+    "after-wins",
+    "displacement",
+    "equal-highs-lows",
+    "futures-basics",
+    "index-sessions",
+    "ny-time",
+    "pm-session",
+    "swings",
+    "three-drives"
+   ]
+  },
+  {
+   "ep": 6,
+   "videoId": "Bkt8B3kLATQ",
+   "url": "https://www.youtube.com/watch?v=Bkt8B3kLATQ",
+   "duration": "48:19",
+   "durationSec": 2899,
+   "published": "2022-02-04",
+   "topic": "Market efficiency paradigm & institutional order flow",
+   "summary": "Time first; precise bullish/bearish FVG rules and candle references; displacement must close beyond the short-term swing; no FVG = no trade; stops; internal vs external liquidity targets.",
+   "lessons": [
+    "bsl-ssl",
+    "displacement",
+    "entries",
+    "fvg",
+    "index-sessions",
+    "initial-stop",
+    "irl-erl",
+    "model-steps",
+    "mss",
+    "stop-hunt",
+    "stop-management",
+    "targets"
+   ]
+  },
+  {
+   "ep": 7,
+   "videoId": "G8-z91acgG4",
+   "url": "https://www.youtube.com/watch?v=G8-z91acgG4",
+   "duration": "1:00:16",
+   "durationSec": 3616,
+   "published": "2022-02-09",
+   "topic": "Daily bias & consolidation hurdles",
+   "summary": "Daily bias from draw on liquidity; equilibrium consolidation = hard bias; risk 0.25–1% while learning; SMT between ES, NQ and YM; narrative first.",
+   "lessons": [
+    "daily-bias",
+    "entries",
+    "neutral",
+    "smt",
+    "tandem"
+   ]
+  },
+  {
+   "ep": 8,
+   "videoId": "7rbV8aWkcqY",
+   "url": "https://www.youtube.com/watch?v=7rbV8aWkcqY",
+   "duration": "13:33",
+   "durationSec": 813,
+   "published": "2022-02-11",
+   "topic": "Applying institutional order flow to forex",
+   "summary": "FX killzones (London 2–5, NY 7–10 NY time), draw on liquidity like horseshoes, standard deviation targets, reading crosses via component currencies.",
+   "lessons": [
+    "fx-killzones",
+    "fx-pairs",
+    "projections"
+   ]
+  },
+  {
+   "ep": 9,
+   "videoId": "iZLXnNiZm_s",
+   "url": "https://www.youtube.com/watch?v=iZLXnNiZm_s",
+   "duration": "27:50",
+   "durationSec": 1670,
+   "published": "2022-02-16",
+   "topic": "Power of 3 & NY PM session opportunities",
+   "summary": "AMD/Judas swing, buying below the opening price, order block with imbalance, don't chase big overnight moves — wait for the afternoon.",
+   "lessons": [
+    "fvg-respect",
+    "neutral",
+    "power-of-3"
+   ]
+  },
+  {
+   "ep": 10,
+   "videoId": "S9ORTYmXwdE",
+   "url": "https://www.youtube.com/watch?v=S9ORTYmXwdE",
+   "duration": "1:06:46",
+   "durationSec": 4006,
+   "published": "2022-02-18",
+   "topic": "Economic calendar events & the open",
+   "summary": "8:30 news embargo; Power of 3 on the daily candle as the key to bias; opening-range projection; midnight open; top-down FVG search 5→1m; breaker; overleverage danger.",
+   "lessons": [
+    "breaker",
+    "candles",
+    "daily-bias",
+    "futures-basics",
+    "mindset",
+    "news",
+    "opening-prices",
+    "parent-fvg",
+    "power-of-3",
+    "swings"
+   ]
+  },
+  {
+   "ep": 11,
+   "videoId": "Sqw2bww93Zo",
+   "url": "https://www.youtube.com/watch?v=Sqw2bww93Zo",
+   "duration": "29:38",
+   "durationSec": 1778,
+   "published": "2022-02-22",
+   "topic": "Live trade review & mental hurdles after big wins",
+   "summary": "Midnight vs 8:30 opening price; short-, intermediate- and long-term highs; don't rush back in after a big win.",
+   "lessons": [
+    "after-wins",
+    "opening-prices",
+    "swing-hierarchy",
+    "weekly-rhythm"
+   ]
+  },
+  {
+   "ep": 12,
+   "videoId": "8GkQfdAXZP0",
+   "url": "https://www.youtube.com/watch?v=8GkQfdAXZP0",
+   "duration": "1:13:59",
+   "durationSec": 4439,
+   "published": "2022-02-25",
+   "topic": "Market structure for precision technicians (advanced)",
+   "summary": "Parent/child timeframes; rebalanced FVG creates an intermediate-term swing; extreme weakness; order block as a series; institutional order flow; standard deviation targets; neutral days.",
+   "lessons": [
+    "bsl-ssl",
+    "candles",
+    "neutral",
+    "order-block",
+    "order-flow",
+    "projections",
+    "swing-hierarchy"
+   ]
+  },
+  {
+   "ep": 13,
+   "videoId": "tpPtItWqmlg",
+   "url": "https://www.youtube.com/watch?v=tpPtItWqmlg",
+   "duration": "46:52",
+   "durationSec": 2812,
+   "published": "2022-02-26",
+   "topic": "Advanced price action theory in action",
+   "summary": "Trading-plan readiness; high-probability bullish OB = down-close candle + imbalance + narrative; mean threshold; trailing stops under supporting candles; pyramiding largest-first.",
+   "lessons": [
+    "after-wins",
+    "demo-first",
+    "ob-levels",
+    "order-flow",
+    "pyramiding",
+    "returns",
+    "stop-management",
+    "tandem"
+   ]
+  },
+  {
+   "ep": 14,
+   "videoId": "NUdu1n-ML98",
+   "url": "https://www.youtube.com/watch?v=NUdu1n-ML98",
+   "duration": "4:39",
+   "durationSec": 279,
+   "published": "2022-02-28",
+   "topic": "Live execution",
+   "summary": "Limit into FVG after a bullish MSS; half off to fund the trade; stop to breakeven.",
+   "lessons": [
+    "partials",
+    "tandem"
+   ]
+  },
+  {
+   "ep": 15,
+   "videoId": "tGxuitjtO88",
+   "url": "https://www.youtube.com/watch?v=tGxuitjtO88",
+   "duration": "9:24",
+   "durationSec": 564,
+   "published": "2022-03-17",
+   "topic": "Live execution on an FOMC day",
+   "summary": "Trade early and be done on FOMC days; small overshoot below a swing doesn't negate the FVG.",
+   "lessons": [
+    "fvg-respect",
+    "news"
+   ]
+  },
+  {
+   "ep": 16,
+   "videoId": "EpGQnhjXBq8",
+   "url": "https://www.youtube.com/watch?v=EpGQnhjXBq8",
+   "duration": "50:56",
+   "durationSec": 3056,
+   "published": "2022-04-02",
+   "topic": "Multiple setups inside sessions",
+   "summary": "Two opening prices; body-to-body swing projections; 2–3 setups per session; partials; PM buy-side pool on Friday; old high as support; backtesting discipline; your unique model.",
+   "lessons": [
+    "dealing-range",
+    "entries",
+    "fib-anchoring",
+    "journal",
+    "opening-prices",
+    "partials",
+    "pd-arrays",
+    "premium-discount",
+    "projections",
+    "pyramiding",
+    "sessions-setups",
+    "swings",
+    "unique-model",
+    "weekly-rhythm"
+   ]
+  },
+  {
+   "ep": 17,
+   "videoId": "5WIqHJDQ_p4",
+   "url": "https://www.youtube.com/watch?v=5WIqHJDQ_p4",
+   "duration": "27:04",
+   "durationSec": 1624,
+   "published": "2022-04-06",
+   "topic": "Applying the model to forex",
+   "summary": "Institutional price levels (00/20/50/80), midnight-open Judas, FX NY killzone 7–10, news as volatility injection, fluffing FX targets by 3–10 pips.",
+   "lessons": [
+    "fluff",
+    "fx-killzones",
+    "fx-pairs"
+   ]
+  },
+  {
+   "ep": 18,
+   "videoId": "eai0nHhAC8w",
+   "url": "https://www.youtube.com/watch?v=eai0nHhAC8w",
+   "duration": "1:01:07",
+   "durationSec": 3667,
+   "published": "2022-04-08",
+   "topic": "Chart layout & top-down workflow",
+   "summary": "Daily/1H/15m layout; previous-day highs and lows; parent/child FVGs; order block validity needs an imbalance; killzones are for placing orders; weekly review.",
+   "lessons": [
+    "key-levels",
+    "ny-time",
+    "order-block",
+    "parent-fvg",
+    "two-fvgs"
+   ]
+  },
+  {
+   "ep": 19,
+   "videoId": "IEa1N0rTtbc",
+   "url": "https://www.youtube.com/watch?v=IEa1N0rTtbc",
+   "duration": "2:04:36",
+   "durationSec": 7476,
+   "published": "2022-04-21",
+   "topic": "Opening prices, purge & revert, contrarian trades",
+   "summary": "OB as the algorithm's bookmark; money management does the heavy lifting; OTE 62–79%; leave choppy markets alone; purge-and-revert to the 3-day high; midnight vs 8:30 opening-price rules.",
+   "lessons": [
+    "candles",
+    "dealing-range",
+    "equal-highs-lows",
+    "fvg-respect",
+    "mindset",
+    "neutral",
+    "ob-levels",
+    "opening-prices",
+    "order-block",
+    "ote",
+    "pd-arrays",
+    "purge-revert",
+    "targets"
+   ]
+  },
+  {
+   "ep": 20,
+   "videoId": "Q6GFu8-Z4rY",
+   "url": "https://www.youtube.com/watch?v=Q6GFu8-Z4rY",
+   "duration": "18:00",
+   "durationSec": 1080,
+   "published": "2022-04-22",
+   "topic": "London session example",
+   "summary": "London killzone; DXY vs EURUSD inverse relationship; displacement must move away from the FVG; risk ≤1% (0.25–0.5% while learning).",
+   "lessons": [
+    "displacement",
+    "dxy",
+    "fx-killzones",
+    "key-levels",
+    "london-tendency",
+    "sizing"
+   ]
+  },
+  {
+   "ep": 21,
+   "videoId": "kmVXVJE08eQ",
+   "url": "https://www.youtube.com/watch?v=kmVXVJE08eQ",
+   "duration": "38:37",
+   "durationSec": 2317,
+   "published": "2022-04-27",
+   "topic": "Risk-on/risk-off and heavy markets",
+   "summary": "Dollar up = risk-off; midnight open frames London + the daily candle, 8:30 open frames NY; when price can't rally above either open it's extremely heavy.",
+   "lessons": [
+    "dxy",
+    "holding",
+    "index-sessions",
+    "initial-stop",
+    "london-tendency",
+    "ny-time",
+    "ob-levels",
+    "opening-prices",
+    "two-fvgs"
+   ]
+  },
+  {
+   "ep": 22,
+   "videoId": "QKc_i90chVg",
+   "url": "https://www.youtube.com/watch?v=QKc_i90chVg",
+   "duration": "51:33",
+   "durationSec": 3093,
+   "published": "2022-04-30",
+   "topic": "Draw on liquidity achieved, SMT, fib settings",
+   "summary": "Premium above an old high/discount below an old low; stop rules; pyramiding biggest-first; ES/NQ SMT; fib levels and body anchoring.",
+   "lessons": [
+    "candles",
+    "fib-anchoring",
+    "fluff",
+    "fvg-respect",
+    "initial-stop",
+    "ote",
+    "premium-discount",
+    "projections",
+    "pyramiding",
+    "smt",
+    "two-fvgs"
+   ]
+  },
+  {
+   "ep": 23,
+   "videoId": "TV9TfwHXuqs",
+   "url": "https://www.youtube.com/watch?v=TV9TfwHXuqs",
+   "duration": "16:42",
+   "durationSec": 1002,
+   "published": "2022-05-04",
+   "topic": "Live FOMC session",
+   "summary": "FOMC sequence; sweep vs run vocabulary; wick-anchored projections on volatile events; many possible entries — pick yours.",
+   "lessons": [
+    "fib-anchoring",
+    "news",
+    "sweep-vs-run",
+    "unique-model"
+   ]
+  },
+  {
+   "ep": 24,
+   "videoId": "nv0ey5UyOmY",
+   "url": "https://www.youtube.com/watch?v=nv0ey5UyOmY",
+   "duration": "41:51",
+   "durationSec": 2511,
+   "published": "2022-05-06",
+   "topic": "Responsibility; where setups form",
+   "summary": "The model that didn't form; trigger = nearest short-term low; the two entry strategies (liquidity run or old FVG).",
+   "lessons": [
+    "demo-first",
+    "displacement",
+    "mindset",
+    "model-steps",
+    "no-setup",
+    "two-strategies"
+   ]
+  },
+  {
+   "ep": 25,
+   "videoId": "CnTXwAuDi9Y",
+   "url": "https://www.youtube.com/watch?v=CnTXwAuDi9Y",
+   "duration": "58:12",
+   "durationSec": 3492,
+   "published": "2022-05-11",
+   "topic": "Rebalancing the prior day; premium-only entries",
+   "summary": "Seasonal May weakness; run buy-side first on a bearish day; only short at/above 50% of the displacement leg; initial stop and when to move it.",
+   "lessons": [
+    "demo-first",
+    "initial-stop",
+    "key-levels",
+    "ny-time",
+    "ob-levels",
+    "premium-rule",
+    "stop-hunt",
+    "stop-management",
+    "unique-model",
+    "weekly-rhythm"
+   ]
+  },
+  {
+   "ep": 26,
+   "videoId": "k26euOG6zAk",
+   "url": "https://www.youtube.com/watch?v=k26euOG6zAk",
+   "duration": "14:09",
+   "durationSec": 849,
+   "published": "2022-05-11",
+   "topic": "Tape-reading example (counter-bias long)",
+   "summary": "After sell-side taken, buy the FVG/OB, target intraday buy-side; pyramid and manage.",
+   "lessons": [
+    "partials",
+    "pyramiding"
+   ]
+  },
+  {
+   "ep": 27,
+   "videoId": "gLK4Qm6jte8",
+   "url": "https://www.youtube.com/watch?v=gLK4Qm6jte8",
+   "duration": "23:53",
+   "durationSec": 1433,
+   "published": "2022-05-14",
+   "topic": "Counter-trend ideas",
+   "summary": "Friday retracement; London low taken at 9:30; buy discount FVG after lunch; positive self-talk journaling.",
+   "lessons": [
+    "journal"
+   ]
+  },
+  {
+   "ep": 28,
+   "videoId": "j0Z2EbuJXGU",
+   "url": "https://www.youtube.com/watch?v=j0Z2EbuJXGU",
+   "duration": "2:36",
+   "durationSec": 156,
+   "published": "2022-05-16",
+   "topic": "Silent presentation (study before Ep 29)",
+   "summary": "No narration — a study exercise.",
+   "lessons": [
+    "journal"
+   ]
+  },
+  {
+   "ep": 29,
+   "videoId": "QkokVv0owSE",
+   "url": "https://www.youtube.com/watch?v=QkokVv0owSE",
+   "duration": "17:41",
+   "durationSec": 1061,
+   "published": "2022-05-17",
+   "topic": "Review: SMT and close-proximity entries",
+   "summary": "Low-volatility day before a Fed speech; SMT; close-proximity entries.",
+   "lessons": [
+    "entries",
+    "news",
+    "premium-rule",
+    "smt"
+   ]
+  },
+  {
+   "ep": 30,
+   "videoId": "CL94EnGqB4Q",
+   "url": "https://www.youtube.com/watch?v=CL94EnGqB4Q",
+   "duration": "12:16",
+   "durationSec": 736,
+   "published": "2022-05-17",
+   "topic": "Fed chair day, afternoon session",
+   "summary": "Lunch lows swept before afternoon continuation; no model short = no short; 3 PM spooling.",
+   "lessons": [
+    "lunch-rules",
+    "no-setup"
+   ]
+  },
+  {
+   "ep": 31,
+   "videoId": "OYNpIeu9czw",
+   "url": "https://www.youtube.com/watch?v=OYNpIeu9czw",
+   "duration": "9:42",
+   "durationSec": 582,
+   "published": "2022-05-18",
+   "topic": "Short toward the prior low",
+   "summary": "Scout & sniper; FVG later in the session; partials and limit at the draw.",
+   "lessons": [
+    "entries",
+    "two-strategies"
+   ]
+  },
+  {
+   "ep": 32,
+   "videoId": "hzoMJQlEv5M",
+   "url": "https://www.youtube.com/watch?v=hzoMJQlEv5M",
+   "duration": "19:50",
+   "durationSec": 1190,
+   "published": "2022-05-20",
+   "topic": "Consolidation day and the 3–4 PM setup",
+   "summary": "Outside days; consolidation-day profile; 3–4 PM run then return to the middle of the range.",
+   "lessons": [
+    "pm-session"
+   ]
+  },
+  {
+   "ep": 33,
+   "videoId": "8z6My18WZqA",
+   "url": "https://www.youtube.com/watch?v=8z6My18WZqA",
+   "duration": "16:01",
+   "durationSec": 961,
+   "published": "2022-05-20",
+   "topic": "Week review",
+   "summary": "Wait for the key low to break; FVG not old support turned resistance; afternoon spooling.",
+   "lessons": [
+    "pm-session",
+    "premium-rule"
+   ]
+  },
+  {
+   "ep": 34,
+   "videoId": "t8flQP5jy-Q",
+   "url": "https://www.youtube.com/watch?v=t8flQP5jy-Q",
+   "duration": "18:36",
+   "durationSec": 1116,
+   "published": "2022-05-24",
+   "topic": "Sunday opening gap as a dynamic level",
+   "summary": "Plot the Sunday gap all week; fib the impulse leg in the direction you trade.",
+   "lessons": [
+    "weekly-rhythm"
+   ]
+  },
+  {
+   "ep": 35,
+   "videoId": "MdYrslpUezU",
+   "url": "https://www.youtube.com/watch?v=MdYrslpUezU",
+   "duration": "16:22",
+   "durationSec": 982,
+   "published": "2022-05-26",
+   "topic": "SMT at 9:30 after an early run",
+   "summary": "OB sensitive levels; SMT around 9:30 after an early run; holiday-weekend caution.",
+   "lessons": [
+    "dealing-range",
+    "ob-levels",
+    "smt"
+   ]
+  },
+  {
+   "ep": 36,
+   "videoId": "pWnMpdN_g98",
+   "url": "https://www.youtube.com/watch?v=pWnMpdN_g98",
+   "duration": "9:12",
+   "durationSec": 552,
+   "published": "2022-05-31",
+   "topic": "Discount long after sell-side cleared",
+   "summary": "Contract roll; deep retracement; finish the week early on NFP weeks.",
+   "lessons": [
+    "holding",
+    "weekly-rhythm"
+   ]
+  },
+  {
+   "ep": 37,
+   "videoId": "HuZurY0ghDI",
+   "url": "https://www.youtube.com/watch?v=HuZurY0ghDI",
+   "duration": "24:10",
+   "durationSec": 1450,
+   "published": "2022-06-03",
+   "topic": "Breaker + FVG; NFP-week discipline",
+   "summary": "Breaker definition; stop by Wednesday's NY session; journal entries in detail.",
+   "lessons": [
+    "breaker",
+    "daily-bias",
+    "fluff",
+    "journal",
+    "weekly-rhythm"
+   ]
+  },
+  {
+   "ep": 38,
+   "videoId": "36184dDAqtM",
+   "url": "https://www.youtube.com/watch?v=36184dDAqtM",
+   "duration": "48:06",
+   "durationSec": 2886,
+   "published": "2022-06-07",
+   "topic": "Changing bias intraday; lunch rules; entry menu",
+   "summary": "Signs to change gears; FVGs need not fully fill; lunch consolidation vs retracement; SMT on lows; OTE, turtle soup, FVG and buy-stop entries.",
+   "lessons": [
+    "change-gears",
+    "dealing-range",
+    "entries",
+    "futures-basics",
+    "fvg-respect",
+    "lunch-rules",
+    "ote",
+    "parent-fvg",
+    "sessions-setups",
+    "smt"
+   ]
+  },
+  {
+   "ep": 39,
+   "videoId": "yFpHbBnsK_c",
+   "url": "https://www.youtube.com/watch?v=yFpHbBnsK_c",
+   "duration": "1:23:06",
+   "durationSec": 4986,
+   "published": "2022-06-10",
+   "topic": "Large range day & a simple model for a new trader",
+   "summary": "Afternoon rules; bearish breaker; time first; 8:30/9:30/1:30 windows; 5-point objective; one live trade per session.",
+   "lessons": [
+    "after-wins",
+    "breaker",
+    "equal-highs-lows",
+    "lunch-rules",
+    "partials",
+    "pm-session",
+    "sessions-setups",
+    "starter-model",
+    "stop-hunt"
+   ]
+  },
+  {
+   "ep": 40,
+   "videoId": "koN1ge8bewI",
+   "url": "https://www.youtube.com/watch?v=koN1ge8bewI",
+   "duration": "48:05",
+   "durationSec": 2885,
+   "published": "2022-06-22",
+   "topic": "Daily bias rules, news-driven FX, risk-on/off",
+   "summary": "Weekly expansion first; trade only high/medium-impact news days; London close profit-taking 10–11; London makes the day's high/low ~70%; SMT pair selection.",
+   "lessons": [
+    "dxy",
+    "fvg-respect",
+    "fx-killzones",
+    "fx-pairs",
+    "holding",
+    "london-tendency",
+    "news",
+    "partials",
+    "premium-rule",
+    "swings",
+    "weekly-bias"
+   ]
+  },
+  {
+   "ep": 41,
+   "videoId": "2XhDi5GoNUI",
+   "url": "https://www.youtube.com/watch?v=2XhDi5GoNUI",
+   "duration": "50:08",
+   "durationSec": 3008,
+   "published": "2022-06-24",
+   "topic": "Final: risk & stop management",
+   "summary": "Flagship FVG+OB+OTE; position sizing; drawdown protocol; 50%/75% stop-management rule.",
+   "lessons": [
+    "change-gears",
+    "demo-first",
+    "drawdown",
+    "mindset",
+    "no-setup",
+    "ote",
+    "returns",
+    "sizing",
+    "stop-management"
+   ]
+  }
+ ]
+}

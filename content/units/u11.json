@@ -1,0 +1,431 @@
+{
+ "id": "u11",
+ "title": "Risk, psychology & practice",
+ "sub": "Position sizing, drawdown, discipline and the journal",
+ "color": "#eab308",
+ "lessons": [
+  {
+   "id": "sizing",
+   "title": "Position sizing from the stop",
+   "icon": "🧮",
+   "concept": "risk",
+   "src": [
+    "41@22",
+    "41@23",
+    "41@24",
+    "41@25",
+    "20@15"
+   ],
+   "goals": [
+    "Size any trade from risk % and stop distance"
+   ],
+   "cards": [
+    {
+     "h": "The formula",
+     "md": "**Risk $ = equity × risk %**. **$ per point you can afford = risk $ ÷ stop (points)**. **Contracts = floor($ per point ÷ contract $ per point).**\n\nExample: $10,000 × 1% = $100. Stop 9 points → $11.1/pt. ES is $50/pt — can't. MES is $5/pt → **2 micros** ($90 risk). Target 25.5 points × $10 = $255.",
+     "ex": {
+      "d": "sizingCalc"
+     }
+    },
+    {
+     "h": "Percent, not dollars",
+     "md": "Think in **percentage of equity**. ICT's guidance: **never more than 1%** while learning, preferably **0.5% or 0.25%**. His own 3.5–4.5% 'competition' risk is not for students."
+    },
+    {
+     "h": "Commissions",
+     "md": "ICT ignores commissions when sizing and treats them like a tax you can't avoid. If you want to be strict, include them — the tools are free (search 'lot size calculator')."
+    }
+   ],
+   "rules": [
+    "Contracts = floor((equity×risk%) ÷ stop ÷ $/pt)",
+    "Learners: 0.25–1%"
+   ],
+   "mistakes": [
+    "Choosing size first and the stop second",
+    "Trading a mini when only micros fit"
+   ],
+   "drills": [
+    {
+     "d": "sizingCalc",
+     "w": 4
+    }
+   ],
+   "quiz": [
+    {
+     "q": "$10,000 account, 1% risk, 9-point stop on ES. How many contracts?",
+     "o": [
+      "2 MES micros (ES minis don't fit)",
+      "1 ES mini",
+      "5 ES minis"
+     ],
+     "a": 0,
+     "why": "$100 ÷ 9 = $11.1/pt; ES needs $50/pt; MES $5/pt → 2 micros.",
+     "src": "41@25"
+    },
+    {
+     "q": "What risk per trade does ICT recommend while learning?",
+     "o": [
+      "Under 1% — ideally 0.25–0.5%",
+      "3.5%",
+      "10%"
+     ],
+     "a": 0,
+     "why": "1% max, preferably half or a quarter of one percent.",
+     "src": "20@15"
+    },
+    {
+     "q": "$25,000 account, 0.5% risk, 10-point stop on NQ ($20/pt) or MNQ ($2/pt)?",
+     "o": [
+      "6 MNQ micros",
+      "1 NQ mini",
+      "12 MNQ micros"
+     ],
+     "a": 0,
+     "why": "$125 ÷ 10 = $12.5/pt → NQ needs $20 (no); MNQ $2 → floor(6.25) = 6.",
+     "src": "41@23"
+    }
+   ]
+  },
+  {
+   "id": "drawdown",
+   "title": "The drawdown protocol",
+   "icon": "📉",
+   "concept": "risk",
+   "src": [
+    "41@32",
+    "41@33",
+    "41@34",
+    "41@36",
+    "41@43"
+   ],
+   "goals": [
+    "Cut risk after losses and rebuild correctly"
+   ],
+   "cards": [
+    {
+     "h": "Halve after a loss",
+     "md": "Lose at 1% → next trade risks **0.5%**. Lose again → **0.25%** (the floor). You must recover **half of what you lost** before going back to full risk.\n\nThree straight losses = only **−1.75%**. Compare doubling up: 1% + 2% + 3%… → a 10% hole and a psychological mess.",
+     "ex": {
+      "d": "drawdownSim"
+     }
+    },
+    {
+     "h": "Drawdown is a loan",
+     "md": "Professionals treat drawdown like a bank treats a loan: they expect it back with interest over time — they don't demand it back today. Your career isn't your last five trades."
+    },
+    {
+     "h": "Losses are a tax on success",
+     "md": "Every trader pays it. You control how much by keeping stops hard and size honest."
+    }
+   ],
+   "rules": [
+    "After a loss: half risk",
+    "Second loss: quarter risk",
+    "Back to full after recovering 50% of the loss"
+   ],
+   "mistakes": [
+    "Revenge trading with bigger size"
+   ],
+   "drills": [
+    {
+     "d": "drawdownSim",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "You lose a trade risked at 1%. Next trade risk per the protocol?",
+     "o": [
+      "0.5%",
+      "2%",
+      "1%"
+     ],
+     "a": 0,
+     "why": "After a loss, reduce the next trade to half of one percent.",
+     "src": "41@32"
+    },
+    {
+     "q": "You lost $100 (1%). When can you go back to full 1% risk?",
+     "o": [
+      "After recovering $50 (half the loss)",
+      "Immediately",
+      "After a full month"
+     ],
+     "a": 0,
+     "why": "You must make back fifty percent of what you lost before returning to full risk.",
+     "src": "41@32"
+    },
+    {
+     "q": "Three consecutive losses under the protocol (1%, 0.5%, 0.25%) total…",
+     "o": [
+      "−1.75%",
+      "−3%",
+      "−6%"
+     ],
+     "a": 0,
+     "why": "1 + 0.5 + 0.25 = 1.75%.",
+     "src": "41@34"
+    }
+   ]
+  },
+  {
+   "id": "returns",
+   "title": "Realistic returns",
+   "icon": "📈",
+   "concept": "risk",
+   "src": [
+    "41@28",
+    "41@29",
+    "41@30",
+    "13@02",
+    "41@35"
+   ],
+   "goals": [
+    "Set sane expectations"
+   ],
+   "cards": [
+    {
+     "h": "Compounding",
+     "md": "1% a day for 20 trading days compounds to about **22%** a month. Professional managers call 12–15% a **year** stellar and 20%+ a blockbuster."
+    },
+    {
+     "h": "Averages, not daily quotas",
+     "md": "1% every day is unrealistic for a new trader. ICT thinks in averages: one 5% trade in a week is the same as 1% a day. For funded accounts: aim ~10–15% a month, then stop."
+    },
+    {
+     "h": "Real goals",
+     "md": "Start with goals like covering a bill — a car note, half the rent. Outpacing inflation is a fine long-term aim."
+    }
+   ],
+   "rules": [
+    "Think in weekly/monthly averages",
+    "Small, concrete goals first"
+   ],
+   "mistakes": [
+    "Chasing a daily percentage quota"
+   ],
+   "drills": [
+    {
+     "d": "compoundCalc",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "1% per day for 20 trading days compounds to roughly…",
+     "o": [
+      "22%",
+      "20%",
+      "100%"
+     ],
+     "a": 0,
+     "why": "Compounding turns 20 × 1% into about 22% for the month.",
+     "src": "41@27"
+    },
+    {
+     "q": "What annual return do professional fund managers typically call 'stellar'?",
+     "o": [
+      "About 12–15%",
+      "100%",
+      "2%"
+     ],
+     "a": 0,
+     "why": "Many aim for 12–15% a year and call 20%+ a blockbuster.",
+     "src": "41@27"
+    }
+   ]
+  },
+  {
+   "id": "after-wins",
+   "title": "Discipline after a win",
+   "icon": "🏁",
+   "concept": "psych",
+   "src": [
+    "5@45",
+    "11@21",
+    "11@23",
+    "39@69",
+    "13@07"
+   ],
+   "goals": [
+    "Stop giving profits back"
+   ],
+   "cards": [
+    {
+     "h": "Enough is enough",
+     "md": "After a good win, the urge to jump straight back in for another dopamine hit is strong. Don't. If you win in the morning, the afternoon is for **demo**. 'Pushing your edge' dulls it."
+    },
+    {
+     "h": "Contentment is a skill",
+     "md": "Seeing a setup you *could* take and choosing not to — because your plan says you're done — builds confidence that the market will be there tomorrow. That's how you stop fearing missed moves."
+    }
+   ],
+   "rules": [
+    "Win in AM → PM on demo",
+    "Hit the weekly goal → stop"
+   ],
+   "mistakes": [
+    "Revenge trading",
+    "Overtrading after a big win"
+   ],
+   "drills": [
+    {
+     "d": "disciplineMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "You hit a strong winner in the morning. ICT's rule for the afternoon?",
+     "o": [
+      "Paper/demo only — don't give it back",
+      "Trade bigger while you're hot",
+      "Trade every window"
+     ],
+     "a": 0,
+     "why": "If you get one in the morning, don't trade the afternoon live; go to demo.",
+     "src": "5@45"
+    }
+   ]
+  },
+  {
+   "id": "journal",
+   "title": "Backtesting & the study journal",
+   "icon": "📓",
+   "concept": "practice",
+   "src": [
+    "2@47",
+    "3@37",
+    "4@04",
+    "16@40",
+    "27@16",
+    "37@20",
+    "28@00"
+   ],
+   "goals": [
+    "Log setups the ICT way",
+    "Build pseudo-experience"
+   ],
+   "cards": [
+    {
+     "h": "What to log",
+     "md": "For every example: the bias and draw, the time window, the liquidity run, the MSS, the FVG, entry/stop/target, **time from MSS to retrace**, **time from entry to target**, **max heat (drawdown)** and points offered. Screenshot it and keep it in a journal."
+    },
+    {
+     "h": "Write it as if you saw it coming",
+     "md": "Annotate in the first person, positively: *'I expected the run above the equal highs at 8:30, then the displacement and the retrace into the gap…'*. This self-talk builds **pseudo-experience** your subconscious remembers when it happens live. Never write insults to yourself in the journal."
+    },
+    {
+     "h": "Review weekly",
+     "md": "On the weekend, review the week: when the weekly high/low formed, which day was the biggest, what the daily did around your setups. Leave empty space on the chart for your own observations."
+    },
+    {
+     "h": "How long",
+     "md": "Do this for at least a year alongside everything else. ICT: give it **6 months** and you'll see things you never saw; **a year** and you'll understand them."
+    }
+   ],
+   "rules": [
+    "Log time-to-retrace, time-to-target and heat",
+    "Positive, first-person annotations",
+    "Weekly review"
+   ],
+   "mistakes": [
+    "Skipping the journal",
+    "Negative self-talk in notes"
+   ],
+   "drills": [
+    {
+     "d": "journalTemplate",
+     "w": 1
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which of these does ICT want logged for each backtested example?",
+     "o": [
+      "Time to retrace, time to target and the heat taken",
+      "Only the P&L",
+      "Only the date"
+     ],
+     "a": 0,
+     "why": "In Ep 4 he asks how long it took to reach the FVG and the target, and how much heat you'd weather.",
+     "src": "4@05"
+    },
+    {
+     "q": "How should you phrase backtest annotations?",
+     "o": [
+      "Positively, as if you saw it coming",
+      "Critically, listing your mistakes",
+      "Not at all"
+     ],
+     "a": 0,
+     "why": "Self-talk builds pseudo-experience; never put negative comments in your annotations.",
+     "src": "16@41"
+    }
+   ]
+  },
+  {
+   "id": "mindset",
+   "title": "Professional mindset",
+   "icon": "🧠",
+   "concept": "psych",
+   "src": [
+    "10@65",
+    "19@115",
+    "24@33",
+    "41@41",
+    "19@122"
+   ],
+   "goals": [
+    "Adopt the habits that keep accounts alive"
+   ],
+   "cards": [
+    {
+     "h": "Traders manage losers",
+     "md": "Every trade starts in the red (commission, spread). A trader is a professional manager of losing trades. Write it down: *'As long as I do this, I'm going to endure losses.'*"
+    },
+    {
+     "h": "Make it boring",
+     "md": "Treat it like a job. Use **realistic leverage** even on demo — oversized paper trades for 'clout' condition you badly."
+    },
+    {
+     "h": "Treat it as a business",
+     "md": "Every session is a learning experience. Have a hobby outside trading. If you're burning out, step away for a week — the lessons will be here."
+    }
+   ],
+   "rules": [
+    "Expect and budget for losses",
+    "Realistic leverage, even on demo"
+   ],
+   "mistakes": [
+    "Chasing big paper numbers",
+    "Quitting after a short losing streak"
+   ],
+   "drills": [],
+   "quiz": [
+    {
+     "q": "Why should you use realistic leverage even in a demo account?",
+     "o": [
+      "Oversized paper trades condition you to ignore real risk",
+      "Demo accounts require it",
+      "It makes the account grow faster"
+     ],
+     "a": 0,
+     "why": "Over-leveraged demo trading for clout builds toxic habits; use the lowest realistic size.",
+     "src": "19@121"
+    },
+    {
+     "q": "ICT describes a trader as…",
+     "o": [
+      "A professional manager of losing trades",
+      "Someone who never loses",
+      "A gambler with a system"
+     ],
+     "a": 0,
+     "why": "Every trade opens as a loser; traders manage losses and turn them into winners where possible.",
+     "src": "10@63"
+    }
+   ]
+  }
+ ]
+}

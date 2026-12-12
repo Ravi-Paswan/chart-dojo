@@ -1,0 +1,341 @@
+{
+ "id": "u05",
+ "title": "Order blocks & institutional order flow",
+ "sub": "Where delivery changed state, and how candles support a move",
+ "color": "#ef4444",
+ "lessons": [
+  {
+   "id": "order-block",
+   "title": "What an order block really is",
+   "icon": "🧊",
+   "concept": "ob",
+   "src": [
+    "3@14",
+    "3@24",
+    "12@24",
+    "18@40",
+    "19@21"
+   ],
+   "goals": [
+    "Define an OB as ICT does",
+    "Know which candles are included"
+   ],
+   "cards": [
+    {
+     "h": "A change in the state of delivery",
+     "md": "A series of up-close candles delivers price higher starting from the **open of the first candle in the series**. When price trades **below that opening price**, delivery flips from offering buy-side to offering sell-side. That reference point is the order block. The mirror applies to down-close series.\n\nICT also calls it the algorithm's **bookmark** — a place it refers back to."
+    },
+    {
+     "h": "The whole series, not the last candle",
+     "md": "A bearish OB is the **consecutive series of up-close candles** before the displacement down — not just 'the last up candle'. A bullish OB is the consecutive series of down-close candles before the rally.",
+     "ex": {
+      "d": "obTap"
+     }
+    },
+    {
+     "h": "No imbalance, no order block",
+     "md": "What makes an OB valid is the **imbalance (FVG) created as price leaves it**, plus liquidity taken and a structure shift. 'Without the imbalance there is no order block.' That's also why it isn't supply and demand — there's no 'fresh zone' rule."
+    }
+   ],
+   "rules": [
+    "OB = consecutive opposite-colour series before displacement",
+    "Valid only with an FVG + liquidity + MSS"
+   ],
+   "mistakes": [
+    "Calling every down-close candle a bullish OB",
+    "Using only the last candle of the series"
+   ],
+   "drills": [
+    {
+     "d": "obTap",
+     "w": 3
+    },
+    {
+     "d": "obValidMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "ICT's own definition of an order block is…",
+     "o": [
+      "A change in the state of delivery",
+      "The last opposite candle before a move",
+      "A supply/demand zone"
+     ],
+     "a": 0,
+     "why": "He says plainly: it is a change in the state of delivery.",
+     "src": "3@24"
+    },
+    {
+     "q": "A bearish order block includes…",
+     "o": [
+      "The consecutive series of up-close candles before the drop",
+      "Only the final up-close candle",
+      "Any red candle"
+     ],
+     "a": 0,
+     "why": "He corrects 'last up-close candle' teaching: the order block is one consecutive series.",
+     "src": "12@24"
+    },
+    {
+     "q": "What must be present for an order block to be valid?",
+     "o": [
+      "An imbalance created as price leaves it",
+      "A doji",
+      "An indicator signal"
+     ],
+     "a": 0,
+     "why": "'It has to have an imbalance — without the imbalance there is no order block.'",
+     "src": "18@42"
+    },
+    {
+     "q": "Is every down-close candle after a run-up a bullish order block?",
+     "o": [
+      "No — context (imbalance, liquidity, narrative) is required",
+      "Yes",
+      "Only on the daily"
+     ],
+     "a": 0,
+     "why": "He calls that a common misconception.",
+     "src": "11@08"
+    }
+   ]
+  },
+  {
+   "id": "ob-levels",
+   "title": "OB levels and mean threshold",
+   "icon": "🎯",
+   "concept": "ob",
+   "src": [
+    "13@25",
+    "19@81",
+    "21@05",
+    "35@00",
+    "25@08"
+   ],
+   "goals": [
+    "Use the four sensitive levels of an OB"
+   ],
+   "cards": [
+    {
+     "h": "Four reference points",
+     "md": "For a **bearish** OB (up-close candle/series) the sensitive levels from most to least likely to be reached: its **low**, its **open**, its **mean threshold** (50%) and its **high**. The high is the most unlikely to be traded through if the idea is right."
+    },
+    {
+     "h": "Mean threshold",
+     "md": "The **mean threshold** is the 50% of the order block (candle range). Price shouldn't close beyond it if the OB is going to hold. ICT keeps his initial stop beyond the OB and expects the mean threshold to defend.",
+     "ex": {
+      "d": "meanThresholdTap"
+     }
+    },
+    {
+     "h": "Easiest target first",
+     "md": "When an opposite OB is a target, the low (for a bearish OB above you) is the easiest. As a developing student, pick the easiest and be content."
+    }
+   ],
+   "rules": [
+    "Bearish OB: low, open, mean threshold, high (least likely)",
+    "Mean threshold = 50% of the OB"
+   ],
+   "mistakes": [
+    "Targeting the far edge of an OB first"
+   ],
+   "drills": [
+    {
+     "d": "meanThresholdTap",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The mean threshold of an order block is…",
+     "o": [
+      "Its 50% (median)",
+      "Its open",
+      "Its high"
+     ],
+     "a": 0,
+     "why": "Mean threshold is the half point or median of an order block.",
+     "src": "19@79"
+    },
+    {
+     "q": "For a bearish OB acting as resistance, which level is LEAST likely to be traded through?",
+     "o": [
+      "Its high",
+      "Its low",
+      "Its open"
+     ],
+     "a": 0,
+     "why": "He calls the high the most unlikely level to be traded to.",
+     "src": "25@08"
+    },
+    {
+     "q": "Price trades up into a daily bearish OB's mean threshold while the bias is bullish. ICT read it as…",
+     "o": [
+      "Bodes well for continuation through it",
+      "Guaranteed reversal",
+      "Meaningless"
+     ],
+     "a": 0,
+     "why": "Taking the mean threshold boded well for continuation to the short-term high in Ep 35.",
+     "src": "35@00"
+    }
+   ]
+  },
+  {
+   "id": "order-flow",
+   "title": "Institutional order flow: candles as speed bumps",
+   "icon": "🚧",
+   "concept": "orderflow",
+   "src": [
+    "12@48",
+    "12@50",
+    "12@54",
+    "13@13",
+    "13@22"
+   ],
+   "goals": [
+    "Judge whether a move is still healthy"
+   ],
+   "cards": [
+    {
+     "h": "Bullish: down-close candles support",
+     "md": "In a bullish swing there are few down-close candles. When price retraces to them they should **support** price (it shouldn't trade back below them). Each new leg is launched from such candles."
+    },
+    {
+     "h": "Bearish: up-close candles resist",
+     "md": "In a bearish swing, up-close candles act as **resistance — speed bumps**. Price may tap back into them but shouldn't trade above them."
+    },
+    {
+     "h": "The exception",
+     "md": "Price may dip below a supporting down-close candle **if a short-term low is in close proximity** — that's a stop raid, then re-accumulation. With no such low nearby, a violation is a warning.",
+     "ex": {
+      "d": "orderFlowMC"
+     }
+    },
+    {
+     "h": "Use it to manage trades",
+     "md": "As long as supporting candles hold, trust the move and keep holding. When price trades through an up-close candle that should have capped it (in a short), institutional order flow has broken — reduce or exit."
+    }
+   ],
+   "rules": [
+    "Bullish: down-close candles hold",
+    "Bearish: up-close candles hold"
+   ],
+   "mistakes": [
+    "Panicking on a retracement into a supporting candle"
+   ],
+   "drills": [
+    {
+     "d": "orderFlowMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "In a bearish price swing, up-close candles should act as…",
+     "o": [
+      "Resistance that price doesn't trade above",
+      "Support",
+      "Targets"
+     ],
+     "a": 0,
+     "why": "If bearish, up-close candles should keep price from going higher.",
+     "src": "12@49"
+    },
+    {
+     "q": "In a bullish swing, price dips just below a supporting down-close candle where a short-term low sits. This is…",
+     "o": [
+      "Permissible — a stop raid before re-accumulation",
+      "Always a reversal",
+      "A reason to short"
+     ],
+     "a": 0,
+     "why": "Only permissible if there's a short-term low close by with sell stops below it.",
+     "src": "12@53"
+    },
+    {
+     "q": "You're short; price trades above an up-close candle that should have capped it, after several sell-side levels were taken with little progress. ICT's response?",
+     "o": [
+      "Take some or all of the position off — order flow has broken",
+      "Add more",
+      "Remove the stop"
+     ],
+     "a": 0,
+     "why": "In Ep 39 he took three contracts off once that candle was overtaken.",
+     "src": "39@65"
+    }
+   ]
+  },
+  {
+   "id": "breaker",
+   "title": "Breaker",
+   "icon": "💥",
+   "concept": "breaker",
+   "src": [
+    "10@40",
+    "37@00",
+    "39@20",
+    "39@21"
+   ],
+   "goals": [
+    "Recognise a breaker and when it's tradable"
+   ],
+   "cards": [
+    {
+     "h": "The shape",
+     "md": "**Bearish breaker**: a swing low, a high, then a **higher high** that runs buy-side liquidity, followed by a break **below the swing low**. The down-close candle before the run up (the one that should have supported) becomes resistance on the retrace.\n\n**Bullish breaker**: low, high, **lower low** (sell-side run), then a break above the high in between.",
+     "ex": {
+      "d": "breakerTap"
+     }
+    },
+    {
+     "h": "Narrative is required",
+     "md": "A breaker without knowing where price is drawing is 'a gamble, a guess'. Only use it when the higher-timeframe narrative points the same way."
+    },
+    {
+     "h": "Stop placement",
+     "md": "ICT expects price to stay mostly in the **lower half of the breaker candle** (bearish). His stop goes just beyond the breaker candle rather than far above."
+    }
+   ],
+   "rules": [
+    "Breaker = failed swing after a liquidity run",
+    "Only with narrative"
+   ],
+   "mistakes": [
+    "Trading any high-low-higher-high as a breaker"
+   ],
+   "drills": [
+    {
+     "d": "breakerTap",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "A bearish breaker requires…",
+     "o": [
+      "A run above a prior high (buy-side) followed by a break below the swing low",
+      "Three equal lows",
+      "A gap up at the open"
+     ],
+     "a": 0,
+     "why": "It runs a buy-side pool and then reverses below the short-term low.",
+     "src": "39@20"
+    },
+    {
+     "q": "A breaker pattern without a clear draw on liquidity is…",
+     "o": [
+      "A gamble — not a breaker setup",
+      "Still high probability",
+      "A buy signal"
+     ],
+     "a": 0,
+     "why": "If you leave out where the market is reaching for, it's not a breaker, it's a guess.",
+     "src": "39@20"
+    }
+   ]
+  }
+ ]
+}

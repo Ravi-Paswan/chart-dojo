@@ -1,0 +1,640 @@
+{
+ "id": "u06",
+ "title": "Time: when the algorithm moves",
+ "sub": "Opening prices, sessions, killzones, news and the weekly rhythm",
+ "color": "#0891b2",
+ "lessons": [
+  {
+   "id": "opening-prices",
+   "title": "The two opening prices",
+   "icon": "🕛",
+   "concept": "open",
+   "src": [
+    "10@32",
+    "11@07",
+    "16@05",
+    "19@97",
+    "21@15"
+   ],
+   "goals": [
+    "Use midnight and 8:30 opens",
+    "Know which one applies"
+   ],
+   "cards": [
+    {
+     "h": "Midnight NY open",
+     "md": "The open of the **00:00 New York** candle frames the **whole daily candle** (Power of 3) and the **London** session. Bearish day: you want to sell **above** it. Bullish day: buy **below** it.\n\nICT draws it by hand from the midnight candle — not the exchange's daily open."
+    },
+    {
+     "h": "8:30 AM NY open",
+     "md": "The open of the candle that starts at **8:30** frames the **New York session** (8:30–11). It's when the US news embargo lifts. Same logic: on a bullish day, the dip below the 8:30 open is the session's Judas swing.",
+     "ex": {
+      "d": "openingPriceMC"
+     }
+    },
+    {
+     "h": "Which one?",
+     "md": "Bullish example: if price is already **above** the midnight open by 8:30, midnight isn't a factor — use the 8:30 open. If price is **below both** opens, you're in a deep discount for the day: very attractive for longs. FX nuance (Ep 17): if bearish and the 8:30 open is lower than midnight's, use the **lower** one as the minimum threshold for the Judas rally."
+    },
+    {
+     "h": "When price can't get there",
+     "md": "Bearish, and price can't even rally to the midnight open or the 8:30 open? That's an **extremely heavy** market. There'll be no nice Judas to sell; either enter on small FVGs in sync, or miss it."
+    }
+   ],
+   "rules": [
+    "Midnight open → daily candle & London",
+    "8:30 open → NY session",
+    "Bearish: sell above the open; bullish: buy below it"
+   ],
+   "mistakes": [
+    "Using the platform's daily open",
+    "Waiting for a Judas rally in a market that's too heavy to give one"
+   ],
+   "drills": [
+    {
+     "d": "openingPriceMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which opening price frames the whole daily candle for Power of 3?",
+     "o": [
+      "The midnight New York open",
+      "The 9:30 equities open",
+      "The previous day's close"
+     ],
+     "a": 0,
+     "why": "For the entire daily range use the opening price at midnight.",
+     "src": "11@07"
+    },
+    {
+     "q": "Which opening price frames the New York session?",
+     "o": [
+      "The 8:30 AM open",
+      "The midnight open",
+      "The 4 PM close"
+     ],
+     "a": 0,
+     "why": "For the morning session he uses the 8:30 opening price.",
+     "src": "11@07"
+    },
+    {
+     "q": "Bullish bias. At 8:30 price is above the midnight open. Which open matters now?",
+     "o": [
+      "The 8:30 open",
+      "The midnight open",
+      "Neither"
+     ],
+     "a": 0,
+     "why": "If midnight is below where price is trading at 8:30, it's not a factor — use 8:30.",
+     "src": "19@97"
+    },
+    {
+     "q": "Bearish bias, but price never rallies above either opening price. What does that tell you?",
+     "o": [
+      "The market is extremely heavy — don't wait for a Judas rally",
+      "Bias is wrong, go long",
+      "The day will be flat"
+     ],
+     "a": 0,
+     "why": "Can't rally to a short-term premium above key opens → extremely bearish.",
+     "src": "21@17"
+    }
+   ]
+  },
+  {
+   "id": "index-sessions",
+   "title": "The index futures day",
+   "icon": "🗓️",
+   "concept": "session",
+   "src": [
+    "3@34",
+    "5@10",
+    "5@12",
+    "6@33",
+    "21@27"
+   ],
+   "goals": [
+    "Lay out the trading day",
+    "Know what 9:30 does"
+   ],
+   "cards": [
+    {
+     "h": "Frame the day",
+     "md": "Draw vertical lines at **8:30**, **12:00** and **13:00** NY.\n\n- **AM session: 8:30–11:00** (positioned before 11 if possible; can extend to noon).\n- **NY lunch: 12:00–13:00 — no new trades**, not even demo.\n- **PM session: 13:30–16:00** (1:30 is the preferred start).",
+     "ex": {
+      "d": "sessionMC"
+     }
+    },
+    {
+     "h": "8:30 starts the hunt",
+     "md": "At 8:30 economic news is released and the algorithm starts seeking liquidity. Before 8:30, mark the most obvious **15m swing high and swing low** to the left — that's where the stop hunt is framed."
+    },
+    {
+     "h": "9:30 equities open",
+     "md": "Stocks open at **9:30**. Expect volatility: often the first move is **opposite** to the real move of the day (a Judas). It can whipsaw both sides, or simply accelerate what's already in motion. Don't chase either side right before it."
+    }
+   ],
+   "rules": [
+    "AM 8:30–11",
+    "Lunch 12–1 no new trades",
+    "PM 1:30–4"
+   ],
+   "mistakes": [
+    "Entering new trades at lunch",
+    "Chasing the 9:30 spike"
+   ],
+   "drills": [
+    {
+     "d": "sessionMC",
+     "w": 3
+    },
+    {
+     "d": "sessionClock",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which window is 'no trade' for new positions?",
+     "o": [
+      "12:00–13:00 NY (lunch)",
+      "8:30–9:30 NY",
+      "14:00–15:00 NY"
+     ],
+     "a": 0,
+     "why": "Noon to one is a no-trade period — don't trade it, not even demo.",
+     "src": "5@10"
+    },
+    {
+     "q": "Why is 8:30 AM the crosshair time?",
+     "o": [
+      "The news embargo lifts and the algorithm starts seeking liquidity",
+      "It's when London closes",
+      "It's the futures daily open"
+     ],
+     "a": 0,
+     "why": "News comes out at 8:30; that starts the hunt.",
+     "src": "10@01"
+    },
+    {
+     "q": "The first run at the 9:30 equities open is often…",
+     "o": [
+      "Opposite to the real move of the day",
+      "The real move every time",
+      "Irrelevant"
+     ],
+     "a": 0,
+     "why": "Usually, not always, the first run at 9:30 is opposite to the real move.",
+     "src": "6@33"
+    },
+    {
+     "q": "When does ICT prefer to start looking for afternoon trades?",
+     "o": [
+      "About 1:30 PM",
+      "12:15 PM",
+      "3:55 PM"
+     ],
+     "a": 0,
+     "why": "He prefers 1:30 after lunch — cleaner, and an algorithmic macro runs then.",
+     "src": "5@32"
+    }
+   ]
+  },
+  {
+   "id": "fx-killzones",
+   "title": "Forex killzones",
+   "icon": "💱",
+   "concept": "session",
+   "src": [
+    "8@05",
+    "8@10",
+    "17@12",
+    "20@08",
+    "40@17"
+   ],
+   "goals": [
+    "Know the FX windows in NY time"
+   ],
+   "cards": [
+    {
+     "h": "The windows",
+     "md": "- **London open: 2:00–5:00 AM** NY\n- **New York open: 7:00–10:00 AM** NY\n- **London close: 10:00–11:00 AM** NY (profit-taking)\n- Asia: little movement — mostly for JPY, AUD and NZD pairs.\n\nIndex futures use 8:30–11 instead of 7–10.",
+     "ex": {
+      "d": "killzoneMC"
+     }
+    },
+    {
+     "h": "Killzones are for placing orders",
+     "md": "The killzone is when you **derive and place** your order. The fill can come later. If you can't derive an order by the end of the window, you have nothing to do. If a limit isn't filled by ~11:30, cancel it rather than leaving it good-till-cancelled."
+    },
+    {
+     "h": "London close",
+     "md": "Between **10 and 11 AM** the opposite end of the day's range is often formed. If you're in a directional FX trade, ICT likes about **80% off** by then. Oil-sensitive CAD days can stretch this to noon."
+    },
+    {
+     "h": "News extends the window",
+     "md": "A high-impact release at 10:00 AM can extend the NY window to about 11:30. Otherwise ICT generally doesn't open new FX trades after 10."
+    }
+   ],
+   "rules": [
+    "London 2–5, NY 7–10 (FX), London close 10–11",
+    "Place orders in the window; cancel unfilled by ~11:30"
+   ],
+   "mistakes": [
+    "Leaving stale limit orders overnight"
+   ],
+   "drills": [
+    {
+     "d": "killzoneMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The forex New York killzone is…",
+     "o": [
+      "7:00–10:00 AM NY",
+      "8:30–11:00 AM NY",
+      "2:00–5:00 AM NY"
+     ],
+     "a": 0,
+     "why": "FX NY is 7–10; index futures use 8:30–11.",
+     "src": "17@11"
+    },
+    {
+     "q": "What usually happens between 10 and 11 AM NY in FX?",
+     "o": [
+      "London close profit-taking; the opposite end of the day's range often forms",
+      "The Asian session opens",
+      "Nothing"
+     ],
+     "a": 0,
+     "why": "London close is the profit-taking hour; have ~80% off.",
+     "src": "40@17"
+    },
+    {
+     "q": "Your limit order from the killzone hasn't filled by 11:30. What does ICT advise?",
+     "o": [
+      "Cancel it — don't leave it good-till-cancelled",
+      "Move it to market",
+      "Double the size"
+     ],
+     "a": 0,
+     "why": "Pull it; you want the entry on the day the setup formed.",
+     "src": "18@48"
+    }
+   ]
+  },
+  {
+   "id": "lunch-rules",
+   "title": "Lunch: consolidation vs retracement",
+   "icon": "🥪",
+   "concept": "session",
+   "src": [
+    "30@01",
+    "38@22",
+    "38@23",
+    "39@18",
+    "39@19"
+   ],
+   "goals": [
+    "Read what lunch is setting up"
+   ],
+   "cards": [
+    {
+     "h": "Consolidation into lunch",
+     "md": "Bullish day, morning rallied, then **consolidation** into lunch: after lunch expect a raid on the **lunch lows** (sell stops), then the afternoon continuation. Bearish mirror: the lunch **highs** get swept first.",
+     "ex": {
+      "d": "lunchMC"
+     }
+    },
+    {
+     "h": "Retracement into lunch",
+     "md": "If price is **retracing** (not consolidating) into lunch, it's a fast market and the algorithm 'works through lunch' — like floor traders who stayed on the floor. The low (or high) can form during lunch."
+    },
+    {
+     "h": "Holding through lunch",
+     "md": "You don't open new trades at lunch, but existing positions and resting take-profit limits can fill during it."
+    }
+   ],
+   "rules": [
+    "Consolidating into lunch → lunch extremes get swept after",
+    "Retracing into lunch → fast market, it may turn during lunch"
+   ],
+   "mistakes": [
+    "Assuming the afternoon simply continues without a raid"
+   ],
+   "drills": [
+    {
+     "d": "lunchMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Bullish day, consolidation into lunch. What often happens after lunch?",
+     "o": [
+      "The lunch lows get swept, then price continues higher",
+      "A gap down",
+      "Price stays flat to the close"
+     ],
+     "a": 0,
+     "why": "Afternoon continuation higher usually sees the lunch lows swept first.",
+     "src": "30@01"
+    },
+    {
+     "q": "Price is retracing (not consolidating) into lunch. ICT reads that as…",
+     "o": [
+      "A fast market that may work through lunch",
+      "A no-trade signal for the week",
+      "A reversal of bias"
+     ],
+     "a": 0,
+     "why": "A retracement going into lunch signals they're going to work through lunch.",
+     "src": "38@22"
+    }
+   ]
+  },
+  {
+   "id": "pm-session",
+   "title": "Afternoon session and the last hour",
+   "icon": "🌇",
+   "concept": "session",
+   "src": [
+    "5@26",
+    "5@27",
+    "32@11",
+    "39@16",
+    "33@08"
+   ],
+   "goals": [
+    "Decide if the afternoon is worth trading",
+    "Use the 3–4 PM window"
+   ],
+   "cards": [
+    {
+     "h": "Ask first",
+     "md": "Before any afternoon trade: is the daily range **expanding** higher or lower, did it **reverse** in the morning (counter-trend afternoon), or is it **consolidating** ahead of big news tomorrow?"
+    },
+    {
+     "h": "AM/PM profiles",
+     "md": "Common shapes: AM trend + PM continuation (sometimes a **measured move** that repeats the AM range), AM trend + PM reversal, or AM consolidation + PM trend."
+    },
+    {
+     "h": "Consolidation days and 3 PM",
+     "md": "On a **consolidation day** price builds a range and stays in it until **3 PM**. Between **3 and 4 PM** (market-on-close) the algorithm often runs one side (e.g., buy stops above equal highs) and then returns toward the **middle of the day's range**.",
+     "ex": {
+      "d": "consolidationDayMC"
+     }
+    },
+    {
+     "h": "Into the close",
+     "md": "Market-on-close flows often accelerate price around **3:40–3:50 PM**. On trend days the afternoon can 'spool' hard into the close."
+    }
+   ],
+   "rules": [
+    "Define the day type before trading PM",
+    "Consolidation day → watch 3–4 PM for a run then return to mid-range"
+   ],
+   "mistakes": [
+    "Trading the afternoon just because the morning was quiet"
+   ],
+   "drills": [
+    {
+     "d": "consolidationDayMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "On a consolidation day, what often happens between 3 and 4 PM?",
+     "o": [
+      "A run on one side's liquidity, then a move back toward the middle of the range",
+      "Nothing until next day",
+      "A guaranteed trend continuation"
+     ],
+     "a": 0,
+     "why": "In Ep 32 he outlined the 3–4 PM run on buy stops and pullback to the day's midpoint.",
+     "src": "32@17"
+    },
+    {
+     "q": "A 'measured move' afternoon means…",
+     "o": [
+      "The PM repeats roughly the AM range in the same direction",
+      "Price measures the moving average",
+      "The close equals the open"
+     ],
+     "a": 0,
+     "why": "If the morning moves 200 points, the afternoon can add another 200.",
+     "src": "5@29"
+    }
+   ]
+  },
+  {
+   "id": "news",
+   "title": "The economic calendar",
+   "icon": "📰",
+   "concept": "news",
+   "src": [
+    "10@01",
+    "10@02",
+    "23@03",
+    "29@03",
+    "40@08",
+    "40@25",
+    "15@06"
+   ],
+   "goals": [
+    "Use news to choose days",
+    "Know how FOMC/NFP behave"
+   ],
+   "cards": [
+    {
+     "h": "Read it every day",
+     "md": "Use any economic calendar (ICT uses ForexFactory). Red = high impact, orange = medium, yellow = low. The best setups originate around **high or medium impact** events for *your* market, inside the killzone. Low-impact days are for practice or reduced risk."
+    },
+    {
+     "h": "Before and after the release",
+     "md": "Price often **builds up into a premium (or drops into a discount) before** the release, then uses the news to make the real move. Conservative entry: wait for the release, then for displacement + MSS + FVG."
+    },
+    {
+     "h": "FOMC and NFP",
+     "md": "FOMC (2:00 PM) often goes: initial leg, another leg, a fake-out leg, then the real setup (often around 2:30). NFP Friday can be wild or a dud. **As a learner, don't trade them** — study them. The day *before* a Fed speech is often quiet and small-range.",
+     "ex": {
+      "d": "newsDayMC"
+     }
+    },
+    {
+     "h": "Intervention",
+     "md": "Rate decisions and similar events can bring 'manual intervention' that removes the day's normal boundaries. That's why event days are high risk."
+    }
+   ],
+   "rules": [
+    "Trade around high/medium-impact news for your market",
+    "Don't trade FOMC/NFP while learning"
+   ],
+   "mistakes": [
+    "Ignoring the calendar and getting blindsided",
+    "Trading the pre-news drift as if it were the setup"
+   ],
+   "drills": [
+    {
+     "d": "newsDayMC",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which calendar events does ICT focus on for setups?",
+     "o": [
+      "High and medium impact (red/orange)",
+      "Only low impact (yellow)",
+      "None — he ignores news"
+     ],
+     "a": 0,
+     "why": "He's interested in red or medium impact, not yellow.",
+     "src": "40@08"
+    },
+    {
+     "q": "Typical FOMC afternoon sequence?",
+     "o": [
+      "Initial leg, another leg, a fake-out, then the real setup",
+      "One clean move at 2:00 exactly",
+      "No movement"
+     ],
+     "a": 0,
+     "why": "Like NFP: initial leg, another leg, a fake-out leg, then a real setup.",
+     "src": "23@01"
+    },
+    {
+     "q": "What did ICT say about the day before a Fed chair speech?",
+     "o": [
+      "Usually very low volatility, a small range day",
+      "The most volatile day of the month",
+      "Always bullish"
+     ],
+     "a": 0,
+     "why": "Ahead of the Fed chair it's going to be very quiet, a small range day.",
+     "src": "29@03"
+    },
+    {
+     "q": "For a learner, FOMC and NFP days are best used for…",
+     "o": [
+      "Study, not trading",
+      "Maximum size",
+      "Overnight holds"
+     ],
+     "a": 0,
+     "why": "He repeatedly says don't try to trade them while learning.",
+     "src": "37@02"
+    }
+   ]
+  },
+  {
+   "id": "weekly-rhythm",
+   "title": "The weekly and yearly rhythm",
+   "icon": "📆",
+   "concept": "time",
+   "src": [
+    "36@08",
+    "37@05",
+    "37@13",
+    "25@12",
+    "16@31",
+    "34@09",
+    "11@04"
+   ],
+   "goals": [
+    "Plan the week",
+    "Know the calendar quirks"
+   ],
+   "cards": [
+    {
+     "h": "Done by Wednesday",
+     "md": "ICT trains students to **stop trading by Wednesday's NY session**, especially in NFP weeks: if you have something from Sunday's open to Wednesday, you're done; if not, don't force it. Thursday/Friday of NFP weeks tend to lose precision."
+    },
+    {
+     "h": "Fridays and holidays",
+     "md": "On **Fridays** after a strong week, expect position squaring and retracement (short covering into a premium). Before a holiday weekend, afternoon volume is thin. Holiday sessions can close early (e.g., 1 PM) and reopen at 6 PM — gaps can follow."
+    },
+    {
+     "h": "Seasonal tendencies",
+     "md": "Some months lean one way. From late April into **May**, stock indices have a tendency to weaken. Like snow on July 4th in Maryland being unlikely — it's a tendency, not a law."
+    },
+    {
+     "h": "The Sunday opening gap",
+     "md": "Index futures reopen **Sunday 6 PM NY**. Plot the gap between Friday's close and Sunday's open across the whole week. Above it, it tends to act as support; below it, resistance — especially in consolidating weeks.",
+     "ex": {
+      "d": "sundayGapMC"
+     }
+    }
+   ],
+   "rules": [
+    "Target finishing the week by Wednesday's NY session",
+    "Respect seasonals as tendencies",
+    "Plot the Sunday opening gap all week"
+   ],
+   "mistakes": [
+    "Forcing trades Thursday/Friday of NFP week"
+   ],
+   "drills": [
+    {
+     "d": "sundayGapMC",
+     "w": 2
+    },
+    {
+     "d": "weekPlanMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "By when does ICT train students to stop trading for the week?",
+     "o": [
+      "Wednesday's New York session",
+      "Friday's close",
+      "Monday's open"
+     ],
+     "a": 0,
+     "why": "If you haven't bagged anything from Sunday's open to Wednesday's NY session, don't trade.",
+     "src": "37@11"
+    },
+    {
+     "q": "Index futures reopen for the week at…",
+     "o": [
+      "Sunday 6 PM New York",
+      "Monday 9:30 AM New York",
+      "Sunday midnight London"
+     ],
+     "a": 0,
+     "why": "He refers to the session starting again around 6 PM and the Sunday gap.",
+     "src": "34@00"
+    },
+    {
+     "q": "Above the Sunday opening gap, the gap tends to act as…",
+     "o": [
+      "Support",
+      "Resistance",
+      "Nothing"
+     ],
+     "a": 0,
+     "why": "If it's above it, look for it to act as support; if below, resistance.",
+     "src": "34@09"
+    },
+    {
+     "q": "Which month did ICT highlight as seasonally weak for stock indices?",
+     "o": [
+      "May",
+      "December",
+      "January"
+     ],
+     "a": 0,
+     "why": "Late April into May tends to be weak for the S&P, Nasdaq, Dow and Russell.",
+     "src": "25@12"
+    }
+   ]
+  }
+ ]
+}
