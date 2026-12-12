@@ -2,7 +2,7 @@
 
 import * as P from './progress.js';
 import { DRILLS } from './drills.js';
-import { $, esc, icon, ring, leave, toast } from './ui.js';
+import { $, esc, icon, leave, toast } from './ui.js';
 import { makeQ, specFromKey } from './specs.js';
 import { applyTheme, themeToggle } from './theme.js';
 import { today, course, lesson, unitTest, review, daily } from './views/learn.js';
@@ -25,25 +25,29 @@ const TABBAR = ['today', 'course', 'practice', 'journal'];
 
 function shell() {
   document.getElementById('side').innerHTML = `
-    <a class="brand" href="#/" aria-label="Chart Dojo Pro home">${logo()}<span>Chart Dojo<b>Pro</b></span></a>
-    <nav class="side-nav" aria-label="Main">${NAV.map(([id, href, name, ic]) => `<a href="${href}" data-nav="${id}">${icon(ic)}<span>${name}</span></a>`).join('')}</nav>
+    <a class="brand" href="#/" aria-label="Chart Dojo Pro home">${logo()}</a>
+    <nav class="side-nav" aria-label="Main">${NAV.map(([id, href, name]) => `<a href="${href}" data-nav="${id}">${name}</a>`).join('')}</nav>
     <div class="side-foot" data-side-foot></div>`;
-  document.getElementById('tabbar').innerHTML = NAV.filter((n) => TABBAR.includes(n[0])).map(([id, href, name, ic]) => `<a href="${href}" data-nav="${id}">${icon(ic)}<span>${name}</span></a>`).join('') + `<a href="#/more" data-nav="more">${icon('more')}<span>More</span></a>`;
+  document.getElementById('tabbar').innerHTML = NAV.filter((n) => TABBAR.includes(n[0])).map(([id, href, name]) => `<a href="${href}" data-nav="${id}">${name}</a>`).join('') + `<a href="#/more" data-nav="more">More</a>`;
   renderStats();
 }
 
+/** The wordmark: serif name, a row of candle bars with the last one in the accent dot colour. */
 export function logo() {
-  return `<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="logo-bg"/><path d="M10 7v18M16 5v22M22 9v14" class="logo-w"/><rect x="7.5" y="11" width="5" height="9" rx="1.2" class="logo-b1"/><rect x="13.5" y="8" width="5" height="12" rx="1.2" class="logo-b2"/><rect x="19.5" y="13" width="5" height="7" rx="1.2" class="logo-b1"/></svg>`;
+  return `<span class="wordmark">Chart Dojo<span class="bars" aria-hidden="true"><i style="height:9px"></i><i style="height:15px"></i><i style="height:7px"></i><i style="height:12px"></i><i style="height:16px"></i></span></span>`;
 }
 
 function renderStats() {
   const lv = P.level();
   const due = P.srsStats().due;
-  const html = `<a class="me-chip" href="#/me" data-nav="profile">${ring(lv.pct, 34, 3, String(lv.L))}<span class="grow"><b>${esc(lv.title)}</b><span class="muted small">${icon('flame')} ${P.streak()} · ${P.xpOn(P.today())}/${P.get().settings.goal} XP</span></span></a>`;
+  const streak = P.streak();
+  const date = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const pill = `<a class="datepill" href="#/me" data-nav="profile" title="${esc(lv.title)} · ${P.xpOn(P.today())}/${P.get().settings.goal} XP today"><span class="dot"></span>${date}<span class="sep">·</span><span class="dstreak">Lv ${lv.L} · ${streak} day streak</span></a>`;
+  const dueHtml = due ? `<a class="datepill due" href="#/review">${due} due</a>` : '';
   const foot = document.querySelector('[data-side-foot]');
-  if (foot) foot.innerHTML = `<div class="theme-row"><span>Theme</span>${themeToggle()}</div>${due ? `<a class="due-chip" href="#/review">${icon('review')}<span>${due} review card${due === 1 ? '' : 's'} due</span></a>` : ''}${html}`;
+  if (foot) foot.innerHTML = `${dueHtml}${pill}${themeToggle('sm')}`;
   const mob = document.getElementById('mobbar');
-  if (mob) mob.innerHTML = `<a class="brand" href="#/">${logo()}<span>Chart Dojo<b>Pro</b></span></a><div class="mob-stats">${themeToggle('sm')}${due ? `<a class="chip" href="#/review">${icon('review')}${due}</a>` : ''}<a class="chip" href="#/me">${icon('flame')}${P.streak()}</a><a class="chip lv" href="#/me">Lv ${lv.L}</a></div>`;
+  if (mob) mob.innerHTML = `<a class="brand" href="#/">${logo()}</a><div class="mob-stats">${dueHtml}<a class="datepill" href="#/me"><span class="dot"></span>Lv ${lv.L} · ${streak}d</a>${themeToggle('sm')}</div>`;
 }
 
 const ROUTES = {

@@ -9,6 +9,8 @@ import { makeRng } from '../market.js';
 import { $, $$, esc, icon, setChrome, view, fmtR, pageHead, onLeave, plural, toast } from '../ui.js';
 import { SYMBOLS, symbolById, MISSIONS, missionById, randomDate, nyHm } from '../replay.js';
 import { savedSession, sessionHash, missionHash, dateLabel } from './replay.js';
+
+const GLYPH = { nyam: '8:30', london: 'Asia', bias: 'Bias', one: '×1' };
 import { makeQ, drillSpecs, weighted, openLessons, drillPool, gainXp, badgeToasts, recordAnswer, hasDrill, rnd } from '../specs.js';
 import { sound } from '../fx.js';
 
@@ -87,8 +89,8 @@ export function practice() {
     </section>
 
     <header class="sec-h"><h2>Guided missions</h2><span class="muted small">a random real day, a time window and the playlist checklist</span></header>
-    <div class="mission-grid">${MISSIONS.map((m) => `<a class="mission" href="${missionHash(m.id)}" data-mission="${m.id}">
-        <span class="mission-ic">${icon(m.icon)}</span>
+    <div class="mission-grid">${MISSIONS.map((m) => `<a class="mission m-${m.id}" href="${missionHash(m.id)}" data-mission="${m.id}">
+        <span class="art" aria-hidden="true"><span class="glyph">${GLYPH[m.id] || ''}</span></span>
         <b>${esc(m.title)}</b><span class="mission-t">${m.from}–${m.to} New York</span>
         <span class="muted small">${esc(m.desc)}</span>
         <span class="mission-go">Start ${icon('arrow')}</span></a>`).join('')}</div>

@@ -29,7 +29,7 @@ PYTHONUTF8=1 python scripts/validate.py   # schema, ids, answers, source refs
 
 ## Fonts
 
-Headings use Plus Jakarta Sans and the interface uses Inter, both bundled in `fonts/` so the app works offline. Both are licensed under the SIL Open Font License 1.1.
+Text uses DM Sans, accents use Instrument Serif and labels use Geist Mono, all bundled in `fonts/` so the app works offline. All three are licensed under the SIL Open Font License 1.1.
 
 ## Run locally
 

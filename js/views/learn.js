@@ -77,6 +77,7 @@ export function today() {
   view().innerHTML = `
     <section class="today-hero">
       <div class="th-main">
+        <div class="blob" aria-hidden="true"><div class="blob-in"></div></div>
         <p class="greet">${greet()}</p>
         <p class="eyebrow">${step && step.type === 'lesson' ? 'Up next' : step ? 'Checkpoint' : 'Course complete'}</p>
         <h1 class="display">${esc(title)}</h1>
@@ -132,7 +133,8 @@ export function today() {
         return `<a class="um ${open ? '' : 'locked'} ${P.testPassed(u.id) ? 'passed' : ''}" href="#/course/${u.id}" style="--u:${u.color}"><span class="um-no">${unitNo(u)}</span><span class="grow um-t">${esc(u.title)}</span><span class="muted small num">${open ? `${d}/${u.lessons.length}` : icon('lock')}</span></a>`;
       }).join('')}</div>
     </section>
-    ${DISCLAIMER}`;
+    ${DISCLAIMER}
+    <p class="foot-word" aria-hidden="true">Chart <em>Dojo</em></p>`;
   // keep the clock live
   const tick = setInterval(() => {
     const el = $('[data-live-session]');
