@@ -43,7 +43,10 @@ function blank() {
     daily: {}, // day → true when the daily challenge is done
     reviews: {}, // day → true when the daily review was finished
     srs: {}, // card key → {box 1–5, due 'YYYY-MM-DD', at ms, n answers}
-    settings: { sound: false, haptics: true, goal: 50, unlockAll: false, updatedAt: 0 },
+    days: {}, // Trade the Day results: id → {at, template, setup, dir, decision, r, score, …}
+    journal: {}, // id → entry {…, updatedAt}; deleted entries stay as {deleted: true, updatedAt}
+    tools: {}, // remembered tool inputs: {size, stop, drawdown, updatedAt}
+    settings: { sound: false, haptics: true, goal: 50, unlockAll: false, theme: 'system', zone: '', updatedAt: 0 },
     updatedAt: 0,
   };
 }
@@ -266,6 +269,26 @@ export function markDaily() {
   state.daily[today()] = true;
   save();
 }
+export function setTool(k, v) {
+  state.tools = { ...(state.tools || {}), [k]: v, updatedAt: Date.now() };
+  save();
+}
+export function recordDay(id, result) {
+  state.days[id] = { ...result, at: result.at || Date.now() };
+  save();
+}
+export const daySum = (key, s = state) => Object.values(s.days || {}).reduce((t, d) => t + (d[key] || 0), 0);
+export function saveJournal(entry) {
+  const id = entry.id || `j${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  state.journal[id] = { ...entry, id, updatedAt: Date.now(), createdAt: entry.createdAt || Date.now() };
+  save();
+  return id;
+}
+export function deleteJournal(id) {
+  state.journal[id] = { id, deleted: true, updatedAt: Date.now() };
+  save();
+}
+export const journalList = (s = state) => Object.values(s.journal || {}).filter((e) => !e.deleted).sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.createdAt - a.createdAt);
 export function markReview() {
   state.reviews[today()] = true;
   save();
@@ -288,24 +311,26 @@ export function resetAll() {
 
 const passedTests = (s) => UNITS.filter((u) => testPassed(u.id, s)).length;
 export const BADGES = [
-  { id: 'first', icon: '🎓', name: 'First lesson', desc: 'Finish your first lesson', test: (s) => Object.keys(s.lessons).length >= 1 },
-  { id: 'perfect', icon: '💎', name: 'Flawless', desc: 'Finish a lesson with no mistakes', test: (s) => Object.values(s.lessons).some((l) => l.stars >= 3) },
-  { id: 'streak3', icon: '🔥', name: 'Three days', desc: '3-day streak', test: (s) => streak(s) >= 3 },
-  { id: 'streak7', icon: '📅', name: 'Weekly ritual', desc: '7-day streak', test: (s) => streak(s) >= 7 },
-  { id: 'streak30', icon: '🏆', name: 'Unbroken', desc: '30-day streak', test: (s) => streak(s) >= 30 },
-  { id: 'review5', icon: '🧠', name: 'Spaced out', desc: 'Finish 5 daily reviews', test: (s) => Object.keys(s.reviews || {}).length >= 5 },
-  { id: 'box5', icon: '🗃️', name: 'Long-term memory', desc: 'Move 25 review cards to the top box', test: (s) => Object.values(s.srs || {}).filter((c) => c.box >= 5).length >= 25 },
-  { id: 'gaps', icon: '🕳️', name: 'Gap reader', desc: 'Spot 25 fair value gaps', test: (s) => mastery('fvg', s).r >= 25 },
-  { id: 'sweeps', icon: '🧹', name: 'Liquidity reader', desc: 'Read 20 liquidity runs', test: (s) => mastery('sweep', s).r >= 20 },
-  { id: 'ote', icon: '🎯', name: 'Sniper', desc: '15 correct OTE entries', test: (s) => mastery('ote', s).r >= 15 },
-  { id: 'units', icon: '🗺️', name: 'Map maker', desc: 'Pass 3 unit tests', test: (s) => passedTests(s) >= 3 },
-  { id: 'graduate', icon: '🥋', name: 'Graduate', desc: 'Pass every unit test', test: (s) => passedTests(s) === UNITS.length },
-  { id: 'sim10', icon: '📈', name: 'In the green', desc: 'Reach +10R total in the simulator', test: (s) => simR(s) >= 10 },
-  { id: 'patience', icon: '🧘', name: 'Patience pays', desc: 'Correctly stand aside on 10 no-setup charts', test: (s) => arcadeSum('simWaits', s) >= 10 },
-  { id: 'speed15', icon: '⚡', name: 'Quick eyes', desc: 'Score 15 in Speed Spot', test: (s) => arcadeMax('speed', s) >= 15 },
-  { id: 'survive20', icon: '❤️', name: 'Survivor', desc: 'Reach 20 in Survival', test: (s) => arcadeMax('survival', s) >= 20 },
-  { id: 'xp1000', icon: '⭐', name: 'Grinder', desc: 'Earn 1,000 XP', test: (s) => totalXp(s) >= 1000 },
-  { id: 'xp5000', icon: '🌟', name: 'Committed', desc: 'Earn 5,000 XP', test: (s) => totalXp(s) >= 5000 },
+  { id: 'first', icon: 'grad', name: 'First lesson', desc: 'Finish your first lesson', test: (s) => Object.keys(s.lessons).length >= 1 },
+  { id: 'perfect', icon: 'star', name: 'Flawless', desc: 'Finish a lesson with no mistakes', test: (s) => Object.values(s.lessons).some((l) => l.stars >= 3) },
+  { id: 'streak3', icon: 'flame', name: 'Three days', desc: '3-day streak', test: (s) => streak(s) >= 3 },
+  { id: 'streak7', icon: 'flame', name: 'Weekly ritual', desc: '7-day streak', test: (s) => streak(s) >= 7 },
+  { id: 'streak30', icon: 'trophy', name: 'Unbroken', desc: '30-day streak', test: (s) => streak(s) >= 30 },
+  { id: 'review5', icon: 'review', name: 'Spaced out', desc: 'Finish 5 daily reviews', test: (s) => Object.keys(s.reviews || {}).length >= 5 },
+  { id: 'box5', icon: 'memory', name: 'Long-term memory', desc: 'Move 25 review cards to the top box', test: (s) => Object.values(s.srs || {}).filter((c) => c.box >= 5).length >= 25 },
+  { id: 'gaps', icon: 'gap', name: 'Gap reader', desc: 'Spot 25 fair value gaps', test: (s) => mastery('fvg', s).r >= 25 },
+  { id: 'sweeps', icon: 'broom', name: 'Liquidity reader', desc: 'Read 20 liquidity runs', test: (s) => mastery('sweep', s).r >= 20 },
+  { id: 'ote', icon: 'target', name: 'Sniper', desc: '15 correct OTE entries', test: (s) => mastery('ote', s).r >= 15 },
+  { id: 'units', icon: 'map', name: 'Map maker', desc: 'Pass 3 unit tests', test: (s) => passedTests(s) >= 3 },
+  { id: 'graduate', icon: 'grad', name: 'Graduate', desc: 'Pass every unit test', test: (s) => passedTests(s) === UNITS.length },
+  { id: 'day1', icon: 'day', name: 'First session', desc: 'Finish a Trade the Day session', test: (s) => Object.keys(s.days || {}).length >= 1 },
+  { id: 'day20', icon: 'day', name: 'Twenty sessions', desc: 'Finish 20 Trade the Day sessions', test: (s) => Object.keys(s.days || {}).length >= 20 },
+  { id: 'standaside', icon: 'pause', name: 'Patience pays', desc: 'Correctly stand aside on 5 no-setup days', test: (s) => Object.values(s.days || {}).filter((d) => !d.setup && d.decision === 'none').length + arcadeSum('simWaits', s) / 2 >= 5 },
+  { id: 'journal5', icon: 'journal', name: 'Record keeper', desc: 'Write 5 journal entries', test: (s) => Object.values(s.journal || {}).filter((e) => !e.deleted).length >= 5 },
+  { id: 'sim10', icon: 'trend', name: 'In the green', desc: 'Reach +10R total in the simulators', test: (s) => simR(s) + daySum('r', s) >= 10 },
+  { id: 'speed15', icon: 'bolt', name: 'Quick eyes', desc: 'Score 15 in Speed spot', test: (s) => arcadeMax('speed', s) >= 15 },
+  { id: 'survive20', icon: 'heart', name: 'Survivor', desc: 'Reach 20 in Survival', test: (s) => arcadeMax('survival', s) >= 20 },
+  { id: 'xp5000', icon: 'medal', name: 'Committed', desc: 'Earn 5,000 XP', test: (s) => totalXp(s) >= 5000 },
 ];
 
 /** Award any newly-earned badges; returns the new ones. */
@@ -349,6 +374,9 @@ function merge(a, b) {
     }
     for (const [id, at] of Object.entries(s.badges || {})) out.badges[id] = Math.min(out.badges[id] || Infinity, at);
     for (const [k, c] of Object.entries(s.srs || {})) if (!out.srs[k] || c.at > out.srs[k].at) out.srs[k] = c;
+    Object.assign(out.days, s.days || {});
+    for (const [k, e] of Object.entries(s.journal || {})) if (!out.journal[k] || (e.updatedAt || 0) > (out.journal[k].updatedAt || 0)) out.journal[k] = e;
+    if ((s.tools?.updatedAt || 0) > (out.tools?.updatedAt || 0)) out.tools = s.tools;
     Object.assign(out.daily, s.daily || {});
     Object.assign(out.reviews, s.reviews || {});
   }

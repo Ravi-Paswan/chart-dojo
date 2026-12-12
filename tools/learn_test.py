@@ -174,7 +174,7 @@ def main():
 
             print(f"1. Drill generators ({SEEDS} seeds each) and quiz items")
             p.goto(base + "index.html")
-            p.wait_for_selector(".hero")
+            p.wait_for_selector(".today-hero")
             res = p.evaluate(FUZZ, SEEDS)
             for line in res["problems"]:
                 print("     " + line)
@@ -202,9 +202,9 @@ def main():
             print("3. First lesson: goals, sources, cards, rules, quiz, review queue")
             p.screenshot(path=os.path.join(OUT, "pro-home.png"))
             check("continue button", p.locator("[data-testid=continue]").count() == 1)
-            check("only unit 0 is open", p.locator("details.unit.is-locked").count() == n_units - 1, p.locator("details.unit.is-locked").count())
+            check("only unit 0 is open", p.locator(".unit-mini .um.locked").count() == n_units - 1, p.locator(".unit-mini .um.locked").count())
             p.click("[data-testid=continue]")
-            p.wait_for_selector(".lesson-card")
+            p.wait_for_selector(".lesson-page")
             check("intro shows goals", p.locator(".goals li").count() >= 1)
             chips = p.locator("[data-testid=sources] .src-chip")
             href = chips.first.get_attribute("href") if chips.count() else ""
@@ -238,24 +238,24 @@ def main():
             check("the missed item is in box 1, the rest in box 2", len(missed) == 1 and sum(1 for c in st["srs"].values() if c["box"] == 2) == n_quiz0 - 1, st["srs"])
             check("first badge", "first" in st["badges"])
             p.click("[data-testid=result-continue]")
-            p.wait_for_selector(".lesson-card")
+            p.wait_for_selector(".lesson-page")
             check("result goes on to the next lesson", p.url.endswith("#/lesson/" + cur["units"][0]["lessons"][1]["id"]), p.url)
             p.reload()
-            p.wait_for_selector(".lesson-card")
+            p.wait_for_selector(".lesson-page")
             check("progress persists after reload", p.evaluate("() => window.dojo.P.totalXp()") == st["xp"])
 
             print("4. Unit gating: finish unit 0, pass its test, unit 1 opens")
             for l in cur["units"][0]["lessons"][1:]:
                 p.evaluate(f"() => {{ location.hash = '#/lesson/{l['id']}'; }}")
-                p.wait_for_selector(".lesson-card")
+                p.wait_for_selector(".lesson-page")
                 page_through_lesson(p)
                 answer_all(p)
                 p.wait_for_selector(".result")
             p.evaluate("() => { location.hash = '#/'; }")
-            p.wait_for_selector(".hero")
+            p.wait_for_selector(".today-hero")
             u1 = cur["units"][1]
             check("unit 1 still locked before the test", p.evaluate(f"() => window.dojo.P.lessonUnlocked('{u1['lessons'][0]['id']}')") is False)
-            check("home now points to the unit test", "unit test" in p.inner_text(".hero").lower())
+            check("home now points to the unit test", "unit test" in p.inner_text(".today-hero").lower())
             p.click("[data-testid=continue]")
             p.wait_for_selector(".quiz")
             answer_all(p)
@@ -266,8 +266,8 @@ def main():
             print("5. Daily review pulls due cards first")
             n_due = p.evaluate("() => { const s = window.dojo.P.get(); for (const c of Object.values(s.srs)) c.due = '2000-01-01'; return window.dojo.P.srsDue().length; }")
             p.evaluate("() => { location.hash = '#/'; }")
-            p.wait_for_selector(".hero")
-            check("home shows due cards", f"{min(n_due, 999)} card" in p.inner_text("[data-testid=review]"), p.inner_text("[data-testid=review]"))
+            p.wait_for_selector(".today-hero")
+            check("home shows due cards", p.inner_text("[data-testid=review] .count").strip() == str(n_due), p.inner_text("[data-testid=review]"))
             p.click("[data-testid=review]")
             p.wait_for_selector(".quiz")
             p.screenshot(path=os.path.join(OUT, "pro-review.png"))
@@ -358,7 +358,7 @@ def main():
             p2 = ctx2.new_page()
             p2.on("pageerror", lambda e: errors.append(f"PAGE ERROR (device 2) {e}"))
             p2.goto(base + "index.html")
-            p2.wait_for_selector(".hero")
+            p2.wait_for_selector(".today-hero")
             m = p2.evaluate("() => { const P = window.dojo.P, s = P.get(); return { v: s.v, xp: P.totalXp(), mss: P.mastery('mss'), fvg: P.mastery('fvg'), lessons: Object.keys(s.lessons).length, badges: Object.keys(s.badges), goal: s.settings.goal, from: s.migratedFrom, v1kept: !!localStorage.getItem('chartdojo.v1') } }")
             check("v1 progress migrated: XP, settings, badges kept", m["v"] == 2 and m["xp"] == 160 and m["goal"] == 100 and "speed15" in m["badges"] and m["from"] == 1, m)
             check("v1 CHoCH + BOS mastery folded into MSS; lessons start fresh", m["mss"]["r"] == 7 and m["mss"]["w"] == 3 and m["fvg"]["r"] == 9 and m["lessons"] == 0, m)
@@ -383,6 +383,43 @@ def main():
             p2.wait_for_timeout(200)
             check("an old DOJO1 code still imports", p2.evaluate("() => window.dojo.P.totalXp()") == xp_a + 160 + 33)
             ctx2.close()
+
+            print("10. Tools maths, tools screens, theme")
+            t = p.evaluate("""async () => {
+              const T = await import('./js/views/tools.js');
+              const a = T.sizeFutures({ equity: 50000, riskPct: 1, stopPts: 10, sym: 'ES' });
+              const b = T.sizeFutures({ equity: 10000, riskPct: 1, stopPts: 10, sym: 'NQ' });
+              const c = T.sizeFx({ equity: 10000, riskPct: 1, stopPips: 20, sym: 'EURUSD' });
+              const s1 = T.stopRule({ side: 'long', entry: 100, stop: 90, target: 120, price: 111 });
+              const s2 = T.stopRule({ side: 'short', entry: 100, stop: 110, target: 80, price: 84 });
+              const s3 = T.stopRule({ side: 'long', entry: 100, stop: 90, target: 120, price: 105 });
+              const d = T.drawdownLedger({ start: 10000, base: 1, trades: [{ r: -1 }, { r: -1 }, { r: -1 }, { r: 2 }, { r: 2 }] });
+              return { a, b, c, s1, s2, s3, lv: d.rows.map((r) => r.nextLevel), risk: d.rows.map((r) => r.riskPct) };
+            }""")
+            check("ES: $500 risk, 10pt stop → 1 contract ($500)", t["a"]["contracts"] == 1 and t["a"]["actual"] == 500, t["a"])
+            check("NQ too big for $100 → falls back to 5 MNQ", t["b"]["contracts"] == 0 and t["b"]["alt"]["sym"] == "MNQ" and t["b"]["alt"]["contracts"] == 5, t["b"])
+            check("EURUSD: $100 over 20 pips → 0.5 lots", abs(t["c"]["lots"] - 0.5) < 1e-9, t["c"])
+            check("stop rule: 55% of the way → tighten by 25% of risk", t["s1"]["stage"] == "tighten" and abs(t["s1"]["newStop"] - 92.5) < 1e-9, t["s1"])
+            check("stop rule: short at 80% → stop to entry", t["s2"]["stage"] == "entry" and t["s2"]["newStop"] == 100, t["s2"])
+            check("stop rule: 25% of the way → hold", t["s3"]["stage"] == "hold" and t["s3"]["newStop"] == 90)
+            check("drawdown: 1 → ½ → ¼ → ¼, full again after recovering", t["risk"][:4] == [1, 0.5, 0.25, 0.25] and t["lv"][-1] == 1, t)
+            for tab, sel in [("clock", ".big-clock"), ("size", "[data-testid=size-out]"), ("stop", "[data-testid=stop-out]"), ("drawdown", "[data-testid=dd-next]")]:
+                p.evaluate(f"() => {{ location.hash = '#/tools/{tab}'; }}")
+                p.wait_for_selector(sel)
+                check(f"tools: {tab} screen renders", p.locator(sel).count() >= 1)
+            p.evaluate("() => { location.hash = '#/tools/size'; }")
+            p.wait_for_selector("#sz-eq")
+            p.select_option("#sz-sym", "ES")
+            p.fill("#sz-eq", "100000"); p.fill("#sz-risk", "1"); p.fill("#sz-stop", "10")
+            p.wait_for_timeout(100)
+            check("size form updates live (100k, 1%, 10pt ES → 2)", p.inner_text("[data-testid=size-out]").strip().startswith("2"), p.inner_text("[data-testid=size-out]"))
+            p.evaluate("() => window.dojo.P.setSetting('theme', 'dark')")
+            p.evaluate("async () => (await import('./js/theme.js')).applyTheme()")
+            check("dark theme applies", p.evaluate("() => document.documentElement.dataset.theme") == "dark")
+            bg = p.evaluate("() => getComputedStyle(document.body).backgroundColor")
+            check("dark background", bg == "rgb(13, 14, 24)", bg)
+            p.evaluate("() => window.dojo.P.setSetting('theme', 'system')")
+            p.evaluate("async () => (await import('./js/theme.js')).applyTheme()")
 
             ctx.close()
             b.close()

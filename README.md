@@ -24,6 +24,10 @@ PYTHONUTF8=1 python scripts/validate.py   # schema, ids, answers, source refs
 
 `BUILD_SPEC.md` holds the build plan and `DRILLS.md` the drill specs. `COURSE.md` is the whole course in one file for review.
 
+## Fonts
+
+Titles use Spectral and the interface uses Inter, both bundled in `fonts/` so the app works offline. Both are licensed under the SIL Open Font License 1.1.
+
 ## Run locally
 
 ```

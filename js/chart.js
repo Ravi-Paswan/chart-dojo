@@ -33,8 +33,9 @@ export function drawChart(host, opts) {
   let shown = opts.show ?? candles.length;
   const H = height;
   const n = candles.length;
+  const slots = Math.max(n, opts.xSlots || 0); // playback: keep spacing fixed while candles appear
   const plotW = W - AXIS;
-  const step = plotW / (n + 1);
+  const step = plotW / (slots + 1);
   const cw = Math.max(2, Math.min(11, step * 0.66));
   const x = (i) => step * (i + 0.8);
 
@@ -52,6 +53,7 @@ export function drawChart(host, opts) {
   const padP = (hi - lo) * 0.1 || 1;
   lo -= padP;
   hi += padP;
+  if (opts.range) ({ lo, hi } = opts.range); // fixed price range (playback)
   const times = opts.times || null; // NY 'HH:MM' per candle → x-axis labels
   const TOP = 22;
   const BOT = times ? 20 : 8;
@@ -77,7 +79,7 @@ export function drawChart(host, opts) {
   const title = el('text', { x: 6, y: 14, class: 'ch-title' }, gGrid);
   title.textContent = `${inst.name} · ${inst.tf}${times ? ' · New York time' : ''}`;
   if (times) {
-    const every = Math.max(1, Math.ceil(n / 7));
+    const every = Math.max(1, Math.ceil(times.length / 7));
     const hourly = times.map((t, i) => (t.endsWith(':00') ? i : -1)).filter((i) => i >= 0);
     const ticks = hourly.length >= 3 ? hourly.filter((_, k) => k % Math.max(1, Math.ceil(hourly.length / 7)) === 0) : times.map((_, i) => i).filter((i) => i % every === 0);
     for (const i of ticks) {
@@ -132,9 +134,10 @@ export function drawChart(host, opts) {
           t.textContent = a.label;
         }
       } else if (a.t === 'hline') {
+        if (a.p < lo || a.p > hi) continue;
         const x1 = a.from == null ? 0 : x(a.from);
         const x2 = a.to == null ? plotW : x(a.to);
-        el('line', { x1, x2, y1: y(a.p), y2: y(a.p), stroke: c, 'stroke-width': 1, 'stroke-dasharray': a.dash === false ? null : '5 3' }, gFront);
+        el('line', { x1, x2, y1: y(a.p), y2: y(a.p), stroke: c, 'stroke-width': a.w || 1, 'stroke-dasharray': a.dash === false ? null : '5 3' }, gFront);
         if (a.label) {
           const t = el('text', { x: x2 - 2, y: y(a.p) - 3, class: 'ch-label', 'text-anchor': 'end', fill: c }, gFront);
           t.textContent = a.label;
@@ -149,6 +152,12 @@ export function drawChart(host, opts) {
         el('rect', { x: x(a.i) - cw / 2 - 2.5, y: y(cd.h) - 3, width: cw + 5, height: y(cd.l) - y(cd.h) + 6, fill: 'none', stroke: c, 'stroke-width': 1.6, rx: 3 }, gFront);
       } else if (a.t === 'dot') {
         el('circle', { cx: x(a.i), cy: y(a.p), r: 3.2, fill: c }, gFront);
+      } else if (a.t === 'vline') {
+        el('line', { x1: x(a.i), x2: x(a.i), y1: TOP - 4, y2: H - BOT, stroke: c, 'stroke-width': 0.8, 'stroke-dasharray': '2 2' }, gBack);
+        if (a.label) {
+          const t = el('text', { x: x(a.i) + 3, y: TOP + 4, class: 'ch-label', fill: c }, gFront);
+          t.textContent = a.label;
+        }
       } else if (a.t === 'arrow') {
         // small pointer at the right edge: "price is here"
         const yy = y(a.p);

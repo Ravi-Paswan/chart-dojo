@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f5f7">
-<meta name="description" content="Chart Dojo Pro: a structured course on the ICT 2022 Mentorship playlist, with lessons linked to the source videos, chart drills, spaced review and a setup simulator.">
-<title>Chart Dojo Pro · ICT 2022 Mentorship course</title>
+<meta name="theme-color" content="#ffffff">
+<title>Chart Dojo Pro</title>
+<meta name="description" content="A structured course on the ICT 2022 Mentorship playlist: lessons linked to the source videos, chart drills, spaced review, a full-session trading simulator, a journal and the playlist's risk tools.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
+<script>
+  // apply the saved theme before first paint
+  try { const t = JSON.parse(localStorage.getItem('chartdojo.v2') || '{}').settings?.theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body data-mode="main">
-  <header id="top" class="top"></header>
-  <main id="view" class="view" tabindex="-1"></main>
-  <nav id="nav" class="nav" aria-label="Main">
-    <a href="#/" data-tab="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg>Learn</a>
-    <a href="#/practice" data-tab="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16M17 4v16"/><rect x="5" y="8" width="4" height="7" rx="1"/><rect x="15" y="6" width="4" height="9" rx="1"/></svg>Practice</a>
-    <a href="#/ref" data-tab="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Reference</a>
-    <a href="#/me" data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
-  </nav>
+  <aside id="side" class="side"></aside>
+  <header id="mobbar" class="mobbar"></header>
+  <main id="view" class="view" tabindex="-1"><div class="boot">Loading the course…</div></main>
+  <nav id="tabbar" class="tabbar" aria-label="Main"></nav>
   <div id="toasts" class="toasts" aria-live="polite"></div>
   <noscript>Chart Dojo Pro needs JavaScript.</noscript>
   <script type="module" src="js/main.js"></script>
