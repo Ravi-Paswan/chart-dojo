@@ -108,7 +108,7 @@ export function profile() {
     <div class="two-col">
       <section class="panel settings">
         <header class="panel-h"><h2>Settings</h2></header>
-        <label class="row" for="set-theme"><span>Appearance</span><select id="set-theme" data-set="theme">${[['dark', 'Dark glass'], ['light', 'Light glass'], ['system', 'Match device']].map(([v, l]) => `<option value="${v}" ${s.settings.theme === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label class="row" for="set-theme"><span>Appearance</span><select id="set-theme" data-set="theme">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match device']].map(([v, l]) => `<option value="${v}" ${s.settings.theme === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <label class="row" for="set-zone"><span>Your time zone<small>Shown next to New York time</small></span><select id="set-zone" data-set="zone">${zones.map((z) => `<option value="${z}" ${(s.settings.zone || dz) === z ? 'selected' : ''}>${esc(z.replace('_', ' '))} (${esc(zoneLabel(z))})</option>`).join('')}</select></label>
         <label class="row" for="set-goal"><span>Daily XP goal</span><select id="set-goal" data-set="goal">${[30, 50, 100, 200].map((g) => `<option value="${g}" ${s.settings.goal === g ? 'selected' : ''}>${g} XP</option>`).join('')}</select></label>
         <label class="row" for="set-sound"><span>Sound effects</span><input id="set-sound" type="checkbox" class="switch" data-set="sound" ${s.settings.sound ? 'checked' : ''}></label>

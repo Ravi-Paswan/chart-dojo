@@ -9,6 +9,7 @@ import { sound } from '../fx.js';
 import { SYMBOLS, symbolById, TFS, tfMin, Feed, Broker, keyLevels, defaultStop, dayVerdict, MISSIONS, missionById, nyAt, nyYmd, nyHm, randomDate } from '../replay.js';
 import { createReplayChart } from '../rchart.js';
 import { equityCurve, practice } from './practice.js';
+import { themeToggle } from '../theme.js';
 
 const SAVE_KEY = 'chartdojo.replay';
 const MIN = 60000;
@@ -84,7 +85,7 @@ function session(symbol, start, missionId, restore) {
       <header class="f-top rp-top">
         <a class="f-close" href="#/practice" aria-label="Leave the replay">${icon('x')}</a>
         <div class="f-title"><span>${esc(sym.short)}/USDT · ${dateLabel(origin)}</span>${M ? ` <span class="tag accent">${esc(M.title)}</span>` : ''}</div>
-        <span class="f-hud"><span id="rp-clock">--:--</span>&nbsp;NY · <b id="rp-r">0.0R</b></span>
+        <span class="f-hud">${themeToggle('sm')}<span id="rp-clock">--:--</span>&nbsp;NY · <b id="rp-r">0.0R</b></span>
       </header>
       <div class="rp-main">
         <div class="rp-left">

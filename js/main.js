@@ -4,7 +4,7 @@ import * as P from './progress.js';
 import { DRILLS } from './drills.js';
 import { $, esc, icon, ring, leave, toast } from './ui.js';
 import { makeQ, specFromKey } from './specs.js';
-import { applyTheme } from './theme.js';
+import { applyTheme, themeToggle } from './theme.js';
 import { today, course, lesson, unitTest, review, daily } from './views/learn.js';
 import { practice, drillRun, conceptRun, sim, speed, survival } from './views/practice.js';
 import { tools } from './views/tools.js';
@@ -41,9 +41,9 @@ function renderStats() {
   const due = P.srsStats().due;
   const html = `<a class="me-chip" href="#/me" data-nav="profile">${ring(lv.pct, 34, 3, String(lv.L))}<span class="grow"><b>${esc(lv.title)}</b><span class="muted small">${icon('flame')} ${P.streak()} · ${P.xpOn(P.today())}/${P.get().settings.goal} XP</span></span></a>`;
   const foot = document.querySelector('[data-side-foot]');
-  if (foot) foot.innerHTML = `${due ? `<a class="due-chip" href="#/review">${icon('review')}<span>${due} review card${due === 1 ? '' : 's'} due</span></a>` : ''}${html}`;
+  if (foot) foot.innerHTML = `<div class="theme-row"><span>Theme</span>${themeToggle()}</div>${due ? `<a class="due-chip" href="#/review">${icon('review')}<span>${due} review card${due === 1 ? '' : 's'} due</span></a>` : ''}${html}`;
   const mob = document.getElementById('mobbar');
-  if (mob) mob.innerHTML = `<a class="brand" href="#/">${logo()}<span>Chart Dojo<b>Pro</b></span></a><div class="mob-stats">${due ? `<a class="chip" href="#/review">${icon('review')}${due}</a>` : ''}<a class="chip" href="#/me">${icon('flame')}${P.streak()}</a><a class="chip lv" href="#/me">Lv ${lv.L}</a></div>`;
+  if (mob) mob.innerHTML = `<a class="brand" href="#/">${logo()}<span>Chart Dojo<b>Pro</b></span></a><div class="mob-stats">${themeToggle('sm')}${due ? `<a class="chip" href="#/review">${icon('review')}${due}</a>` : ''}<a class="chip" href="#/me">${icon('flame')}${P.streak()}</a><a class="chip lv" href="#/me">Lv ${lv.L}</a></div>`;
 }
 
 const ROUTES = {

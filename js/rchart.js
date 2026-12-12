@@ -683,6 +683,8 @@ export function createReplayChart(host, opts = {}) {
     cv.style.height = `${S.H}px`;
     paint();
   }
+  const onTheme = () => draw();
+  window.addEventListener('themechange', onTheme);
   const ro = new ResizeObserver(resize);
   ro.observe(host);
   resize();
@@ -733,6 +735,7 @@ export function createReplayChart(host, opts = {}) {
     geo: { xOf, yOf, iAt, pAt, idxOfT },
     destroy() {
       ro.disconnect();
+      window.removeEventListener('themechange', onTheme);
       cancelAnimationFrame(raf);
       cv.remove();
     },
