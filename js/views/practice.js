@@ -6,7 +6,9 @@ import { LESSONS, CONCEPTS, lessonById } from '../content.js';
 import * as P from '../progress.js';
 import { runQuiz } from '../quiz.js';
 import { makeRng } from '../market.js';
-import { $, $$, esc, icon, setChrome, view, fmtR, pageHead, onLeave, plural } from '../ui.js';
+import { $, $$, esc, icon, setChrome, view, fmtR, pageHead, onLeave, plural, toast } from '../ui.js';
+import { SYMBOLS, symbolById, MISSIONS, missionById, randomDate, nyHm } from '../replay.js';
+import { savedSession, sessionHash, missionHash, dateLabel } from './replay.js';
 import { makeQ, drillSpecs, weighted, openLessons, drillPool, gainXp, badgeToasts, recordAnswer, hasDrill, rnd } from '../specs.js';
 import { sound } from '../fx.js';
 
@@ -47,42 +49,107 @@ export function practice() {
   const cat = drillCatalog();
   const byConcept = {};
   for (const d of cat) (byConcept[d.concept] ||= []).push(d);
+  const rs = P.replayStats();
+  const saved = savedSession();
+  const recent = P.replayList().slice(0, 5);
+  const maxDate = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
+  const sym0 = SYMBOLS[0];
   view().innerHTML = `
-    ${pageHead('Practice', 'Deliberate practice on freshly generated charts. Nothing repeats, so you have to read the price action.')}
-    <section class="feature">
-      <a class="feature-main" href="#/day" data-testid="day">
-        <div class="feature-art" aria-hidden="true">${miniChart()}</div>
-        <div class="feature-copy"><p class="eyebrow">Flagship</p><h2>Trade the Day</h2><p>A full synthetic session. Set your bias and draw, watch the candles print in New York time, mark the setup, place the order or stand aside, and get graded against the model.</p><span class="btn primary">Start a session ${icon('arrow')}</span></div>
-      </a>
-      <div class="feature-side">
-        <a class="link-card" href="#/sim" data-testid="sim">${icon('practice')}<div><b>Setup simulator</b><span>10 charts · long, short or no trade · ${fmtR(P.simR())} all-time</span></div>${icon('chevron')}</a>
-        <a class="link-card" href="#/speed">${icon('bolt')}<div><b>Speed spot</b><span>60 seconds of recognition · best ${P.arcadeMax('speed')}</span></div>${icon('chevron')}</a>
-        <a class="link-card" href="#/survival">${icon('heart')}<div><b>Survival</b><span>Mixed drills, three misses · best ${P.arcadeMax('survival')}</span></div>${icon('chevron')}</a>
+    ${pageHead('Practice', 'Replay real markets candle by candle, then sharpen single skills with drills.')}
+    <section class="rp-hero" data-testid="replay-hero">
+      <div class="rp-hero-main">
+        <p class="eyebrow">Market replay · real data</p>
+        <h2>Replay any day since 2020</h2>
+        <p>Real Binance candles revealed one bar at a time, in New York time with the ICT sessions shaded. Mark the chart, place bracket orders and get every trade scored in R.</p>
+        <form class="rp-form" id="rp-form">
+          <label><span>Market</span><select id="rf-sym">${SYMBOLS.map((s) => `<option value="${s.id}">${esc(s.short)}/USDT · ${esc(s.name)}</option>`).join('')}</select></label>
+          <label><span>Day</span><input id="rf-date" type="date" min="${sym0.from}" max="${maxDate}" value="${randomDate(sym0)}" required></label>
+          <label><span>Start at (NY)</span><select id="rf-hm">${[['00:00', '00:00 · midnight'], ['02:00', '02:00 · London'], ['07:00', '07:00 · before NY'], ['08:30', '08:30 · NY AM'], ['09:30', '09:30 · NY open'], ['13:30', '13:30 · NY PM']].map(([v, l]) => `<option value="${v}" ${v === '07:00' ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+          <div class="rp-form-btns">
+            <button class="btn primary big" type="submit" data-testid="replay-start">${icon('play')} Start replay</button>
+            <button class="btn ghost big" type="button" data-act="rand" title="Pick another random weekday">${icon('review')} Random day</button>
+          </div>
+        </form>
+      </div>
+      <div class="rp-hero-side">
+        ${saved ? `<a class="rp-resume" href="#/replay/resume" data-testid="replay-resume">${icon('replay')}<span><b>Resume replay</b><span>${esc(symbolById(saved.symbol).short)}/USDT · ${dateLabel(saved.origin)} · ${nyHm(saved.at)} NY${saved.mission ? ` · ${esc(missionById(saved.mission)?.title || '')}` : ''}</span></span>${icon('chevron')}</a>` : ''}
+        <div class="rp-stats">
+          <div><b>${rs.sessions}</b><span>sessions</span></div>
+          <div><b>${rs.trades}</b><span>trades</span></div>
+          <div><b>${rs.winRate == null ? '—' : `${Math.round(rs.winRate * 100)}%`}</b><span>win rate</span></div>
+          <div><b class="${rs.totalR > 0 ? 't-bull' : rs.totalR < 0 ? 't-bear' : ''}">${fmtR(rs.totalR)}</b><span>total</span></div>
+        </div>
+        <ul class="rp-keys muted small">
+          <li><kbd>Space</kbd> play / pause · <kbd>→</kbd> one candle</li>
+          <li><kbd>H</kbd> line · <kbd>T</kbd> trend · <kbd>R</kbd> zone · <kbd>F</kbd> OTE fib</li>
+        </ul>
       </div>
     </section>
-    <header class="sec-h"><h2>Drill library</h2><span class="muted small">${plural(cat.length, 'drill type')} · pick one to run 8 in a row</span></header>
+
+    <header class="sec-h"><h2>Guided missions</h2><span class="muted small">a random real day, a time window and the playlist checklist</span></header>
+    <div class="mission-grid">${MISSIONS.map((m) => `<a class="mission" href="${missionHash(m.id)}" data-mission="${m.id}">
+        <span class="mission-ic">${icon(m.icon)}</span>
+        <b>${esc(m.title)}</b><span class="mission-t">${m.from}–${m.to} New York</span>
+        <span class="muted small">${esc(m.desc)}</span>
+        <span class="mission-go">Start ${icon('arrow')}</span></a>`).join('')}</div>
+
+    ${recent.length ? `<header class="sec-h"><h2>Recent replays</h2></header>
+    <div class="j-list rp-recent">${recent.map((r) => {
+      const s = symbolById(r.symbol);
+      const m = missionById(r.mission);
+      return `<a class="j-item" href="#/replay/${r.symbol}/${r.origin}${r.mission ? `/${r.mission}` : ''}">
+        <span class="j-date"><b>${dateLabel(r.origin, { day: 'numeric' })}</b><span>${dateLabel(r.origin, { month: 'short' })}</span></span>
+        <span class="j-main"><span class="j-title">${esc(s?.short || r.symbol)}/USDT ${m ? `<span class="tag accent">${esc(m.title)}</span>` : ''}</span><span class="muted small">${dateLabel(r.origin, { year: 'numeric' })} · ${plural(r.n || 0, 'trade')}${r.verdict && r.bias ? ` · bias ${r.bias === r.verdict ? 'right' : 'wrong'}` : ''}</span></span>
+        <span class="j-r ${r.r > 0 ? 't-bull' : r.r < 0 ? 't-bear' : ''}">${r.n ? fmtR(r.r) : '—'}</span></a>`;
+    }).join('')}</div>` : ''}
+
+    <header class="sec-h"><h2>Simulated practice</h2><span class="muted small">generated NQ charts, graded against the model</span></header>
+    <div class="sim-grid">
+      <a class="link-card" href="#/day" data-testid="day">${icon('day')}<div><b>Trade the Day</b><span>A full synthetic NQ session, graded on plan and execution</span></div>${icon('chevron')}</a>
+      <a class="link-card" href="#/sim" data-testid="sim">${icon('practice')}<div><b>Setup simulator</b><span>10 charts · long, short or no trade · ${fmtR(P.simR())} all-time</span></div>${icon('chevron')}</a>
+      <a class="link-card" href="#/speed">${icon('bolt')}<div><b>Speed spot</b><span>60 seconds of recognition · best ${P.arcadeMax('speed')}</span></div>${icon('chevron')}</a>
+      <a class="link-card" href="#/survival">${icon('heart')}<div><b>Survival</b><span>Mixed drills, three misses · best ${P.arcadeMax('survival')}</span></div>${icon('chevron')}</a>
+    </div>
+
+    <header class="sec-h"><h2>Skill drills</h2><span class="muted small">${plural(cat.length, 'drill type')} · open a topic, pick a drill, run 8 in a row</span></header>
+    <div class="search-box drill-search">${icon('search')}<input type="search" id="drill-q" placeholder="Find a drill: FVG, sweep, OTE…" aria-label="Find a drill"></div>
     <div class="drill-grid">${Object.entries(byConcept).map(([c, list]) => {
       const m = P.mastery(c);
-      return `<section class="drill-group" data-concept="${c}"><header><h3>${esc(CONCEPTS[c]?.name || c)}</h3>${m.pct != null ? `<span class="tag ${m.pct < 0.6 ? 'bad' : m.pct >= 0.85 ? 'ok' : ''}">${Math.round(m.pct * 100)}%</span>` : ''}</header>
-        ${list.map((d) => `<a class="drill-item" href="#/drill/${d.id}">${esc(drillName(d.id))}${icon('chevron')}</a>`).join('')}</section>`;
+      return `<details class="drill-group" data-concept="${c}"><summary><span class="dg-name">${esc(CONCEPTS[c]?.name || c)}</span><span class="dg-meta">${m.pct != null ? `<span class="tag ${m.pct < 0.6 ? 'bad' : m.pct >= 0.85 ? 'ok' : ''}">${Math.round(m.pct * 100)}%</span>` : ''}<span class="muted small">${list.length}</span>${icon('down', 'caret')}</span></summary>
+        ${list.map((d) => `<a class="drill-item" href="#/drill/${d.id}">${esc(drillName(d.id))}${icon('chevron')}</a>`).join('')}</details>`;
     }).join('')}</div>`;
-}
 
-function miniChart() {
-  // a static illustration of the model: run, shift, gap, delivery
-  const c = [[60, 64, 57, 62], [62, 66, 60, 65], [65, 69, 63, 68], [68, 74, 66, 66.5], [66.5, 67, 58, 58.5], [58.5, 59, 51, 52], [52, 56, 50, 55], [55, 57.5, 53, 54], [54, 55, 46, 47], [47, 48, 40, 41], [41, 43, 37, 38]];
-  const W = 300;
-  const H = 150;
-  const y = (p) => H - 10 - ((p - 34) / 44) * (H - 20);
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
-    <rect x="${4 * 24 + 10}" y="${y(57)}" width="${W - 4 * 24 - 20}" height="${y(53) - y(57)}" class="fa-gap"/>
-    <line x1="10" x2="${W - 10}" y1="${y(69)}" y2="${y(69)}" class="fa-lvl"/>
-    ${c.map(([o, h, l, cl], i) => {
-      const x = 22 + i * 24;
-      const up = cl >= o;
-      return `<line x1="${x}" x2="${x}" y1="${y(h)}" y2="${y(l)}" class="fa-w ${up ? 'up' : 'dn'}"/><rect x="${x - 7}" y="${y(Math.max(o, cl))}" width="14" height="${Math.max(2, Math.abs(y(o) - y(cl)))}" rx="1.5" class="fa-b ${up ? 'up' : 'dn'}"/>`;
-    }).join('')}
-  </svg>`;
+  const symSel = $('#rf-sym');
+  const dateIn = $('#rf-date');
+  symSel.onchange = () => {
+    const s = symbolById(symSel.value);
+    dateIn.min = s.from;
+    if (dateIn.value < s.from) dateIn.value = randomDate(s);
+  };
+  $('[data-act=rand]').onclick = () => (dateIn.value = randomDate(symbolById(symSel.value)));
+  $('#rp-form').onsubmit = (e) => {
+    e.preventDefault();
+    const s = symbolById(symSel.value);
+    const d = dateIn.value;
+    if (!d || d < s.from || d > maxDate) {
+      toast(`${icon('x')}<span>Pick a day between ${s.from} and ${maxDate}.</span>`);
+      return;
+    }
+    location.hash = sessionHash(s.id, d, $('#rf-hm').value);
+  };
+  $('#drill-q').oninput = (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    $$('.drill-group').forEach((g) => {
+      let any = false;
+      $$('.drill-item', g).forEach((it) => {
+        const hit = !q || it.textContent.toLowerCase().includes(q) || g.querySelector('.dg-name').textContent.toLowerCase().includes(q);
+        it.hidden = !hit;
+        any ||= hit;
+      });
+      g.hidden = !any;
+      g.open = !!q && any;
+    });
+  };
 }
 
 /** Run 8 of one drill type: #/drill/<id>. */

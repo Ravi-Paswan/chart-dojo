@@ -13,6 +13,9 @@ A structured course on the **ICT 2022 Mentorship** playlist (41 episodes): one s
 
 Unofficial study tool, not affiliated with ICT. Lesson text is paraphrased. Charts are simulated. Educational only, not financial advice; practise on paper or demo.
 
+
+**Market replay** (Practice tab) replays real BTC, ETH, SOL, BNB and XRP candles from Binance's public market-data API (`data-api.binance.vision`, no key). The browser loads them directly; nothing is stored in this repo. `js/replay.js` holds the feed (1-minute bars build every timeframe, no lookahead), the broker and the missions; `js/rchart.js` is the canvas chart.
+
 ## Content
 
 The course lives in `content/units/u00–u11.json` (the source of truth). After editing it:

@@ -44,6 +44,7 @@ function blank() {
     reviews: {}, // day → true when the daily review was finished
     srs: {}, // card key → {box 1–5, due 'YYYY-MM-DD', at ms, n answers}
     days: {}, // Trade the Day results: id → {at, template, setup, dir, decision, r, score, …}
+    replays: {}, // market replays on real data: id → {symbol, origin, end, mission, trades, r, n, bias, verdict, at}
     journal: {}, // id → entry {…, updatedAt}; deleted entries stay as {deleted: true, updatedAt}
     tools: {}, // remembered tool inputs: {size, stop, drawdown, updatedAt}
     settings: { sound: false, haptics: true, goal: 50, unlockAll: false, theme: 'dark', look: 2, zone: '', updatedAt: 0 },
@@ -283,6 +284,18 @@ export function recordDay(id, result) {
   state.days[id] = { ...result, at: result.at || Date.now() };
   save();
 }
+export function recordReplay(id, result) {
+  state.replays[id] = { ...result, at: result.at || Date.now() };
+  save();
+}
+/** Totals across every recorded market replay. */
+export function replayStats(s = state) {
+  const all = Object.values(s.replays || {});
+  const trades = all.flatMap((r) => r.trades || []);
+  const wins = trades.filter((t) => t.r > 0).length;
+  return { sessions: all.length, trades: trades.length, wins, winRate: trades.length ? wins / trades.length : null, totalR: Math.round(trades.reduce((a, t) => a + t.r, 0) * 10) / 10 };
+}
+export const replayList = (s = state) => Object.entries(s.replays || {}).map(([id, r]) => ({ id, ...r })).sort((a, b) => b.at - a.at);
 export const daySum = (key, s = state) => Object.values(s.days || {}).reduce((t, d) => t + (d[key] || 0), 0);
 export function saveJournal(entry) {
   const id = entry.id || `j${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -331,6 +344,8 @@ export const BADGES = [
   { id: 'graduate', icon: 'grad', name: 'Graduate', desc: 'Pass every unit test', test: (s) => passedTests(s) === UNITS.length },
   { id: 'day1', icon: 'day', name: 'First session', desc: 'Finish a Trade the Day session', test: (s) => Object.keys(s.days || {}).length >= 1 },
   { id: 'day20', icon: 'day', name: 'Twenty sessions', desc: 'Finish 20 Trade the Day sessions', test: (s) => Object.keys(s.days || {}).length >= 20 },
+  { id: 'replay1', icon: 'replay', name: 'Real tape', desc: 'Finish a market replay on real data', test: (s) => Object.keys(s.replays || {}).length >= 1 },
+  { id: 'replay25', icon: 'replay', name: 'Screen time', desc: 'Take 25 trades in market replay', test: (s) => replayStats(s).trades >= 25 },
   { id: 'standaside', icon: 'pause', name: 'Patience pays', desc: 'Correctly stand aside on 5 no-setup days', test: (s) => Object.values(s.days || {}).filter((d) => !d.setup && d.decision === 'none').length + arcadeSum('simWaits', s) / 2 >= 5 },
   { id: 'journal5', icon: 'journal', name: 'Record keeper', desc: 'Write 5 journal entries', test: (s) => Object.values(s.journal || {}).filter((e) => !e.deleted && e.kind !== 'week').length >= 5 },
   { id: 'sim10', icon: 'trend', name: 'In the green', desc: 'Reach +10R total in the simulators', test: (s) => simR(s) + daySum('r', s) >= 10 },
@@ -381,6 +396,7 @@ function merge(a, b) {
     for (const [id, at] of Object.entries(s.badges || {})) out.badges[id] = Math.min(out.badges[id] || Infinity, at);
     for (const [k, c] of Object.entries(s.srs || {})) if (!out.srs[k] || c.at > out.srs[k].at) out.srs[k] = c;
     Object.assign(out.days, s.days || {});
+    for (const [k, r] of Object.entries(s.replays || {})) if (!out.replays[k] || (r.at || 0) > (out.replays[k].at || 0)) out.replays[k] = r;
     for (const [k, e] of Object.entries(s.journal || {})) if (!out.journal[k] || (e.updatedAt || 0) > (out.journal[k].updatedAt || 0)) out.journal[k] = e;
     if ((s.tools?.updatedAt || 0) > (out.tools?.updatedAt || 0)) out.tools = s.tools;
     Object.assign(out.daily, s.daily || {});

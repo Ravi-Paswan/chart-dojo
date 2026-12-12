@@ -60,6 +60,14 @@ const P = {
   memory: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',
   map: '<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
   grad: '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',
+  cursor: '<path d="m5 3 14 7-6 2-2 6z"/>',
+  hline: '<path d="M3 12h18"/><circle cx="7" cy="12" r="1.6"/>',
+  trendline: '<path d="M4 19 20 5"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/>',
+  rect: '<rect x="4" y="7" width="16" height="10" rx="1"/>',
+  fib: '<path d="M3 5h18M3 10h18M3 14h18M3 19h18"/><path d="M5 19 19 5" stroke-dasharray="2 2"/>',
+  replay: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="m10 9 5 3-5 3z"/>',
+  eraser: '<path d="m8 20-5-5 10-10 7 7-8 8z"/><path d="M8 20h12M6 12l6 6"/>',
+  coin: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/>',
 };
 export const icon = (name, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || P.more}</svg>`;
 
@@ -133,4 +141,4 @@ export const fmtR = (r) => {
 export const plural = (n, w, ws = w + 's') => `${n} ${n === 1 ? w : ws}`;
 export const pageHead = (title, sub = '', actions = '') => `<header class="page-head"><div><h1>${title}</h1>${sub ? `<p class="lede">${sub}</p>` : ''}</div>${actions}</header>`;
 
-export const DISCLAIMER = '<p class="disclaimer">Unofficial study tool for the ICT 2022 Mentorship playlist, not affiliated with ICT (Inner Circle Trader). Lesson text is paraphrased and links to the original videos at the timestamp. Charts are simulated. Educational only, not financial advice. Practise on paper or demo.</p>';
+export const DISCLAIMER = '<p class="disclaimer">Unofficial study tool for the ICT 2022 Mentorship playlist, not affiliated with ICT (Inner Circle Trader). Lesson text is paraphrased and links to the original videos at the timestamp. Drill charts are simulated; Market replay shows real historical prices from Binance public market data. Educational only, not financial advice. Practise on paper or demo.</p>';

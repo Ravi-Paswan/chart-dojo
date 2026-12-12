@@ -11,6 +11,7 @@ import { tools } from './views/tools.js';
 import { reference, profile, more } from './views/reference.js';
 import { day } from './views/day.js';
 import { journal } from './views/journal.js';
+import { replay } from './views/replay.js';
 
 const NAV = [
   ['today', '#/', 'Today', 'today'],
@@ -60,6 +61,7 @@ const ROUTES = {
   speed: () => speed(),
   survival: () => survival(),
   day: (b, c) => day(b, c),
+  replay: (b, c, d) => replay(b, c, d),
   journal: (b, c) => journal(b, c),
   tools: (b) => tools(b || 'clock'),
   ref: (b) => reference(b || 'sheet'),
@@ -73,9 +75,10 @@ function route() {
   window.dojo._quiz = null;
   window.dojo._sim = null;
   window.dojo._day = null;
-  const [, a = '', b = '', c = ''] = location.hash.split('/');
+  window.dojo._replay = null;
+  const [, a = '', b = '', c = '', d = ''] = location.hash.split('/');
   const fn = ROUTES[a] || ROUTES[''];
-  fn(decodeURIComponent(b), decodeURIComponent(c));
+  fn(decodeURIComponent(b), decodeURIComponent(c), decodeURIComponent(d));
   renderStats();
   window.scrollTo(0, 0);
   document.getElementById('view').focus({ preventScroll: true });

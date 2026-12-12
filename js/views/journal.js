@@ -100,7 +100,7 @@ function item(e) {
   const r = num(e.r);
   return `<a class="j-item" href="#/journal/${esc(e.id)}" data-kind="${kind}" data-src="${esc(e.source || 'manual')}">
     <span class="j-date"><b>${fmtDate(e.date, { day: 'numeric' })}</b><span>${fmtDate(e.date, { month: 'short' })}</span></span>
-    <span class="j-main"><span class="j-title">${esc(e.instrument || '—')} ${kind === 'trade' ? `<span class="tag ${e.side === 'long' ? 'ok' : 'bad'}">${esc(e.side)}</span>` : '<span class="tag">no trade</span>'}${e.source === 'day' ? ` <span class="tag accent">${icon('day')} session</span>` : ''}</span>
+    <span class="j-main"><span class="j-title">${esc(e.instrument || '—')} ${kind === 'trade' ? `<span class="tag ${e.side === 'long' ? 'ok' : 'bad'}">${esc(e.side)}</span>` : '<span class="tag">no trade</span>'}${e.source === 'day' ? ` <span class="tag accent">${icon('day')} session</span>` : ''}${e.source === 'replay' ? ` <span class="tag accent">${icon('replay')} replay</span>` : ''}</span>
       <span class="muted small">${esc([e.window, e.liquidity].filter(Boolean).join(' · ') || 'No details')}</span>
       ${e.note ? `<span class="j-note">${esc(e.note.slice(0, 140))}${e.note.length > 140 ? '…' : ''}</span>` : ''}</span>
     <span class="j-r ${r == null ? '' : r >= 0 ? 't-bull' : 't-bear'}">${r == null ? '—' : fmtR(r)}${e.score != null ? `<small>${e.score}/100</small>` : ''}</span>
@@ -118,7 +118,7 @@ function detail(id) {
   const r = num(e.r);
   view().innerHTML = `
     <p class="crumbs"><a href="#/journal">${icon('back')} Journal</a></p>
-    ${pageHead(`${esc(e.instrument || 'Entry')} · ${fmtDate(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`, e.source === 'day' ? 'Logged from a Trade the Day session (simulated).' : '', `<div class="th-actions"><a class="btn ghost" href="#/journal/${esc(id)}/edit">${icon('edit')} Edit</a><button class="btn danger" type="button" data-act="del">${icon('trash')} Delete</button></div>`)}
+    ${pageHead(`${esc(e.instrument || 'Entry')} · ${fmtDate(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`, e.source === 'day' ? 'Logged from a Trade the Day session (simulated).' : e.source === 'replay' ? 'Logged from a market replay on real Binance data.' : '', `<div class="th-actions"><a class="btn ghost" href="#/journal/${esc(id)}/edit">${icon('edit')} Edit</a><button class="btn danger" type="button" data-act="del">${icon('trash')} Delete</button></div>`)}
     <div class="two-col">
       <section class="panel">
         <div class="j-headline"><span class="j-r big ${r == null ? '' : r >= 0 ? 't-bull' : 't-bear'}">${r == null ? 'No trade' : fmtR(r)}</span>${e.score != null ? `<span class="tag accent">process ${e.score}/100</span>` : ''}</div>
@@ -128,6 +128,7 @@ function detail(id) {
         <dl class="kv">${row('Order', e.side === 'none' || !e.side ? 'No trade' : e.side)}${row('Entry', e.entry)}${row('Stop', e.stop)}${row('Targets', e.targets)}${row('MSS → retrace', num(e.mssToRetrace) != null ? `${e.mssToRetrace} min` : '')}${row('Entry → target', num(e.entryToTarget) != null ? `${e.entryToTarget} min` : '')}${row('Max heat', num(e.heatR) != null ? `${e.heatR}R` : '')}</dl>
       </section>
     </div>
+    ${e.replay ? `<section class="panel"><div class="panel-h"><h2 class="h3">The replay</h2><a href="#/replay/${esc(e.replay.symbol)}/${Number(e.replay.origin)}${e.replay.mission ? `/${esc(e.replay.mission)}` : ''}">${icon('replay')} Replay this day again</a></div><p class="muted small">${esc(e.replay.symbol)} from ${esc(e.date)}. The chart reloads from Binance when you open it.</p></section>` : ''}
     ${e.day ? `<section class="panel"><div class="panel-h"><h2 class="h3">The session</h2><a href="#/day/${esc(e.day.template)}/${e.day.seed}">${icon('play')} Replay this day</a></div><div class="chart-panel" id="j-chart"></div></section>` : ''}
     <section class="panel"><h2 class="h3">Note</h2>${e.note ? `<p class="j-notetext">${esc(e.note)}</p>` : `<p class="muted">No note yet. <a href="#/journal/${esc(id)}/edit">Add one</a>: first person, positive, specific.</p>`}</section>`;
   if (e.day) {

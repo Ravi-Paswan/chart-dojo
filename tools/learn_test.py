@@ -191,6 +191,36 @@ def page_through_lesson(p):
     return pages
 
 
+def mock_klines(route):
+    """A stand-in for Binance's klines endpoint: smooth deterministic prices, finished candles only."""
+    import math
+    from urllib.parse import urlparse, parse_qs
+    q = parse_qs(urlparse(route.request.url).query)
+    iv = q["interval"][0]
+    n = {"1m": 1, "5m": 5, "15m": 15, "1h": 60, "4h": 240, "1d": 1440}[iv]
+    limit = int(q.get("limit", ["500"])[0])
+    ms = n * 60000
+    def price(m):
+        return 30000 + 900 * math.sin(m / 1440.0) + 260 * math.sin(m / 97.0) + 70 * math.sin(m / 13.3) + 18 * math.sin(m / 2.1)
+    if "startTime" in q:
+        t0 = int(q["startTime"][0]) // ms * ms
+        if t0 < int(q["startTime"][0]):
+            t0 += ms
+        ts = [t0 + k * ms for k in range(limit)]
+    else:
+        end = int(q["endTime"][0])
+        last = (end + 1) // ms * ms - ms
+        ts = [last - k * ms for k in range(limit)][::-1]
+    rows = []
+    for t in ts:
+        m = t // 60000
+        o, c = price(m), price(m + n)
+        wig = 4 + 3 * n ** 0.5 * abs(math.sin(m * 1.7))
+        h, l = max(o, c) + wig, min(o, c) - wig
+        rows.append([t, f"{o:.2f}", f"{h:.2f}", f"{l:.2f}", f"{c:.2f}", f"{10 + 5 * abs(math.sin(m)):.3f}", t + ms - 1, "0", 1, "0", "0", "0"])
+    route.fulfill(status=200, headers={"access-control-allow-origin": "*", "content-type": "application/json"}, body=json.dumps(rows))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     print("0. Content pack")
@@ -571,6 +601,165 @@ def main():
             p.click("[data-act=del]")
             p.wait_for_selector("#jl")
             check("delete removes the entry", p.evaluate("(id) => !window.dojo.P.journalList().some((e) => e.id === id)", jid))
+
+            print("13. Market replay: real-data engine (mocked Binance), broker, chart, missions, journal, resume")
+            ctx3 = b.new_context(service_workers="block", viewport={"width": 1280, "height": 860})
+            ctx3.route("**/api/v3/klines*", mock_klines)
+            p3 = ctx3.new_page()
+            p3.on("pageerror", lambda e: errors.append(f"PAGE ERROR (replay) {e}"))
+            p3.on("console", lambda m: m.type == "error" and errors.append(f"console.error (replay) {m.text}"))
+            p3.goto(base + "index.html#/practice")
+            p3.wait_for_selector("[data-testid=replay-hero]")
+            check("practice hub leads with market replay", p3.locator(".mission").count() == 4 and p3.locator("[data-testid=day]").count() == 1)
+            bt = p3.evaluate("""async () => {
+              const { Broker } = await import('./js/replay.js');
+              const out = {};
+              let b = new Broker();
+              out.err = b.place({ side: 'long', type: 'market', sl: 110, tp: 120 }, 0, 100);
+              b.place({ side: 'long', type: 'market', sl: 90, tp: 120 }, 0, 100);
+              out.none = b.onBar({ t: 1, o: 101, h: 105, l: 95, c: 100 });
+              out.tp = b.onBar({ t: 2, o: 100, h: 121, l: 99, c: 120 }).r;
+              b = new Broker();
+              b.place({ side: 'long', type: 'market', sl: 90, tp: 120 }, 0, 100);
+              out.both = b.onBar({ t: 1, o: 100, h: 125, l: 85, c: 100 });
+              b = new Broker();
+              b.place({ side: 'short', type: 'market', sl: 110, tp: 80 }, 0, 100);
+              out.gap = b.onBar({ t: 1, o: 115, h: 116, l: 112, c: 113 }).r;
+              b = new Broker();
+              b.place({ side: 'long', type: 'limit', price: 95, sl: 90, tp: 110 }, 0, 100);
+              out.rest = !!b.order && !b.pos;
+              b.onBar({ t: 1, o: 99, h: 99, l: 94, c: 96 });
+              out.fill = b.pos && b.pos.entry;
+              out.be = b.modify({ sl: 95 }, 97);
+              out.beTrade = b.onBar({ t: 2, o: 96, h: 96, l: 94.5, c: 95 });
+              return out;
+            }""")
+            check("broker refuses a stop on the wrong side", bool(bt["err"]), bt["err"])
+            check("broker: target hit pays 2R", bt["none"] is None and bt["tp"] == 2, bt)
+            check("broker: stop and target inside one minute counts the stop", bt["both"]["why"] == "stop" and bt["both"]["r"] == -1, bt["both"])
+            check("broker: a gap through the stop fills at the open", bt["gap"] == -1.5, bt["gap"])
+            check("broker: limit rests, then fills at its price", bt["rest"] and bt["fill"] == 95, bt)
+            check("broker: breakeven stop closes at 0R", bt["be"] == "" and bt["beTrade"]["why"] == "breakeven" and bt["beTrade"]["r"] == 0, bt["beTrade"])
+            start = p3.evaluate("async () => (await import('./js/replay.js')).nyAt('2024-03-12', '07:00')")
+            p3.evaluate(f"() => {{ location.hash = '#/replay/BTCUSDT/{start}/nyam'; }}")
+            p3.wait_for_function("window.dojo._replay && (window.dojo._replay.ready || window.dojo._replay.error)", timeout=20000)
+            check("replay loads", p3.evaluate("!window.dojo._replay.error && window.dojo._replay.feed.time") == start, p3.evaluate("window.dojo._replay.error"))
+            NOLOOK = """() => {
+              const f = window.dojo._replay.feed;
+              const T = { '1m': 1, '5m': 5, '15m': 15, '1h': 60, '4h': 240, '1d': 1440 };
+              const bad = [];
+              for (const [tf, m] of Object.entries(T)) {
+                const s = f.bars(tf);
+                const last = s[s.length - 1];
+                const ms = m * 60000;
+                if (last.t >= f.time) bad.push(tf + ' starts after the clock');
+                if (s.some((b, i) => i && b.t <= s[i - 1].t)) bad.push(tf + ' out of order');
+                const rev = f.m1.slice(0, f.cursor + 1).filter((b) => Math.floor(b.t / ms) * ms === last.t);
+                if (rev.length && (last.o !== rev[0].o || last.c !== f.price || last.h !== Math.max(...rev.map((b) => b.h)) || last.l !== Math.min(...rev.map((b) => b.l)))) bad.push(tf + ' differs from the revealed 1m bars');
+              }
+              return bad;
+            }"""
+            nl = p3.evaluate(NOLOOK)
+            check("no lookahead at the start: every timeframe ends at the clock", not nl, nl)
+            for _ in range(7):
+                p3.click("[data-act=step]")
+                p3.wait_for_function("!window.dojo._replay.st.busy")
+            nl = p3.evaluate(NOLOOK)
+            t1 = p3.evaluate("window.dojo._replay.feed.time")
+            check("7 steps on 5m move the clock 35 minutes, still no lookahead", t1 == start + 35 * 60000 and not nl, (t1 - start) / 60000)
+            p3.click("[data-tf='1h']")
+            p3.click("[data-act=step]")
+            p3.wait_for_function("!window.dojo._replay.st.busy")
+            t2 = p3.evaluate("window.dojo._replay.feed.time")
+            check("a step on 1h lands on the next hour", t2 % 3600000 == 0 and t2 > t1, t2)
+            p3.click("[data-tf='5m']")
+            check("key levels drawn", p3.evaluate("window.dojo._replay.lines().filter((l) => l.kind === 'level').length") >= 3)
+            # drawings with the pointer
+            box = p3.locator("#rp-chart canvas").bounding_box()
+            p3.click("[data-tool=hline]")
+            p3.mouse.click(box["x"] + 300, box["y"] + 200)
+            p3.click("[data-tool=trend]")
+            p3.mouse.click(box["x"] + 200, box["y"] + 300)
+            p3.mouse.click(box["x"] + 420, box["y"] + 160)
+            p3.click("[data-tool=fib]")
+            p3.mouse.move(box["x"] + 250, box["y"] + 350)
+            p3.mouse.down()
+            p3.mouse.move(box["x"] + 330, box["y"] + 250, steps=6)
+            p3.mouse.move(box["x"] + 400, box["y"] + 150, steps=6)
+            p3.mouse.up()
+            kinds = p3.evaluate("window.dojo._replay.chart.S.drawings.map((d) => d.type).join(',')")
+            check("draw a line, a trend line (click-click) and a fib (drag)", kinds == "hline,trend,fib", kinds)
+            p3.click("[data-tf='15m']")
+            check("drawings survive a timeframe change", p3.evaluate("window.dojo._replay.chart.S.drawings.length") == 3)
+            p3.keyboard.press("Delete")
+            check("Delete removes the selected drawing", p3.evaluate("window.dojo._replay.chart.S.drawings.length") == 2)
+            p3.click("[data-tf='5m']")
+            # a market long, closed by hand
+            p3.click("[data-side=long]")
+            p3.wait_for_selector("[data-act=place]")
+            dl = p3.evaluate("window.dojo._replay.lines().filter((l) => l.kind.startsWith('d-')).map((l) => l.kind).join(',')")
+            check("ticket previews stop and target lines", dl == "d-sl,d-tp", dl)
+            p3.click("[data-act=place]")
+            pos = p3.evaluate("window.dojo._replay.broker.pos")
+            check("market order fills at the last price", pos and pos["entry"] == p3.evaluate("window.dojo._replay.feed.price"), pos)
+            check("ticket locks while a position is open", p3.locator("[data-side=long]").is_disabled())
+            p3.click("[data-act=step]")
+            p3.wait_for_function("!window.dojo._replay.st.busy")
+            p3.click("[data-act=close]")
+            check("closed trade is listed", p3.locator(".rp-trow").count() == 1)
+            # a short bracket left to run until the stop or target
+            p3.click("[data-side=short]")
+            p3.wait_for_selector("[data-act=place]")
+            p3.click("[data-act=place]")
+            p3.select_option("#rp-jump", "16:00")
+            p3.wait_for_function("!window.dojo._replay.st.busy && !document.querySelector('#rp-jump').disabled", timeout=20000)
+            tr = p3.evaluate("window.dojo._replay.broker.trades[1] || null")
+            ok = tr and ((tr["why"] == "target" and tr["r"] >= 1.99) or (tr["why"] == "stop" and tr["r"] <= -0.99))
+            check("bracket order runs to its stop or target while jumping", ok, tr)
+            check("jump stopped at the mission end, then on to 16:00", p3.evaluate("window.dojo._replay.st.endWarned"))
+            p3.click("[data-act=finish]")
+            p3.wait_for_selector(".rp-result")
+            rec = p3.evaluate("Object.values(window.dojo.P.get().replays)[0]")
+            check("finishing records the session with its trades", rec and rec["n"] == 2 and rec["symbol"] == "BTCUSDT", rec and rec.get("n"))
+            check("replay badge earned", "replay1" in p3.evaluate("Object.keys(window.dojo.P.get().badges)"))
+            p3.click(".rp-result [data-act=save]")
+            je = p3.evaluate("window.dojo.P.journalList().find((e) => e.source === 'replay')")
+            check("save to journal makes a replay entry", je and je["instrument"] == "BTCUSDT" and je["replay"]["origin"] == start, je and je.get("instrument"))
+            p3.click(".rp-result [data-act=keep]")
+            check("keep replaying hides the results", p3.locator("#rp-overlay").is_hidden())
+            p3.evaluate("() => { location.hash = '#/practice'; }")
+            p3.wait_for_selector("[data-testid=replay-resume]")
+            check("practice shows the replay stats", "2" in p3.inner_text(".rp-stats"))
+            p3.click("[data-testid=replay-resume]")
+            p3.wait_for_function("window.dojo._replay && window.dojo._replay.ready", timeout=20000)
+            res = p3.evaluate("[window.dojo._replay.chart.S.drawings.length, window.dojo._replay.broker.trades.length, window.dojo._replay.feed.time]")
+            check("resume restores drawings, trades and the clock", res[0] == 2 and res[1] == 2 and res[2] > start, res)
+            p3.evaluate("() => { location.hash = '#/journal'; }")
+            p3.wait_for_selector(".j-item")
+            check("journal tags replay entries", p3.locator(".j-item[data-src=replay]").count() == 1)
+            # the bias mission blocks play until the call is made
+            s0 = p3.evaluate("async () => (await import('./js/replay.js')).nyAt('2024-03-13', '00:00')")
+            p3.evaluate(f"() => {{ location.hash = '#/replay/ETHUSDT/{s0}/bias'; }}")
+            p3.wait_for_function("window.dojo._replay && window.dojo._replay.ready", timeout=20000)
+            check("bias mission: play is locked before the call", p3.locator("[data-act=play]").is_disabled())
+            p3.click("[data-bias=bullish]")
+            check("bias mission: the call unlocks play", not p3.locator("[data-act=play]").is_disabled())
+            p3.select_option("#rp-jump", "16:00")
+            p3.wait_for_function("!window.dojo._replay.st.busy && !document.querySelector('#rp-jump').disabled", timeout=20000)
+            p3.click("[data-act=finish]")
+            p3.wait_for_selector(".rp-result")
+            check("bias call is judged at 16:00", p3.locator(".rp-verdict").count() == 1, p3.inner_text(".rp-result"))
+            p3.evaluate("() => { location.hash = '#/practice'; }")
+            p3.wait_for_selector("#drill-q")
+            p3.fill("#drill-q", "fvg")
+            shown = p3.evaluate("[...document.querySelectorAll('.drill-group')].filter((g) => !g.hidden).length")
+            check("drill search narrows the library", 0 < shown < 10, shown)
+            p3.fill("#rf-date", "2023-05-02")
+            p3.click("[data-testid=replay-start]")
+            p3.wait_for_function("location.hash.startsWith('#/replay/BTCUSDT/')")
+            check("start form opens a replay at the chosen day", p3.evaluate("location.hash.split('/')[3]") == str(p3.evaluate("async () => (await import('./js/replay.js')).nyAt('2023-05-02', '07:00')")))
+            p3.wait_for_function("window.dojo._replay && window.dojo._replay.ready", timeout=20000)
+            ctx3.close()
 
             ctx.close()
             b.close()
