@@ -8,7 +8,7 @@ export function applyTheme() {
   const t = get().settings.theme || 'dark';
   const light = t === 'light' || (t === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', light ? '#fbfbfe' : '#0a0b0d');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', light ? '#f6f7f1' : '#111214');
   for (const b of document.querySelectorAll('[data-theme-toggle]')) {
     b.setAttribute('aria-checked', String(light));
     b.title = light ? 'Switch to dark' : 'Switch to light';
