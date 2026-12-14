@@ -1,14 +1,12 @@
 // Reference (cheat sheet, glossary, episode guide), Profile and the phone "More" hub.
 
-import { UNITS, LESSONS, CONCEPTS, GLOSSARY, EPISODES, PLAYLIST, lessonById } from '../content.js';
+import { TOPIC_UNITS, ALL_LESSONS, CONCEPTS, GLOSSARY, EPISODES, PLAYLIST, lessonById, unitNo } from '../content.js';
 import { inline } from '../md.js';
 import * as P from '../progress.js';
 import { $, $$, esc, icon, ring, srcChip, setChrome, view, pageHead, toast, plural, DISCLAIMER, fmtR } from '../ui.js';
 import { deviceZone, zoneLabel } from '../session.js';
 import { sound } from '../fx.js';
 import { applyTheme } from '../theme.js';
-
-const unitNo = (u) => String(UNITS.indexOf(u)).padStart(2, '0');
 
 export function reference(tab = 'sheet') {
   setChrome('main', 'reference');
@@ -26,7 +24,7 @@ export function reference(tab = 'sheet') {
         <div class="g-links"><a class="src-chip" href="${esc(e.url)}" target="_blank" rel="noopener">${icon('play')}Watch</a>${(e.lessons || []).map((id) => lessonById(id)).filter(Boolean).map((l) => `<a class="tag" href="#/lesson/${l.id}">${esc(l.title)}</a>`).join('')}</div></div></li>`).join('')}</ol>`;
   } else {
     body = `<div class="search-box">${icon('search')}<input class="search" id="ref-search" type="search" placeholder="Search the rules" data-search aria-label="Search the cheat sheet"></div>
-      ${UNITS.map((u) => `<section class="sheet-unit" style="--u:${u.color}"><h2 class="sheet-h"><span class="unit-no">${unitNo(u)}</span>${esc(u.title)}</h2>
+      ${TOPIC_UNITS.map((u) => `<section class="sheet-unit" style="--u:${u.color}"><h2 class="sheet-h"><span class="unit-no">${unitNo(u)}</span>${esc(u.title)}</h2>
         <div class="sheet-grid">${u.lessons.map((l) => `<article class="sheet-item" data-text="${esc((l.title + ' ' + l.rules.join(' ')).toLowerCase())}"><h3>${esc(l.title)}${P.get().lessons[l.id] ? icon('check', 'ok') : ''}</h3>
           <ul>${l.rules.map((x) => `<li>${inline(x)}</li>`).join('')}</ul><div class="g-links">${l.src.slice(0, 2).map(srcChip).join('')}</div></article>`).join('')}</div></section>`).join('')}`;
   }
@@ -80,7 +78,7 @@ export function profile() {
     </section>
     <div class="stat-grid">
       <div class="stat"><b>${P.streak()}</b><span>day streak</span></div>
-      <div class="stat"><b>${done}<small>/${LESSONS.length}</small></b><span>lessons</span></div>
+      <div class="stat"><b>${done}<small>/${ALL_LESSONS.length}</small></b><span>lessons</span></div>
       <div class="stat"><b>${r + w ? Math.round((r / (r + w)) * 100) : 0}%</b><span>accuracy</span></div>
       <div class="stat"><b>${fmtR(P.simR() + P.daySum('r'))}</b><span>simulated R</span></div>
     </div>

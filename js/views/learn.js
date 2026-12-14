@@ -1,6 +1,6 @@
 // Learning screens: Today, the course map, the lesson reader, unit tests, daily review, the daily challenge.
 
-import { UNITS, LESSONS, CONCEPTS, lessonById, unitById, PLAYLIST, EPISODES } from '../content.js';
+import { UNITS, LESSONS, TOPIC_UNITS, TOPIC_LESSONS, ALL_LESSONS, CONCEPTS, lessonById, unitById, trackUnits, trackHref, unitNo, unitLabel, PLAYLIST } from '../content.js';
 import { drawChart } from '../chart.js';
 import { md, inline } from '../md.js';
 import * as P from '../progress.js';
@@ -10,7 +10,6 @@ import { $, esc, icon, ring, srcChip, setChrome, go, view, plural, DISCLAIMER, o
 import { makeQ, quizSpecs, drillSpecs, specFromKey, weighted, shuffle, sample, openLessons, drillPool, gainXp, badgeToasts, recordAnswer, hasDrill, rnd } from '../specs.js';
 import { nyNow, nowLine, timelineHTML, deviceZone, zoneLabel } from '../session.js';
 
-const unitNo = (u) => String(UNITS.indexOf(u)).padStart(2, '0');
 const quizOpts = (o) => ({ makeQ, onAnswer: recordAnswer, gainXp, ...o });
 
 // --------------------------------------------------------------------------------------------- today
@@ -48,7 +47,7 @@ export function today() {
   const step = P.nextStep();
   const st = P.srsStats();
   const doneN = LESSONS.filter((l) => s.lessons[l.id]).length;
-  const anyDone = doneN > 0;
+  const anyDone = ALL_LESSONS.some((l) => s.lessons[l.id]);
   const dailyDone = !!s.daily[P.today()];
   let title = 'Every unit passed';
   let meta = 'Keep it sharp with review, Trade the Day and your journal.';
@@ -132,6 +131,7 @@ export function today() {
         const open = P.unitUnlocked(u.id);
         return `<a class="um ${open ? '' : 'locked'} ${P.testPassed(u.id) ? 'passed' : ''}" href="#/course/${u.id}" style="--u:${u.color}"><span class="um-no">${unitNo(u)}</span><span class="grow um-t">${esc(u.title)}</span><span class="muted small num">${open ? `${d}/${u.lessons.length}` : icon('lock')}</span></a>`;
       }).join('')}</div>
+      <a class="link-row" href="#/topics">${icon('course')}<span class="grow"><b>Topics library</b><span class="muted small">${TOPIC_LESSONS.length} lessons organised by concept</span></span>${icon('chevron')}</a>
     </section>
     ${DISCLAIMER}
     <p class="foot-word" aria-hidden="true">Chart <em>Dojo</em></p>`;
@@ -152,11 +152,39 @@ export function course(focusUnit) {
   const doneN = LESSONS.filter((l) => s.lessons[l.id]).length;
   const current = P.nextStep()?.unit?.id;
   view().innerHTML = `
-    <header class="page-head"><div><h1>Course</h1><p class="lede">The ICT 2022 Mentorship in ${UNITS.length} units: ${LESSONS.length} lessons built from ${PLAYLIST?.episodes || EPISODES.length} episodes. Every lesson is open: take them in any order. Each unit ends with an optional test.</p></div>
+    <header class="page-head"><div><h1>Course</h1><p class="lede">The ICT 2022 Mentorship, episode by episode: ${LESSONS.length} lessons in ${UNITS.length} units, one lesson per episode of the ${PLAYLIST?.episodes || 41}-episode playlist (28 and 29 share one). Every lesson is open: take them in any order. Each unit ends with an optional test.</p></div>
       <div class="head-stat">${ring(doneN / LESSONS.length, 64, 6, `${Math.round((doneN / LESSONS.length) * 100)}%`)}</div></header>
+    <a class="track-link" href="#/topics" data-testid="topics-link">${icon('course')}<span class="grow"><b>Prefer to study one idea at a time?</b><span class="muted small">The Topics library has ${TOPIC_LESSONS.length} lessons in ${TOPIC_UNITS.length} topics, from swing points to risk. Your progress there is kept.</span></span>${icon('chevron')}</a>
     <div class="units">${UNITS.map((u) => unitBlock(u, (focusUnit || current) === u.id)).join('')}</div>
     ${DISCLAIMER}`;
   if (focusUnit) document.querySelector(`[data-unit="${focusUnit}"]`)?.scrollIntoView({ block: 'start' });
+}
+
+// -------------------------------------------------------------------------------------------- topics
+
+/** The Topics library: the original concept-by-concept lessons. */
+export function topics(focusUnit) {
+  setChrome('main', 'course');
+  const s = P.get();
+  const doneN = TOPIC_LESSONS.filter((l) => s.lessons[l.id]).length;
+  view().innerHTML = `
+    <header class="page-head"><div><p class="eyebrow"><a href="#/course">${icon('back')} Course</a></p><h1>Topics</h1><p class="lede">The same material organised by concept: ${TOPIC_LESSONS.length} lessons in ${TOPIC_UNITS.length} topics, each drawing on every episode that covers it. Use it to revise one idea across the whole playlist. Every lesson is open and each topic has an optional test.</p></div>
+      <div class="head-stat">${ring(doneN / TOPIC_LESSONS.length, 64, 6, `${Math.round((doneN / TOPIC_LESSONS.length) * 100)}%`)}</div></header>
+    <div class="units">${TOPIC_UNITS.map((u) => unitBlock(u, focusUnit === u.id)).join('')}</div>
+    ${DISCLAIMER}`;
+  if (focusUnit) document.querySelector(`[data-unit="${focusUnit}"]`)?.scrollIntoView({ block: 'start' });
+}
+
+/** The next thing to do inside a topic unit after finishing a lesson: its next lesson, else its test. */
+function nextInTopics(u) {
+  const s = P.get();
+  const units = trackUnits(u);
+  for (const x of units.slice(units.indexOf(u))) {
+    const l = x.lessons.find((y) => !s.lessons[y.id]);
+    if (l) return { type: 'lesson', lesson: l, unit: x };
+    if (!P.testPassed(x.id)) return { type: 'test', unit: x };
+  }
+  return null;
 }
 
 function unitBlock(u, open) {
@@ -185,9 +213,9 @@ function unitBlock(u, open) {
           ${stars ? `<span class="stars">${[1, 2, 3].map((n) => `<i class="${n <= stars ? 'on' : ''}">${icon('star')}</i>`).join('')}</span>` : isNext ? '<span class="tag accent">Next</span>' : ''}
         </a></li>`;
       }).join('')}
-      <li class="test ${passed ? 'done' : ''} ${testOpen ? '' : 'locked'}"><a href="${testOpen ? `#/test/${u.id}` : '#/course'}" data-test="${u.id}">
+      <li class="test ${passed ? 'done' : ''} ${testOpen ? '' : 'locked'}"><a href="${testOpen ? `#/test/${u.id}` : trackHref(u)}" data-test="${u.id}">
         <span class="dot">${passed ? icon('check') : icon('trophy')}</span>
-        <span class="grow"><span class="st-title">Unit test</span><span class="st-meta">${t ? `Best ${Math.round(t.score * 100)}%` : '12 questions · pass with 80%'}</span></span>
+        <span class="grow"><span class="st-title">${u.track === 'topics' ? 'Topic test' : 'Unit test'}</span><span class="st-meta">${t ? `Best ${Math.round(t.score * 100)}%` : '12 questions · pass with 80%'}</span></span>
       </a></li>
     </ol>
   </details>`;
@@ -199,6 +227,7 @@ export function lesson(id) {
   const L = lessonById(id);
   if (!L || !P.lessonUnlocked(id)) return go('#/course');
   setChrome('focus');
+  const home = L.track === 'topics' ? '#/topics' : '#/course';
   const unit = unitById(L.unit);
   const pages = ['intro', ...L.cards.map((_, k) => k), 'rules'];
   const drills = drillSpecs(L);
@@ -207,7 +236,7 @@ export function lesson(id) {
     const pg = pages[k];
     let body = '';
     if (pg === 'intro') {
-      body = `<p class="eyebrow">Unit ${unitNo(unit)} · ${esc(unit.title)}</p>
+      body = `<p class="eyebrow">${unitLabel(unit)} · ${esc(unit.title)}</p>
         <h1 class="display">${esc(L.title)}</h1>
         <div class="lesson-meta">${plural(L.cards.length, 'card')} · ${plural(L.quiz.length, 'quiz question')}${drills.length ? ` · ${plural(drills.length, 'drill type')}` : ''}</div>
         <section class="goals"><h3>In this lesson you will</h3><ul>${L.goals.map((g) => `<li>${icon('target')}<span>${inline(g)}</span></li>`).join('')}</ul></section>
@@ -231,7 +260,7 @@ export function lesson(id) {
     view().innerHTML = `
       <div class="focus reader">
         <header class="f-top">
-          <a class="f-close" href="#/course" aria-label="Close lesson">${icon('x')}</a>
+          <a class="f-close" href="${home}" aria-label="Close lesson">${icon('x')}</a>
           <div class="f-title"><span>${esc(L.title)}</span></div>
           <div class="f-steps">${pages.map((_, j) => `<i class="${j < k ? 'done' : j === k ? 'on' : ''}"></i>`).join('')}</div>
           <span class="f-hud">${k + 1} / ${pages.length}</span>
@@ -277,7 +306,7 @@ export function lesson(id) {
       showLesson: false,
       queue: [...shuffle(quizSpecs(L)), ...extra],
       retryWrong: true,
-      exit: '#/course',
+      exit: home,
       onFinish: (res) => {
         const stars = res.mistakes === 0 ? 3 : res.mistakes <= 2 ? 2 : 1;
         const first = !P.get().lessons[L.id];
@@ -285,14 +314,14 @@ export function lesson(id) {
         const bonus = (first ? 20 : 5) + (stars === 3 ? 10 : 0);
         gainXp(bonus);
         badgeToasts();
-        const nx = P.nextStep();
+        const nx = L.track === 'topics' ? nextInTopics(unit) : P.nextStep();
         return {
           stars,
           bonus,
           headline: stars === 3 ? 'Lesson complete, no mistakes' : 'Lesson complete',
           extra: '<p class="muted">Every question and drill from this lesson is now in your review queue.</p>',
-          nextHref: nx ? (nx.type === 'lesson' ? `#/lesson/${nx.lesson.id}` : `#/test/${nx.unit.id}`) : '#/',
-          nextLabel: nx ? (nx.type === 'lesson' ? `Next: ${nx.lesson.title}` : 'Take the unit test') : 'Done',
+          nextHref: nx ? (nx.type === 'lesson' ? `#/lesson/${nx.lesson.id}` : `#/test/${nx.unit.id}`) : home,
+          nextLabel: nx ? (nx.type === 'lesson' ? `Next: ${nx.lesson.title}` : `Take the ${nx.unit.track === 'topics' ? 'topic' : 'unit'} test`) : 'Done',
         };
       },
     }));
@@ -305,15 +334,17 @@ export function lesson(id) {
 export function unitTest(unitId) {
   const u = unitById(unitId);
   if (!u || !P.testUnlocked(unitId)) return go('#/course');
+  const home = trackHref(u);
+  const kind = u.track === 'topics' ? 'Topic' : 'Unit';
   const r = makeRng(rnd());
   const quiz = sample(u.lessons.flatMap(quizSpecs), 8);
   const drills = u.lessons.flatMap(drillSpecs);
   const items = drills.length ? Array.from({ length: 4 }, () => weighted(r, drills)) : sample(u.lessons.flatMap(quizSpecs).filter((x) => !quiz.includes(x)), 4);
   runQuiz(quizOpts({
-    title: `Unit ${unitNo(u)} test`,
+    title: `${unitLabel(u)} test`,
     queue: shuffle([...quiz, ...items]),
     mode: 'test',
-    exit: '#/course',
+    exit: home,
     onFinish: (res) => {
       const score = res.correct / Math.max(1, res.answered);
       const pass = score >= P.PASS;
@@ -321,16 +352,16 @@ export function unitTest(unitId) {
       P.finishTest(u.id, score);
       if (pass && first) gainXp(50);
       badgeToasts();
-      const k = UNITS.indexOf(u);
-      const nu = UNITS[k + 1];
+      const units = trackUnits(u);
+      const nu = units[units.indexOf(u) + 1];
       return {
         fail: !pass,
         icon: 'trophy',
-        headline: pass ? `Unit passed · ${Math.round(score * 100)}%` : `${Math.round(score * 100)}% · you need 80%`,
+        headline: pass ? `${kind} passed · ${Math.round(score * 100)}%` : `${Math.round(score * 100)}% · you need 80%`,
         bonus: pass && first ? 50 : 0,
-        extra: `<p class="muted">${pass ? (nu ? `Unit ${String(k + 1).padStart(2, '0')}, ${esc(nu.title)}, is open.` : 'That was the last unit.') : 'Revisit the lessons in this unit or run a daily review, then try again.'}</p>`,
-        nextHref: pass && nu ? `#/lesson/${nu.lessons[0].id}` : '#/course',
-        nextLabel: pass && nu ? `Start unit ${String(k + 1).padStart(2, '0')}` : 'Back to the course',
+        extra: `<p class="muted">${pass ? (nu ? `Next up: ${unitLabel(nu)}, ${esc(nu.title)}.` : `That was the last ${kind.toLowerCase()}.`) : `Revisit the lessons in this ${kind.toLowerCase()} or run a daily review, then try again.`}</p>`,
+        nextHref: pass && nu ? `#/lesson/${nu.lessons[0].id}` : home,
+        nextLabel: pass && nu ? `Start ${unitLabel(nu).toLowerCase()}` : (u.track === 'topics' ? 'Back to topics' : 'Back to the course'),
       };
     },
   }));
@@ -340,7 +371,7 @@ export function unitTest(unitId) {
 
 /** Daily review: due cards first (up to 15), then weak spots from finished lessons. */
 export function review() {
-  const done = LESSONS.filter((l) => P.get().lessons[l.id]);
+  const done = ALL_LESSONS.filter((l) => P.get().lessons[l.id]);
   if (!done.length) return go('#/');
   const due = P.srsDue().map(specFromKey).filter(Boolean).slice(0, 15);
   const queue = [...due];

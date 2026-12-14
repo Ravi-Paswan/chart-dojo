@@ -8,7 +8,7 @@
 // settings carry over; lesson stars and unit tests start fresh because the course itself is new. The v1 key
 // is left untouched in storage.
 
-import { LESSONS, UNITS } from './content.js';
+import { ALL_LESSONS, ALL_UNITS, UNITS } from './content.js';
 
 const KEY = 'chartdojo.v2';
 const V1_KEY = 'chartdojo.v1';
@@ -180,9 +180,9 @@ export function level(xp = totalXp()) {
 export const PASS = 0.8;
 export const testPassed = (unitId, s = state) => (s.tests[unitId]?.score || 0) >= PASS;
 export const unitUnlocked = () => true;
-export const lessonUnlocked = (id) => LESSONS.some((x) => x.id === id);
-export const testUnlocked = (unitId) => UNITS.some((u) => u.id === unitId);
-/** What to do next: the first unfinished open lesson, else an open unit test that isn't passed yet. */
+export const lessonUnlocked = (id) => ALL_LESSONS.some((x) => x.id === id);
+export const testUnlocked = (unitId) => ALL_UNITS.some((u) => u.id === unitId);
+/** What to do next in the main (episode) course: the first unfinished lesson, else a unit test not passed yet. */
 export function nextStep() {
   for (const u of UNITS) {
     const l = u.lessons.find((x) => !state.lessons[x.id]);
@@ -313,7 +313,7 @@ export function resetAll() {
 
 // ---------------------------------------------------------------------------------------------- badges
 
-const passedTests = (s) => UNITS.filter((u) => testPassed(u.id, s)).length;
+const passedTests = (s, units = ALL_UNITS) => units.filter((u) => testPassed(u.id, s)).length;
 export const BADGES = [
   { id: 'first', icon: 'grad', name: 'First lesson', desc: 'Finish your first lesson', test: (s) => Object.keys(s.lessons).length >= 1 },
   { id: 'perfect', icon: 'star', name: 'Flawless', desc: 'Finish a lesson with no mistakes', test: (s) => Object.values(s.lessons).some((l) => l.stars >= 3) },
@@ -326,7 +326,7 @@ export const BADGES = [
   { id: 'sweeps', icon: 'broom', name: 'Liquidity reader', desc: 'Read 20 liquidity runs', test: (s) => mastery('sweep', s).r >= 20 },
   { id: 'ote', icon: 'target', name: 'Sniper', desc: '15 correct OTE entries', test: (s) => mastery('ote', s).r >= 15 },
   { id: 'units', icon: 'map', name: 'Map maker', desc: 'Pass 3 unit tests', test: (s) => passedTests(s) >= 3 },
-  { id: 'graduate', icon: 'grad', name: 'Graduate', desc: 'Pass every unit test', test: (s) => passedTests(s) === UNITS.length },
+  { id: 'graduate', icon: 'grad', name: 'Graduate', desc: 'Pass every unit test in the course', test: (s) => passedTests(s, UNITS) === UNITS.length },
   { id: 'day1', icon: 'day', name: 'First session', desc: 'Finish a Trade the Day session', test: (s) => Object.keys(s.days || {}).length >= 1 },
   { id: 'day20', icon: 'day', name: 'Twenty sessions', desc: 'Finish 20 Trade the Day sessions', test: (s) => Object.keys(s.days || {}).length >= 20 },
   { id: 'replay1', icon: 'replay', name: 'Real tape', desc: 'Finish a market replay on real data', test: (s) => Object.keys(s.replays || {}).length >= 1 },

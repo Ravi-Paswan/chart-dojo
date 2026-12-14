@@ -1,0 +1,1233 @@
+{
+ "id": "e6",
+ "title": "Episodes 32–41: Time, bias and risk",
+ "sub": "Consolidation days, SMT, daily bias keys, the starter model and risk",
+ "color": "#ffc6a3",
+ "lessons": [
+  {
+   "id": "ep32",
+   "title": "The consolidation day and 3 PM",
+   "icon": "🔁",
+   "concept": "session",
+   "src": [
+    "32@01",
+    "32@04",
+    "32@06",
+    "32@07",
+    "32@11",
+    "32@17"
+   ],
+   "goals": [
+    "Recognise a choppy day early",
+    "Trade the 3–4 PM run back to the middle"
+   ],
+   "cards": [
+    {
+     "h": "After an outside day",
+     "md": "An **outside day** makes a higher high and a lower low than the day before. A big down-close outside day that falls just short of an old low often leads to a **choppy** day.\n\nIn the middle of the range the odds are about **50/50**: it's as likely to go up as down.",
+     "ex": {
+      "d": "standAsideMC"
+     }
+    },
+    {
+     "h": "The consolidation day",
+     "md": "The market builds an initial range and stays in it until the afternoon. Between **3 and 4 PM** (market-on-close), the algorithm often runs one side, such as the buy stops above relative equal highs, then returns toward the **middle of the day's range**.",
+     "ex": {
+      "d": "consolidationDayMC"
+     }
+    },
+    {
+     "h": "The 3 PM setup",
+     "md": "ICT drew vertical lines at 3 and 4 PM in advance. Price ran above the buy stops (squeezing shorts and inviting breakout buyers), then: short-term low broken? Gap? Back into it? Yes: short, back toward the middle of the range."
+    },
+    {
+     "h": "Chopped up? Wait",
+     "md": "If you're getting chopped up on a day like this, **wait until 3 PM**."
+    }
+   ],
+   "rules": [
+    "Middle of the range = 50/50",
+    "Consolidation day: watch 3–4 PM for a run then a return to mid-range"
+   ],
+   "mistakes": [
+    "Forcing trades in the middle of a range"
+   ],
+   "drills": [
+    {
+     "d": "consolidationDayMC",
+     "w": 3
+    },
+    {
+     "d": "standAsideMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "On a consolidation day, what often happens between 3 and 4 PM?",
+     "o": [
+      "A run on one side's liquidity, then a move back toward the middle of the range",
+      "Nothing until next day",
+      "A guaranteed trend continuation"
+     ],
+     "a": 0,
+     "why": "In Ep 32 he outlined the 3–4 PM run on buy stops and pullback to the day's midpoint.",
+     "src": "32@17"
+    },
+    {
+     "q": "Price is back in the middle of the range after an outside day. What are the odds of the next move?",
+     "o": [
+      "About 50/50, up or down",
+      "Strongly up",
+      "Strongly down"
+     ],
+     "a": 0,
+     "why": "Ep 32: in the middle of the range it is a 50/50 probability, so you only trade the current dealing range or stand aside.",
+     "src": "32@4"
+    },
+    {
+     "q": "What is an outside day?",
+     "o": [
+      "A day with a higher high and a lower low than the day before",
+      "A day that gaps outside the weekly range",
+      "A day with no news"
+     ],
+     "a": 0,
+     "why": "Ep 32: an outside day is higher than the previous day and lower than it too.",
+     "src": "32@01"
+    }
+   ]
+  },
+  {
+   "id": "ep33",
+   "title": "A gap outside the premium, and broken support",
+   "icon": "🧯",
+   "concept": "fvg",
+   "src": [
+    "33@03",
+    "33@08",
+    "33@09",
+    "33@11",
+    "33@14"
+   ],
+   "goals": [
+    "Wait for a key level to break before engaging",
+    "Short the gap, not the broken support"
+   ],
+   "cards": [
+    {
+     "h": "Wait for the key low",
+     "md": "ICT wanted a **key short-term low** broken before taking any trade: the area above was just consolidation, and he didn't want to catch a minor break followed by a run over the highs. Know that price **wants** to go down first."
+    },
+    {
+     "h": "Not support turned resistance",
+     "md": "After each old low breaks, he shorts the **gap** that forms there. Think 'support broken, return into the gap', not 'old low turned resistance'.\n\n**No gap, no trust** in the level. The levels come from liquidity, not support and resistance.",
+     "ex": {
+      "d": "fvgFillMC"
+     }
+    },
+    {
+     "h": "When price is in a hurry",
+     "md": "Usually you measure the displacement leg and wait for a premium. When price is rushing toward the weekly draw, the entry may only be premium on the **1-minute** leg. Price ran back into a gap **after 3 PM**, then spooled lower into the close.",
+     "ex": {
+      "d": "premiumFilterMC"
+     }
+    },
+    {
+     "h": "Then the long",
+     "md": "You could short down to the sell-side, then go long off the sell-side sweep, targeting the gap in the premium of that range."
+    }
+   ],
+   "rules": [
+    "Short the gap after a break, not 'old support'",
+    "Let a key low break before engaging in chop"
+   ],
+   "mistakes": [
+    "Shorting a retest just because 'support became resistance'"
+   ],
+   "drills": [
+    {
+     "d": "fvgFillMC",
+     "w": 2
+    },
+    {
+     "d": "premiumFilterMC",
+     "w": 2
+    },
+    {
+     "d": "consolidationDayMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price broke an old low and rallies back to it. Why would ICT short there?",
+     "o": [
+      "Because a fair value gap sits at that spot",
+      "Because old support always turns into resistance",
+      "Because the RSI is overbought"
+     ],
+     "a": 0,
+     "why": "He says the FVG is the reason. Without the gap he doesn't trust the level as broken support.",
+     "src": "33@9"
+    },
+    {
+     "q": "Why did ICT wait for the key low to break before any trade in Ep 33?",
+     "o": [
+      "The area above was consolidation; he wanted proof price wanted lower",
+      "The news had not come out",
+      "He only trades after lunch"
+     ],
+     "a": 0,
+     "why": "In choppy conditions he avoids minor breaks and waits for the key level, so he knows price wants to go down.",
+     "src": "33@03"
+    }
+   ]
+  },
+  {
+   "id": "ep34",
+   "title": "Sunday's opening gap",
+   "icon": "🗓️",
+   "concept": "levels",
+   "src": [
+    "34@00",
+    "34@03",
+    "34@09",
+    "34@12",
+    "34@17"
+   ],
+   "goals": [
+    "Plot the Sunday gap for the week",
+    "Measure the impulse in your direction"
+   ],
+   "cards": [
+    {
+     "h": "The Sunday gap",
+     "md": "Index futures reopen **Sunday 6 PM** New York. The gap between Friday's close and Sunday's open, plotted across the **whole week**, attracts a lot of price action: it acts as dynamic **support or resistance**.",
+     "ex": {
+      "d": "sundayGapMC"
+     }
+    },
+    {
+     "h": "Delivery around it",
+     "md": "In the example, a morning sell-off fills the Sunday gap and taps the top of a 15-minute gap, then reverses toward the buy-side target. Price retraces through lunch to the opening range, rebalances inside the old gap, accumulates, and finally rallies to the target.\n\nIf price trades down from a swing high into the Sunday gap, look for it to run above that high."
+    },
+    {
+     "h": "Measure the right leg",
+     "md": "Looking for longs? Measure the **impulse up** and buy in its discount. Don't draw the fib on the leg down and look to short its premium. Look for impulsive swings **in the direction you want to trade**.",
+     "ex": {
+      "d": "rangePickMC"
+     }
+    }
+   ],
+   "rules": [
+    "Plot the Sunday opening gap all week",
+    "Fib the impulse in your trade direction"
+   ],
+   "mistakes": [
+    "Measuring the leg against your trade"
+   ],
+   "drills": [
+    {
+     "d": "sundayGapMC",
+     "w": 3
+    },
+    {
+     "d": "rangePickMC",
+     "w": 2
+    },
+    {
+     "d": "weekPlanMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Index futures reopen for the week at…",
+     "o": [
+      "Sunday 6 PM New York",
+      "Monday 9:30 AM New York",
+      "Sunday midnight London"
+     ],
+     "a": 0,
+     "why": "He refers to the session starting again around 6 PM and the Sunday gap.",
+     "src": "34@00"
+    },
+    {
+     "q": "Above the Sunday opening gap, the gap tends to act as…",
+     "o": [
+      "Support",
+      "Resistance",
+      "Nothing"
+     ],
+     "a": 0,
+     "why": "If it's above it, look for it to act as support; if below, resistance.",
+     "src": "34@09"
+    },
+    {
+     "q": "For a long, which leg do you measure?",
+     "o": [
+      "The impulse low → high in the direction you're trading",
+      "The previous decline high → low",
+      "The whole week"
+     ],
+     "a": 0,
+     "why": "Use the impulsive swing in your trade direction, then buy its retracement into discount.",
+     "src": "34@17"
+    }
+   ]
+  },
+  {
+   "id": "ep35",
+   "title": "SMT at 9:30 after an early run",
+   "icon": "🧲",
+   "concept": "smt",
+   "src": [
+    "35@00",
+    "35@03",
+    "35@06",
+    "35@07",
+    "35@08",
+    "35@12"
+   ],
+   "goals": [
+    "Use the mean threshold of a daily block",
+    "Expect SMT near 9:30 after an early run"
+   ],
+   "cards": [
+    {
+     "h": "Sensitive levels",
+     "md": "The daily draw is an imbalance and a bearish **order block**. Watch its **low, open and mean threshold**. Price trading into the mean threshold while bullish bodes well for continuation through it.",
+     "ex": {
+      "d": "meanThresholdTap"
+     }
+    },
+    {
+     "h": "Pick the most recent leg",
+     "md": "The leg down came in one pass; the leg up came in **two stages**. Use the **most recent** stage as the dealing range and wait for price to drop into its discount.",
+     "ex": {
+      "d": "rangePickMC"
+     }
+    },
+    {
+     "h": "SMT",
+     "md": "NQ makes a **lower low** while ES makes a **higher low**: NQ is taking liquidity, ES is **accumulating**. They usually move together; around **8:30, 9:30** and news they diverge. With a bias it's helpful; without one, divergences appear and disappear. Plot the compare line on the **low**.",
+     "ex": {
+      "d": "smtMC"
+     }
+    },
+    {
+     "h": "Don't short into support",
+     "md": "Framework and bias keep you from shorting here. Down-close candles keep supporting price, and you'd need to break through many ranges. The intent is to go higher, not up to go down."
+    },
+    {
+     "h": "Early run → SMT at 9:30",
+     "md": "A strong run **before about 7 AM** means a deep retracement is likely. Expect an SMT setup near **9:30** to start the next leg."
+    }
+   ],
+   "rules": [
+    "SMT needs a bias",
+    "Early run before 7 AM → look for SMT near 9:30"
+   ],
+   "mistakes": [
+    "Shorting against several supporting ranges"
+   ],
+   "drills": [
+    {
+     "d": "smtMC",
+     "w": 3
+    },
+    {
+     "d": "meanThresholdTap",
+     "w": 2
+    },
+    {
+     "d": "rangePickMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price trades up into a daily bearish OB's mean threshold while the bias is bullish. ICT read it as…",
+     "o": [
+      "Bodes well for continuation through it",
+      "Guaranteed reversal",
+      "Meaningless"
+     ],
+     "a": 0,
+     "why": "Taking the mean threshold boded well for continuation to the short-term high in Ep 35.",
+     "src": "35@00"
+    },
+    {
+     "q": "Bullish SMT looks like…",
+     "o": [
+      "NQ makes a lower low while ES makes a higher low",
+      "Both make lower lows",
+      "Both make higher highs"
+     ],
+     "a": 0,
+     "why": "One index refuses the lower low — real accumulation.",
+     "src": "35@08"
+    },
+    {
+     "q": "To check bullish SMT on TradingView's compare line, set the source to…",
+     "o": [
+      "Low",
+      "Close",
+      "Volume"
+     ],
+     "a": 0,
+     "why": "You're comparing lows, so plot on the low.",
+     "src": "35@07"
+    },
+    {
+     "q": "A strong run happens before 7 AM. What does Ep 35 expect next?",
+     "o": [
+      "A deep retracement, then an SMT setup near 9:30",
+      "The high of the day is in",
+      "No trading until the afternoon"
+     ],
+     "a": 0,
+     "why": "After an early run he expects a deep retracement and looks for SMT near 9:30 to set up the next leg.",
+     "src": "35@12"
+    }
+   ]
+  },
+  {
+   "id": "ep36",
+   "title": "Hourly down to 1-minute: a discount long",
+   "icon": "⏬",
+   "concept": "pd",
+   "src": [
+    "36@02",
+    "36@05",
+    "36@08"
+   ],
+   "goals": [
+    "Buy a discount after the sell-side is cleared"
+   ],
+   "cards": [
+    {
+     "h": "Oversold without indicators",
+     "md": "On the hourly, price drops below **equilibrium** into a gap: oversold, no indicators needed."
+    },
+    {
+     "h": "The 5-minute long",
+     "md": "Shift, displacement, gap, then price drops into the gap, which sits in a **discount** of the displacement range. Long, aiming at the high of the day. It ended up trading higher, into a gap deep in a premium."
+    },
+    {
+     "h": "Clearing the board",
+     "md": "On the 1-minute, price consolidates in a premium, then drops to take sell-side. Lucky longs from the bottom get stopped out: the algorithm clears the board before going higher. You're **buying those sell stops**.\n\nThe big drop had **no model entry**: a rush to clear sell-side. If the 8:30 news didn't take the lows, a deep retracement is likely.",
+     "ex": {
+      "d": "pdMC"
+     }
+    }
+   ],
+   "rules": [
+    "Buy in a discount after the sell-side is cleared",
+    "A rush with no model entry is clearing liquidity"
+   ],
+   "mistakes": [
+    "Shorting the rush lower that left no setup"
+   ],
+   "drills": [
+    {
+     "d": "pdMC",
+     "w": 2
+    },
+    {
+     "d": "validSetupMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The 9:30 drop in Ep 36 left no model entry. How does ICT read it?",
+     "o": [
+      "A rush to clear sell-side before going higher",
+      "The start of a crash",
+      "A reason to short every bounce"
+     ],
+     "a": 0,
+     "why": "No setup on the way down: it was clearing sell stops, then the model gave a long.",
+     "src": "36@08"
+    },
+    {
+     "q": "On the hourly, price is below equilibrium and inside a gap. That condition is…",
+     "o": [
+      "Oversold, without needing indicators",
+      "Overbought",
+      "Neutral"
+     ],
+     "a": 0,
+     "why": "Below equilibrium of the hourly range, in a gap: a discount, oversold.",
+     "src": "36@05"
+    }
+   ]
+  },
+  {
+   "id": "ep37",
+   "title": "Top-down long and NFP-week discipline",
+   "icon": "📆",
+   "concept": "bias",
+   "src": [
+    "37@00",
+    "37@01",
+    "37@05",
+    "37@11",
+    "37@13",
+    "37@20"
+   ],
+   "goals": [
+    "Hold a bullish daily bias until the high is taken",
+    "Stop trading by Wednesday in NFP weeks"
+   ],
+   "cards": [
+    {
+     "h": "Daily gap plus breaker",
+     "md": "Price fills the daily gap, which lines up with a bullish **breaker**. If buy-side isn't taken overnight and price is above the gap's high at 8:30, expect an attempt at the high.",
+     "ex": {
+      "d": "breakerTap"
+     }
+    },
+    {
+     "h": "NFP rules",
+     "md": "On **NFP weeks, stop trading by Wednesday's New York session**. NFP day itself: don't trade it as a learner. Study it.",
+     "ex": {
+      "d": "weekPlanMC"
+     }
+    },
+    {
+     "h": "Daily bias tip",
+     "md": "After price leaves a low and makes a swing low, it's easy to assume a return to the most recent swing high. Each day up to it is **bullish** until that high is taken; then expect a day or two of retracement into a gap.",
+     "ex": {
+      "d": "dailyBiasMC"
+     }
+    },
+    {
+     "h": "The day is Power of 3",
+     "md": "On the 15-minute: accumulation around the **midnight open**, a manipulation drop in the morning, then the rally. The 2-minute gave the only entry: price fell into a **discount + gap + order block** off the displacement leg; sell at the 5-minute gap above."
+    }
+   ],
+   "rules": [
+    "NFP weeks: done by Wednesday NY",
+    "Bullish until the swing high is taken, then expect a retrace"
+   ],
+   "mistakes": [
+    "Trading NFP Friday as a learner"
+   ],
+   "drills": [
+    {
+     "d": "dailyBiasMC",
+     "w": 3
+    },
+    {
+     "d": "breakerTap",
+     "w": 2
+    },
+    {
+     "d": "weekPlanMC",
+     "w": 2
+    },
+    {
+     "d": "sundayGapMC",
+     "w": 1
+    }
+   ],
+   "quiz": [
+    {
+     "q": "By when does ICT train students to stop trading for the week?",
+     "o": [
+      "Wednesday's New York session",
+      "Friday's close",
+      "Monday's open"
+     ],
+     "a": 0,
+     "why": "If you haven't bagged anything from Sunday's open to Wednesday's NY session, don't trade.",
+     "src": "37@11"
+    },
+    {
+     "q": "For a learner, FOMC and NFP days are best used for…",
+     "o": [
+      "Study, not trading",
+      "Maximum size",
+      "Overnight holds"
+     ],
+     "a": 0,
+     "why": "He repeatedly says don't try to trade them while learning.",
+     "src": "37@02"
+    },
+    {
+     "q": "After a swing low forms, how long does Ep 37 stay bullish?",
+     "o": [
+      "Until the next swing high is taken, then expect a retracement",
+      "Exactly three days",
+      "Until the next Monday"
+     ],
+     "a": 0,
+     "why": "Each day is bullish until that high is taken; then a day or two of retracement into a gap.",
+     "src": "37@05"
+    }
+   ]
+  },
+  {
+   "id": "ep38",
+   "title": "Changing gears with bias",
+   "icon": "⚙️",
+   "concept": "bias",
+   "src": [
+    "38@02",
+    "38@05",
+    "38@11",
+    "38@17",
+    "38@22",
+    "38@23",
+    "38@28",
+    "38@29",
+    "38@41",
+    "38@42",
+    "38@43"
+   ],
+   "goals": [
+    "Spot when the original bias has failed",
+    "Use the lunch rules and the classic buy day"
+   ],
+   "cards": [
+    {
+     "h": "The draw that never came",
+     "md": "You expected a run to 4070. Instead several lows get taken as price inches toward it, the market reverses, and you were never offered a short. The previous day's high and a bearish gap above become **new draws**."
+    },
+    {
+     "h": "The new narrative",
+     "md": "Displacement and a short-term shift on the 15-minute. If price digs into that gap, repels and takes the short-term high to the left, the stage is set for an **afternoon run** to the previous day's high. Buy in the gap the shift created.",
+     "ex": {
+      "d": "changeGearsMC"
+     }
+    },
+    {
+     "h": "Partials before the obvious high",
+     "md": "An imbalance sits just under relative equal highs: take **partials before** the buy-side, in case it's only a stop run.\n\nInside a daily range the market is harder to read. Bullish: buy at or near the opening price. A 15-minute shift with a gap after price goes down is a **day trade** setup, not a scalp."
+    },
+    {
+     "h": "Lunch: consolidation vs retracement",
+     "md": "Bullish, the morning ran, then **consolidation** into lunch: after lunch, expect the **lunch lows** to be swept.\n\nIf it's **retracing** into lunch instead, the algorithm works through lunch: it can drop into the gap and take the short-term low during lunch.",
+     "ex": {
+      "d": "lunchMC"
+     }
+    },
+    {
+     "h": "Know before you enter",
+     "md": "Once price crosses the level you might think it's running to the previous high, but you don't know yet: no entry. When it drops into the gap and rallies, **now** you know. Displacement? An energetic run? Measure it and buy the discount."
+    },
+    {
+     "h": "The classic buy day",
+     "md": "Open at **midnight**, trade **down** to make the low of the day, **rally**. Buy the OTE or gap after the low, ideally buying the sell stops under a short-term low with SMT as a bonus.",
+     "ex": {
+      "d": "amdMC"
+     }
+    }
+   ],
+   "rules": [
+    "Failed draw + 15m shift + gap = new narrative",
+    "Consolidation into lunch → lunch lows swept; retracement → works through lunch",
+    "Partials before obvious buy-side"
+   ],
+   "mistakes": [
+    "Clinging to the morning bias after it fails",
+    "Entering before the narrative is confirmed"
+   ],
+   "drills": [
+    {
+     "d": "changeGearsMC",
+     "w": 2
+    },
+    {
+     "d": "lunchMC",
+     "w": 3
+    },
+    {
+     "d": "amdMC",
+     "w": 2
+    },
+    {
+     "d": "entryMenuMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Your expected draw lower isn't reached; the 15m shifts higher and a retrace into its FVG holds. The likely new narrative?",
+     "o": [
+      "An afternoon run higher (e.g., to the previous day's high)",
+      "The original short is still valid",
+      "No information"
+     ],
+     "a": 0,
+     "why": "That's how ICT changed gears in Ep 38, targeting the previous day's high.",
+     "src": "38@28"
+    },
+    {
+     "q": "Price is retracing (not consolidating) into lunch. ICT reads that as…",
+     "o": [
+      "A fast market that may work through lunch",
+      "A no-trade signal for the week",
+      "A reversal of bias"
+     ],
+     "a": 0,
+     "why": "A retracement going into lunch signals they're going to work through lunch.",
+     "src": "38@22"
+    },
+    {
+     "q": "In ICT's 'classic buy day', what happens after the midnight open?",
+     "o": [
+      "Price trades down to make the low of the day, then rallies",
+      "Price rallies straight up from the open",
+      "Price consolidates until 3 PM"
+     ],
+     "a": 0,
+     "why": "Ep 38: open at midnight, trade down, create the low of the day, rally; buy the OTE or FVG after the low.",
+     "src": "38@42"
+    },
+    {
+     "q": "Must price fully fill an FVG before continuing?",
+     "o": [
+      "No — trading into it is enough; the draw matters more",
+      "Yes, always to the far edge",
+      "Yes, to the exact 50%"
+     ],
+     "a": 0,
+     "why": "ICT contrasts himself with 'liquidity void' teaching: he doesn't insist imbalances fully rebalance.",
+     "src": "38@05"
+    },
+    {
+     "q": "Which bullish entry did ICT call 'not preferred'?",
+     "o": [
+      "A buy stop above the swing high after the FVG tag (buying strength)",
+      "OTE",
+      "FVG in discount"
+     ],
+     "a": 0,
+     "why": "He lists it but says it's not his preferred strategy.",
+     "src": "38@43"
+    }
+   ]
+  },
+  {
+   "id": "ep39",
+   "title": "Time first: the 5-point starter model",
+   "icon": "⏱️",
+   "concept": "time",
+   "src": [
+    "39@01",
+    "39@08",
+    "39@16",
+    "39@18",
+    "39@20",
+    "39@32",
+    "39@43",
+    "39@44",
+    "39@48",
+    "39@53",
+    "39@59",
+    "39@65",
+    "39@68",
+    "39@72"
+   ],
+   "goals": [
+    "Put time before price",
+    "Run the three-window, 5-point model"
+   ],
+   "cards": [
+    {
+     "h": "Narrative decides",
+     "md": "Bias bearish, draw clear: 4070 and the daily gap below. Not every relative equal low is a hit-and-reverse: here the narrative said **run through and continue**. If short, take partials at 4070, leave runners and submit to the daily range: the delivery into the daily gap came **between 3 and 4 PM**."
+    },
+    {
+     "h": "Afternoon rules",
+     "md": "Before any afternoon trade, ask: is the daily range expanding higher or lower? Did it reverse in the morning? Is it consolidating before big news tomorrow?\n\nBearish: the market clears the stops of morning shorts during lunch; at 1 PM the algorithm reprices to take the buy stops above. Large-range days often have a busy lunch.",
+     "ex": {
+      "d": "lunchMC"
+     }
+    },
+    {
+     "h": "The breaker",
+     "md": "Price runs a pool of liquidity, then trades back below the short-term low. If it trades back up into that area and the narrative is **bearish**, it's valid. Without knowing what price is reaching for, it's a gamble.",
+     "ex": {
+      "d": "breakerTap"
+     }
+    },
+    {
+     "h": "Time first",
+     "md": "The algorithm leans on **time of day, day of week, week of month, month of year** and **seasonals**. Price levels mean little until the time is right.\n\nEngage on days with **medium or high impact** news. No news? Practise, but not at your normal risk."
+    },
+    {
+     "h": "The starter model",
+     "md": "Three windows: **8:30, 9:30** and the **afternoon (1:30)**. At 8:30 on a bearish day: price above the midnight open takes a short-term high, then a short-term low breaks with a gap. Short the retrace, aim at the sell-side, and **take 5 points**, then just watch.\n\nOne ES contract × 5 points × 5 days = **$1,250** a week.",
+     "ex": {
+      "d": "starterMathMC"
+     }
+    },
+    {
+     "h": "The session rules",
+     "md": "One live trade in the morning (8:30 **or** 9:30). Lost at 8:30? You may try 9:30. Won in the morning? The afternoon is **paper**. Missed or lost the morning? You may trade 1:30.\n\nCount how many 5-point moves appear at these times. It builds pseudo-experience that turns into real experience.",
+     "ex": {
+      "d": "sessionPlanMC"
+     }
+    }
+   ],
+   "rules": [
+    "Time first: day, week, month, season",
+    "Three windows; one 5-point win; then paper",
+    "Breaker only with a known draw"
+   ],
+   "mistakes": [
+    "Treating every relative equal low as a reversal",
+    "Trading on with live money after a morning win"
+   ],
+   "drills": [
+    {
+     "d": "starterMathMC",
+     "w": 2
+    },
+    {
+     "d": "sessionPlanMC",
+     "w": 3
+    },
+    {
+     "d": "breakerTap",
+     "w": 2
+    },
+    {
+     "d": "lunchMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price runs through relative equal lows. Must it reverse?",
+     "o": [
+      "No — on a large range day it can run through and continue to a bigger draw",
+      "Yes, always",
+      "Only on Mondays"
+     ],
+     "a": 0,
+     "why": "In Ep 39 ICT warns that teaching 'always reverse at equal lows' is wrong; narrative decides.",
+     "src": "39@06"
+    },
+    {
+     "q": "A bearish breaker requires…",
+     "o": [
+      "A run above a prior high (buy-side) followed by a break below the swing low",
+      "Three equal lows",
+      "A gap up at the open"
+     ],
+     "a": 0,
+     "why": "It runs a buy-side pool and then reverses below the short-term low.",
+     "src": "39@20"
+    },
+    {
+     "q": "A breaker pattern without a clear draw on liquidity is…",
+     "o": [
+      "A gamble — not a breaker setup",
+      "Still high probability",
+      "A buy signal"
+     ],
+     "a": 0,
+     "why": "If you leave out where the market is reaching for, it's not a breaker, it's a guess.",
+     "src": "39@20"
+    },
+    {
+     "q": "Which of these is NOT one of the time factors ICT lists in Ep 39?",
+     "o": [
+      "The trading volume of the previous day",
+      "Day of the week",
+      "Week of the month"
+     ],
+     "a": 0,
+     "why": "He lists time of day, day of week, week of month, month of year and seasonal influences. Volume is not on the list.",
+     "src": "39@32"
+    },
+    {
+     "q": "Which time windows did ICT list for his son's model?",
+     "o": [
+      "8:30, 9:30 and 1:30 (plus the 3–4 PM hour)",
+      "Only 4 PM",
+      "Midnight only"
+     ],
+     "a": 0,
+     "why": "He takes him to the market at 8:30, 9:30 and the afternoon, and mentions the 3–4 PM macro.",
+     "src": "39@73"
+    },
+    {
+     "q": "Under the rule ICT gave his son, if the morning trade is profitable, the afternoon is…",
+     "o": [
+      "Demo/paper only",
+      "Double size",
+      "Mandatory to trade"
+     ],
+     "a": 0,
+     "why": "If he makes money in the morning, he paper trades the afternoon — discipline over greed.",
+     "src": "39@67"
+    },
+    {
+     "q": "Why does ICT pick 5 points as the minimum objective?",
+     "o": [
+      "Less than that and commissions kill you; it's easy to find",
+      "It's a Fibonacci number",
+      "The exchange requires it"
+     ],
+     "a": 0,
+     "why": "Anything less is ultra short-term scalping and commission costs will kill you.",
+     "src": "39@48"
+    },
+    {
+     "q": "One ES contract, 5 points a day, 5 days. Gross weekly?",
+     "o": [
+      "$1,250",
+      "$250",
+      "$5,000"
+     ],
+     "a": 0,
+     "why": "$50 × 5 = $250/day × 5 = $1,250.",
+     "src": "39@53"
+    }
+   ]
+  },
+  {
+   "id": "ep40",
+   "title": "The keys to daily bias",
+   "icon": "🗝️",
+   "concept": "bias",
+   "src": [
+    "40@04",
+    "40@08",
+    "40@15",
+    "40@17",
+    "40@19",
+    "40@25",
+    "40@31",
+    "40@32",
+    "40@35",
+    "40@41",
+    "40@45"
+   ],
+   "goals": [
+    "Frame bias from the weekly expansion",
+    "Use the calendar and intermarket to time it"
+   ],
+   "cards": [
+    {
+     "h": "Manipulation before 8:30",
+     "md": "A daily swing high forms after buy-side is taken, so the next day is expected lower. The rally **before 8:30** that runs a short-term high into a gap is the manipulation. First partial at the gap below, final target the sell-side. You need price **above equilibrium** to short."
+    },
+    {
+     "h": "You don't need a daily bias",
+     "md": "Trying to have a bias every day is unrealistic. Work out the direction of the **weekly expansion**:\n\n- running to an old **low** or an old **high**?\n- reaching for an **imbalance** above or below?\n- or not moving because there's no data that week?\n\nAsk **who is in the crosshairs**: who has been making money, and where are their stops?",
+     "ex": {
+      "d": "weeklyDrawMC"
+     }
+    },
+    {
+     "h": "Then find the news",
+     "md": "Where are the high and medium impact events for your market, and on what day and time? Expecting the week to expand lower, you want the news to run price up into a gap or above stops, then a displacement down and a gap to short, inside the kill zone.",
+     "ex": {
+      "d": "newsDayMC"
+     }
+    },
+    {
+     "h": "Ignore the whipsaw",
+     "md": "A move that whipsaws both sides (FOMC-style) is manipulation: ignore those wicks. **The real range is the swing that follows.**\n\nA gap that **overlaps equilibrium** isn't a premium gap; wait for price to dig into the premium. **London** creates the day's high or low most of the time when your bias is right.",
+     "ex": {
+      "d": "rangePickMC"
+     }
+    },
+    {
+     "h": "Risk-on, risk-off",
+     "md": "- **Risk-on**: foreign currencies, index futures and stocks up; dollar down.\n- **Risk-off**: dollar up, almost everything else down.\n\nA Canadian release sending USD/CAD lower (dollar weak) made it easy for ES to rally that morning. Go into the day with a risk-on or risk-off idea and look for supporting intermarket evidence.",
+     "ex": {
+      "d": "riskOnMC"
+     }
+    }
+   ],
+   "rules": [
+    "Frame the weekly expansion, then time it with the calendar",
+    "Ignore whipsaw wicks; a gap must be fully in premium",
+    "Risk-on: dollar down, indices up"
+   ],
+   "mistakes": [
+    "Forcing a bias every single day",
+    "Using a gap that overlaps equilibrium"
+   ],
+   "drills": [
+    {
+     "d": "weeklyDrawMC",
+     "w": 2
+    },
+    {
+     "d": "newsDayMC",
+     "w": 2
+    },
+    {
+     "d": "rangePickMC",
+     "w": 2
+    },
+    {
+     "d": "riskOnMC",
+     "w": 2
+    },
+    {
+     "d": "londonMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price whipsaws both sides on a rate announcement, then swings. Which range do you measure?",
+     "o": [
+      "The swing that follows, ignoring the whipsaw wicks",
+      "From the highest wick to the lowest wick",
+      "From the day's open to the current price"
+     ],
+     "a": 0,
+     "why": "Ep 40: the whipsaw is manipulation and already done. Ignore those wicks; the real range is the swing after it.",
+     "src": "40@31"
+    },
+    {
+     "q": "Which calendar events does ICT focus on for setups?",
+     "o": [
+      "High and medium impact (red/orange)",
+      "Only low impact (yellow)",
+      "None — he ignores news"
+     ],
+     "a": 0,
+     "why": "He's interested in red or medium impact, not yellow.",
+     "src": "40@08"
+    },
+    {
+     "q": "How often does ICT say London creates the high or low of the day (with correct bias)?",
+     "o": [
+      "About 70% of the time",
+      "Never",
+      "Exactly 100%"
+     ],
+     "a": 0,
+     "why": "London creates the high or the low most of the time — 70% if your directional bias is correct.",
+     "src": "40@34"
+    },
+    {
+     "q": "USDCAD drops on a high-impact Canadian release. What does that suggest for ES that morning?",
+     "o": [
+      "Easier to rally (risk-on)",
+      "Easier to fall",
+      "Nothing"
+     ],
+     "a": 0,
+     "why": "Lower dollar → risk-on → easier for the S&P to go higher.",
+     "src": "40@41"
+    },
+    {
+     "q": "What usually happens between 10 and 11 AM NY in FX?",
+     "o": [
+      "London close profit-taking; the opposite end of the day's range often forms",
+      "The Asian session opens",
+      "Nothing"
+     ],
+     "a": 0,
+     "why": "London close is the profit-taking hour; have ~80% off.",
+     "src": "40@17"
+    },
+    {
+     "q": "Risk-on morning: EURUSD makes a lower low, GBPUSD doesn't. Which is the better buy?",
+     "o": [
+      "GBPUSD — it showed relative strength",
+      "EURUSD",
+      "Neither"
+     ],
+     "a": 0,
+     "why": "The one that fails to make a lower low is the relative strength leader.",
+     "src": "40@45"
+    }
+   ]
+  },
+  {
+   "id": "ep41",
+   "title": "Risk management and stop management",
+   "icon": "🛡️",
+   "concept": "risk",
+   "src": [
+    "41@01",
+    "41@05",
+    "41@11",
+    "41@16",
+    "41@18",
+    "41@21",
+    "41@25",
+    "41@27",
+    "41@32",
+    "41@34",
+    "41@36",
+    "41@42",
+    "41@46"
+   ],
+   "goals": [
+    "Size a trade from the stop",
+    "Run the drawdown protocol and the stop rule"
+   ],
+   "cards": [
+    {
+     "h": "When the idea fails",
+     "md": "Around a 10 AM Fed event, price ran intraday buy-side but not the hourly level ICT wanted. A failed expectation on a high-impact event: step away. The afternoon then drew up to the hourly target after a lunch stop run into a deep-discount gap.\n\nA smaller gap sitting right on top of a bigger one? Price will likely run through it into the bigger one."
+    },
+    {
+     "h": "Wait for 1:30",
+     "md": "ICT prefers to start the afternoon at **1:30**: cleaner price action. A gap that forms without displacement below the short-term low isn't tradable."
+    },
+    {
+     "h": "The gold standard",
+     "md": "A short-term shift at a key time, then a drop into an **order block with a gap, in OTE**. That's the gold-standard pattern.\n\nWorked example: limit a tick under the gap at 3754.75, stop about **9 points** away, target about **25.5 points** above: roughly **2.5R**.",
+     "ex": {
+      "d": "oteTap"
+     }
+    },
+    {
+     "h": "Size from the stop",
+     "md": "$10,000 × 1% = $100 risk. $100 ÷ 9 points = $11 a point. An ES mini is $50 a point: too big. A micro is $5: **2 micros**.",
+     "ex": {
+      "d": "sizingCalc"
+     }
+    },
+    {
+     "h": "The drawdown protocol",
+     "md": "Lose at 1%? Next trade **0.5%**, until you've made back **half** of the loss. Lose again? **0.25%**. Three losses in a row cost only 1.75%. Never double up to win it back.",
+     "ex": {
+      "d": "drawdownSim"
+     }
+    },
+    {
+     "h": "The stop rule",
+     "md": "Range = entry → target. When price has covered **50%** of it, **trim the stop by 25%**. At **75%**, move it to **breakeven**. Meanwhile watch delivery: down-close candles supporting price? Runs below short-term lows with energy? Re-accumulation in gaps? Then you're on the right side: hold.",
+     "ex": {
+      "d": "stopRuleCalc"
+     }
+    }
+   ],
+   "rules": [
+    "Size = risk ÷ (stop × point value)",
+    "After a loss: half risk; again: quarter",
+    "50% of the way: trim the stop 25%; 75%: breakeven"
+   ],
+   "mistakes": [
+    "Doubling up after a loss",
+    "Jamming the stop to breakeven too early"
+   ],
+   "drills": [
+    {
+     "d": "sizingCalc",
+     "w": 3
+    },
+    {
+     "d": "drawdownSim",
+     "w": 3
+    },
+    {
+     "d": "stopRuleCalc",
+     "w": 3
+    },
+    {
+     "d": "oteTap",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does ICT call the 'gold standard' pattern of the channel?",
+     "o": [
+      "FVG + order block + OTE",
+      "Head and shoulders",
+      "A moving average cross"
+     ],
+     "a": 0,
+     "why": "In the final episode he names FVG with an order block and OTE as the flagship pattern.",
+     "src": "41@16"
+    },
+    {
+     "q": "$10,000 account, 1% risk, 9-point stop on ES. How many contracts?",
+     "o": [
+      "2 MES micros (ES minis don't fit)",
+      "1 ES mini",
+      "5 ES minis"
+     ],
+     "a": 0,
+     "why": "$100 ÷ 9 = $11.1/pt; ES needs $50/pt; MES $5/pt → 2 micros.",
+     "src": "41@25"
+    },
+    {
+     "q": "You lose a trade risked at 1%. Next trade risk per the protocol?",
+     "o": [
+      "0.5%",
+      "2%",
+      "1%"
+     ],
+     "a": 0,
+     "why": "After a loss, reduce the next trade to half of one percent.",
+     "src": "41@32"
+    },
+    {
+     "q": "You lost $100 (1%). When can you go back to full 1% risk?",
+     "o": [
+      "After recovering $50 (half the loss)",
+      "Immediately",
+      "After a full month"
+     ],
+     "a": 0,
+     "why": "You must make back fifty percent of what you lost before returning to full risk.",
+     "src": "41@32"
+    },
+    {
+     "q": "Three consecutive losses under the protocol (1%, 0.5%, 0.25%) total…",
+     "o": [
+      "−1.75%",
+      "−3%",
+      "−6%"
+     ],
+     "a": 0,
+     "why": "1 + 0.5 + 0.25 = 1.75%.",
+     "src": "41@34"
+    },
+    {
+     "q": "Entry 100, target 120, stop 92 (long). Price reaches 110. Per the rule, the stop moves to…",
+     "o": [
+      "94",
+      "100",
+      "92"
+     ],
+     "a": 0,
+     "why": "110 is 50% of the range → trim the 8-point stop distance by 25% (2 points): 92 → 94.",
+     "src": "41@46"
+    },
+    {
+     "q": "Same trade: price reaches 115. The stop goes to…",
+     "o": [
+      "100 (breakeven)",
+      "94",
+      "110"
+     ],
+     "a": 0,
+     "why": "At 75% of the expected range, the stop goes to breakeven.",
+     "src": "41@46"
+    },
+    {
+     "q": "1% per day for 20 trading days compounds to roughly…",
+     "o": [
+      "22%",
+      "20%",
+      "100%"
+     ],
+     "a": 0,
+     "why": "Compounding turns 20 × 1% into about 22% for the month.",
+     "src": "41@27"
+    }
+   ]
+  }
+ ]
+}

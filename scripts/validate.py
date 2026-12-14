@@ -1,4 +1,4 @@
-"""Validate the content pack: schema, ids, answers, source refs (episode+minute exist),
+"""Validate the content pack (content/course and content/units): schema, ids, answers, source refs (episode+minute exist),
 and print a relevance score for each quiz source (keyword overlap with the transcript minute window)."""
 import json, glob, re, sys, collections
 EP = {e['ep']: e for e in json.load(open('content/episodes.json', encoding='utf-8'))['episodes']}
@@ -16,7 +16,7 @@ def parse(s):
 errs, warns, ids, concepts, drills = [], [], set(), collections.Counter(), collections.Counter()
 low = []
 nq = nl = 0
-for f in sorted(glob.glob('content/units/u*.json')):
+for f in sorted(glob.glob('content/course/e*.json')) + sorted(glob.glob('content/units/u*.json')):
     u = json.load(open(f, encoding='utf-8'))
     for L in u['lessons']:
         nl += 1

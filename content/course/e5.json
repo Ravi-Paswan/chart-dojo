@@ -1,0 +1,736 @@
+{
+ "id": "e5",
+ "title": "Episodes 24–31: Model reviews",
+ "sub": "Where setups form, premium-only entries, counter-trend ideas and reviews",
+ "color": "#cfe3f7",
+ "lessons": [
+  {
+   "id": "ep24",
+   "title": "Where setups form: the two ways in",
+   "icon": "🚦",
+   "concept": "model",
+   "src": [
+    "24@02",
+    "24@07",
+    "24@17",
+    "24@23",
+    "24@30",
+    "24@31",
+    "24@33",
+    "24@35",
+    "24@36",
+    "24@37",
+    "24@38"
+   ],
+   "goals": [
+    "Find the trigger after a liquidity run",
+    "Know the two ways a setup starts"
+   ],
+   "cards": [
+    {
+     "h": "Your stage: discovery",
+     "md": "Right now you're in the **discovery** stage: backtest. 'Watch this' isn't trade advice; every button you push is your responsibility. Write the promise: *I will endure losses.*"
+    },
+    {
+     "h": "When the model does not form",
+     "md": "NQ, ahead of NFP: price traded into a gap below an old low at 9:30 and took the sell stops, but never **displaced back above** the old low. No displacement, no gap: **no trade**. A valid model keeps you out of bad trades.",
+     "ex": {
+      "d": "validSetupMC"
+     }
+    },
+    {
+     "h": "The trigger",
+     "md": "Bearish: the moment price runs through relative equal highs, find the **nearest short-term low**. That's the trigger. There's **no setup until it breaks with strong displacement**. Then look for the gap inside that leg.",
+     "ex": {
+      "d": "setupMC"
+     }
+    },
+    {
+     "h": "Two ways a setup starts",
+     "md": "1. A run through **relative equal highs or lows**.\n2. Price trades **into an old higher-timeframe gap** (anywhere inside it), which works like the liquidity level.\n\nEither way you then wait for the short-term swing to break with displacement.",
+     "ex": {
+      "d": "twoStrategiesMC"
+     }
+    },
+    {
+     "h": "No setup, no loss",
+     "md": "No setup means no losing trade. Missing a move feels like a loss too, but don't live in it."
+    }
+   ],
+   "rules": [
+    "No trigger until the nearest short-term low breaks with displacement",
+    "Setups start from a liquidity run or a trade into an old gap"
+   ],
+   "mistakes": [
+    "Shorting the run above the highs before the trigger breaks",
+    "Trading without displacement"
+   ],
+   "drills": [
+    {
+     "d": "setupMC",
+     "w": 3
+    },
+    {
+     "d": "twoStrategiesMC",
+     "w": 2
+    },
+    {
+     "d": "validSetupMC",
+     "w": 2
+    },
+    {
+     "d": "checklistOrder",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Bearish setup: price runs above relative equal highs. What do you look for next?",
+     "o": [
+      "The nearest short-term low — the trigger — to be taken with displacement",
+      "An immediate short at market",
+      "A bullish engulfing candle"
+     ],
+     "a": 0,
+     "why": "As soon as it goes above, pan back and find the nearest short-term low; until it's taken there's no setup.",
+     "src": "24@33"
+    },
+    {
+     "q": "What are the two ways ICT says a setup starts in this model?",
+     "o": [
+      "A run on relative equal highs/lows, or price trading into an old FVG",
+      "A moving-average cross or RSI 70",
+      "Gap up or gap down"
+     ],
+     "a": 0,
+     "why": "'That's the two entry strategies for this model.'",
+     "src": "24@37"
+    },
+    {
+     "q": "Price trades into the lower half of an old bearish FVG above. Must it reach the top before you look for the setup?",
+     "o": [
+      "No — anywhere inside is fine",
+      "Yes, full fill required",
+      "Yes, it must exceed it"
+     ],
+     "a": 0,
+     "why": "It doesn't have to close it; anywhere in it is good.",
+     "src": "24@36"
+    },
+    {
+     "q": "Price took the sell stops below an old low at 9:30, but never displaced back above it. Long?",
+     "o": [
+      "No — no displacement, so no FVG to buy",
+      "Yes, it's a sweep",
+      "Yes, buy the low"
+     ],
+     "a": 0,
+     "why": "In Ep 24 he showed exactly this: no energetic move above the low → no trade.",
+     "src": "24@23"
+    }
+   ]
+  },
+  {
+   "id": "ep25",
+   "title": "Premium-only entries and stop placement",
+   "icon": "🛑",
+   "concept": "entry",
+   "src": [
+    "25@08",
+    "25@11",
+    "25@14",
+    "25@21",
+    "25@27",
+    "25@33",
+    "25@38",
+    "25@42",
+    "25@43",
+    "25@44",
+    "25@47",
+    "25@56"
+   ],
+   "goals": [
+    "Only sell in a premium of the leg",
+    "Place and move the stop by structure"
+   ],
+   "cards": [
+    {
+     "h": "Seasonals and the order block",
+     "md": "Price shouldn't trade above the high of this bearish order block: that's the least likely level to be traded through. The target is the gaps below and the sell-side. Why? It's **May**: from the last week of April into May, ES, NQ, the Dow and the Russell tend to be weak.",
+     "ex": {
+      "d": "meanThresholdTap"
+     }
+    },
+    {
+     "h": "Who needs to buy back?",
+     "md": "Smart money sold to the buy stops and is now **net short**. To get out they have to buy back, as cheaply as possible: from the **sell stops** under the relative equal lows."
+    },
+    {
+     "h": "Rebalancing yesterday",
+     "md": "After a big down Monday that closed near its low, the next day can rally back to the **previous day's low** to rebalance that range (a Judas), then continue lower. Retail calls it an indecisive day; it isn't."
+    },
+    {
+     "h": "Order of liquidity",
+     "md": "Bearish: the **buy-side runs first** (at 9:30 in the example), then the sell-side is targeted. If price takes the low first and then runs up, that's not bearish.\n\n8:30 is when the algorithm can start seeking liquidity; it may wait until 9:30. On a bearish day the 8:30–9:30 hour is the manipulation window.",
+     "ex": {
+      "d": "orderOfLiquidityMC"
+     }
+    },
+    {
+     "h": "The hard premium rule",
+     "md": "Fib the displacement leg, high to low. Only **sell in a premium** (at or above 50%). A gap below equilibrium is **not** a short, even if it's the only gap. Mirror for longs.\n\nStrip down 5 → 4 → 3 → 2 minutes until you find the gap.",
+     "ex": {
+      "d": "premiumFilterMC"
+     }
+    },
+    {
+     "h": "The stop",
+     "md": "Initial stop: **1–2 ticks above the high of the candle that creates the gap**. Volatile market and a wide logical stop? Keep the stop and trade smaller (micros).\n\nMove it only after a **larger shift** in structure, such as a lower low breaking. If that stops you out, you were probably wrong anyway.",
+     "ex": {
+      "d": "stopRuleCalc"
+     }
+    }
+   ],
+   "rules": [
+    "Bearish: buy-side runs first, then sell-side",
+    "Sell only at or above 50% of the displacement leg",
+    "Stop 1–2 ticks above the gap-creating candle"
+   ],
+   "mistakes": [
+    "Shorting a gap that sits in a discount",
+    "Tightening the stop before structure shifts"
+   ],
+   "drills": [
+    {
+     "d": "premiumFilterMC",
+     "w": 3
+    },
+    {
+     "d": "stopRuleCalc",
+     "w": 2
+    },
+    {
+     "d": "orderOfLiquidityMC",
+     "w": 2
+    },
+    {
+     "d": "stopPlaceMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "On a bearish day, which sequence fits the model?",
+     "o": [
+      "Buy-side taken first, then sell-side targeted",
+      "Sell-side taken first, then a rally through the highs",
+      "Neither side is ever taken"
+     ],
+     "a": 0,
+     "why": "In Ep 25 he stresses the buy-side run first at 9:30; the low being taken first would not be bearish.",
+     "src": "25@28"
+    },
+    {
+     "q": "The only FVG in the bearish displacement leg sits below 50% of the leg. Is it a valid short?",
+     "o": [
+      "No — it's in discount; you don't sell there",
+      "Yes, any FVG works",
+      "Yes, if it's on the 1m"
+     ],
+     "a": 0,
+     "why": "From the high to the low, you need price at 50% or higher before selling.",
+     "src": "25@38"
+    },
+    {
+     "q": "For a bearish OB acting as resistance, which level is LEAST likely to be traded through?",
+     "o": [
+      "Its high",
+      "Its low",
+      "Its open"
+     ],
+     "a": 0,
+     "why": "He calls the high the most unlikely level to be traded to.",
+     "src": "25@08"
+    },
+    {
+     "q": "Which month did ICT highlight as seasonally weak for stock indices?",
+     "o": [
+      "May",
+      "December",
+      "January"
+     ],
+     "a": 0,
+     "why": "Late April into May tends to be weak for the S&P, Nasdaq, Dow and Russell.",
+     "src": "25@12"
+    },
+    {
+     "q": "The minimum initial stop for a bearish FVG entry goes…",
+     "o": [
+      "Just above the candle that creates the FVG",
+      "Just above the entry price",
+      "Below the entry"
+     ],
+     "a": 0,
+     "why": "Use the candle that creates the FVG — one or two ticks above it.",
+     "src": "25@43"
+    },
+    {
+     "q": "The market is very volatile and the logical stop is wide. ICT's answer?",
+     "o": [
+      "Keep the logical stop and trade smaller (e.g., micros)",
+      "Tighten the stop",
+      "Skip stops"
+     ],
+     "a": 0,
+     "why": "Use micros if you need that much stop to sleep at night.",
+     "src": "25@44"
+    },
+    {
+     "q": "When does the algorithmic trading day begin?",
+     "o": [
+      "Midnight New York time",
+      "When Wellington opens",
+      "At 9:30 AM New York"
+     ],
+     "a": 0,
+     "why": "He states the algorithm runs on New York time and the day begins at midnight.",
+     "src": "25@47"
+    },
+    {
+     "q": "Roughly how long does ICT suggest backtesting plus forward testing before a model is 'yours'?",
+     "o": [
+      "About 6 months (≈3 back + 2–3 forward)",
+      "One week",
+      "Two days of demo trading"
+     ],
+     "a": 0,
+     "why": "He suggests three months of serious backtesting and two to three months of forward testing.",
+     "src": "25@56"
+    }
+   ]
+  },
+  {
+   "id": "ep26",
+   "title": "Tape reading a counter-bias long",
+   "icon": "📼",
+   "concept": "management",
+   "src": [
+    "26@02",
+    "26@04",
+    "26@06"
+   ],
+   "goals": [
+    "Read a counter-bias long as it unfolds"
+   ],
+   "cards": [
+    {
+     "h": "The setup",
+     "md": "Against the daily bias, relative equal lows (sell-side) get taken and price dips into a gap. The target is the **intraday buy-side**, where most of the position comes off; the high of the day is a bonus, not a requirement."
+    },
+    {
+     "h": "Signs it is a long",
+     "md": "Retail sees a 'bear flag'. Three drives lower take yesterday's low but get **no follow-through**. Then a big displacement candle up (ICT's 'caffeine bar')."
+    },
+    {
+     "h": "Adding and managing",
+     "md": "Add on the bullish order block: use the **uppermost opening price** of the down-close candles (price may only touch it with a wick). Stop under the low inside the lower end of the gap; breakeven after the expansion; most of the position off above the buy-side, the rest on a trail.",
+     "ex": {
+      "d": "pyramidMC"
+     }
+    }
+   ],
+   "rules": [
+    "Counter-bias trades target nearby intraday liquidity, not the extreme"
+   ],
+   "mistakes": [
+    "Holding a counter-bias trade for a home run"
+   ],
+   "drills": [
+    {
+     "d": "pyramidMC",
+     "w": 2
+    },
+    {
+     "d": "partialsMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "In the Ep 26 counter-bias long, where does most of the position come off?",
+     "o": [
+      "At the intraday buy-side liquidity",
+      "At the daily high",
+      "At breakeven"
+     ],
+     "a": 0,
+     "why": "The bulk comes off above the intraday buy-side; the high of the day is a bonus.",
+     "src": "26@04"
+    },
+    {
+     "q": "Which level does ICT use to add on a bullish order block in Ep 26?",
+     "o": [
+      "The uppermost opening price of the down-close candles",
+      "The lowest wick of the block",
+      "The previous day's close"
+     ],
+     "a": 0,
+     "why": "He adds at the top opening price of the down-close candles; price may only wick into it.",
+     "src": "26@06"
+    }
+   ]
+  },
+  {
+   "id": "ep27",
+   "title": "Counter-trend ideas",
+   "icon": "↩️",
+   "concept": "bias",
+   "src": [
+    "27@02",
+    "27@05",
+    "27@09",
+    "27@12",
+    "27@16",
+    "27@20"
+   ],
+   "goals": [
+    "Frame a Friday counter-trend day",
+    "Buy in a discount after 1:30 PM"
+   ],
+   "cards": [
+    {
+     "h": "You don't need the target",
+     "md": "NQ daily is drawn toward relative equal highs. You look on the lower timeframes for a way to join the expansion up there, but you **don't need price to get there** to make money."
+    },
+    {
+     "h": "Manipulation at 9:30",
+     "md": "At 9:30 a manipulation move down takes the **overnight London low**, then price rallies. The NY session makes the low of the day (Judas), rallies into a high around **lunch**, then retraces.\n\nAt **1:30** the algorithm seeks liquidity again. If it's going higher, it first seeks **sell-side in a discount**."
+    },
+    {
+     "h": "Why counter-trend here",
+     "md": "The daily trend has been down a long time. It's Friday: people want to square positions before the weekend, so the algorithm squeezes them. A displacement up is a shift in a day that's likely bullish, counter to the higher timeframe."
+    },
+    {
+     "h": "The 2-minute entry",
+     "md": "The down-close candles before the displacement are the order block. A shift with a gap, price retraces, you go long. Take the first partial at **half the range** once in a premium.",
+     "ex": {
+      "d": "partialsMC"
+     }
+    },
+    {
+     "h": "Highest probability",
+     "md": "If you want the highest probability, trade **with** the early session move. Counter-trend ideas suit contrarian personalities. And don't trade from your phone."
+    }
+   ],
+   "rules": [
+    "Counter-trend: target nearby liquidity, take partials in premium",
+    "Friday: watch for position squaring"
+   ],
+   "mistakes": [
+    "Fighting the early session move as a beginner"
+   ],
+   "drills": [
+    {
+     "d": "partialsMC",
+     "w": 2
+    },
+    {
+     "d": "journalTemplate",
+     "w": 1
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did ICT expect a counter-trend rally on the Friday in Ep 27?",
+     "o": [
+      "Traders square positions before the weekend, so price retraces",
+      "Fridays always reverse the weekly trend",
+      "The news calendar was empty"
+     ],
+     "a": 0,
+     "why": "After a long move down, position squaring before the weekend squeezes shorts.",
+     "src": "27@16"
+    },
+    {
+     "q": "After 1:30 PM on a day expected to go higher, what does the algorithm seek first?",
+     "o": [
+      "Sell-side liquidity in a discount",
+      "The high of the week",
+      "The midnight open"
+     ],
+     "a": 0,
+     "why": "At 1:30 it seeks liquidity: if it is going higher, it first takes sell-side in a discount.",
+     "src": "27@16"
+    }
+   ]
+  },
+  {
+   "id": "ep29",
+   "title": "A 2-minute example and its review (Eps 28–29)",
+   "icon": "🔍",
+   "concept": "smt",
+   "src": [
+    "28@00",
+    "29@03",
+    "29@04",
+    "29@05",
+    "29@07"
+   ],
+   "goals": [
+    "Use SMT to confirm a long",
+    "Take close-proximity entries"
+   ],
+   "cards": [
+    {
+     "h": "Ep 28: study first",
+     "md": "Episode 28 is a short, silent chart study (ES and NQ on the 1-minute). Look at it before Episode 29, where ICT reviews it."
+    },
+    {
+     "h": "A small-range day",
+     "md": "It's the day **before the Fed chair speaks**: expect low volatility and a small range. It can be traded, but it takes experience; as a learner, it's best avoided."
+    },
+    {
+     "h": "No pattern, no short",
+     "md": "Around 9:30 price takes a short-term high and drops, but there's **no gap** above the 50% of the leg. So there's no short, and you were bullish anyway.",
+     "ex": {
+      "d": "premiumFilterMC"
+     }
+    },
+    {
+     "h": "SMT confirms the long",
+     "md": "NQ makes a **lower low** under the 10 AM low, but **ES refuses**. That divergence confirms the bullish bias you already had.",
+     "ex": {
+      "d": "smtMC"
+     }
+    },
+    {
+     "h": "Close-proximity entries",
+     "md": "After a sell-side grab, a displacement up and a shift with a gap, price gave **many chances** to go long. If you miss the exact gap by a little and the target isn't reached yet, entering close to it is fine."
+    }
+   ],
+   "rules": [
+    "SMT only confirms an existing bias",
+    "Close-proximity entries are acceptable"
+   ],
+   "mistakes": [
+    "Shorting a drop with no gap in premium"
+   ],
+   "drills": [
+    {
+     "d": "smtMC",
+     "w": 2
+    },
+    {
+     "d": "premiumFilterMC",
+     "w": 2
+    },
+    {
+     "d": "entryMenuMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did ICT pass on a 9:30 short in Ep 29?",
+     "o": [
+      "The FVG wasn't above 50% of the displacement leg",
+      "It was a Friday",
+      "The spread was too wide"
+     ],
+     "a": 0,
+     "why": "The displacement leg would require the gap to be above 50% — it wasn't.",
+     "src": "29@05"
+    },
+    {
+     "q": "What did ICT say about the day before a Fed chair speech?",
+     "o": [
+      "Usually very low volatility, a small range day",
+      "The most volatile day of the month",
+      "Always bullish"
+     ],
+     "a": 0,
+     "why": "Ahead of the Fed chair it's going to be very quiet, a small range day.",
+     "src": "29@03"
+    },
+    {
+     "q": "You missed the FVG entry by a little and price hasn't reached the target. A close-proximity entry is…",
+     "o": [
+      "Acceptable",
+      "Never allowed",
+      "Only for FX"
+     ],
+     "a": 0,
+     "why": "In Ep 29 he shows getting in close to the FVG without it running away is fine.",
+     "src": "29@07"
+    },
+    {
+     "q": "Bullish SMT looks like…",
+     "o": [
+      "NQ makes a lower low while ES makes a higher low",
+      "Both make lower lows",
+      "Both make higher highs"
+     ],
+     "a": 0,
+     "why": "One index refuses the lower low — real accumulation.",
+     "src": "35@08"
+    }
+   ]
+  },
+  {
+   "id": "ep30",
+   "title": "Fed chair day: the afternoon",
+   "icon": "🎙️",
+   "concept": "session",
+   "src": [
+    "30@01",
+    "30@04",
+    "30@07",
+    "30@10"
+   ],
+   "goals": [
+    "Expect the lunch lows to be swept before a PM rally"
+   ],
+   "cards": [
+    {
+     "h": "The rigged drop",
+     "md": "Ahead of the 2 PM speech, a Judas rally falls one tick short of the morning high. Then price drops below the **lunch lows** (relative equal lows) into an imbalance. Longs who bought the flag break are trapped and morning longs trail their stops under those lows: both get taken out before the real move.",
+     "ex": {
+      "d": "lunchMC"
+     }
+    },
+    {
+     "h": "The rule",
+     "md": "When you expect the afternoon to **continue higher**, the **lunch lows** often get swept first. Bearish mirror: the lunch highs."
+    },
+    {
+     "h": "No model, no trade",
+     "md": "The sell-off had **no qualifying gap**, so the model kept you out of shorting it. The real move up then gave longs off the order block and the gap.",
+     "ex": {
+      "d": "validSetupMC"
+     }
+    },
+    {
+     "h": "The 3 PM push",
+     "md": "Around 3 PM the algorithm spools price toward the liquidity above. On the 15-minute, price fell back into an OTE of the range and rallied to the buy-side."
+    }
+   ],
+   "rules": [
+    "Bullish PM: expect the lunch lows to be swept first"
+   ],
+   "mistakes": [
+    "Shorting a sell-off that left no gap"
+   ],
+   "drills": [
+    {
+     "d": "lunchMC",
+     "w": 3
+    },
+    {
+     "d": "validSetupMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Bullish day, consolidation into lunch. What often happens after lunch?",
+     "o": [
+      "The lunch lows get swept, then price continues higher",
+      "A gap down",
+      "Price stays flat to the close"
+     ],
+     "a": 0,
+     "why": "Afternoon continuation higher usually sees the lunch lows swept first.",
+     "src": "30@01"
+    },
+    {
+     "q": "The afternoon sell-off in Ep 30 left no qualifying gap. What does the model tell you?",
+     "o": [
+      "Stay out of the short; wait for the real move",
+      "Short it anyway",
+      "Go long immediately"
+     ],
+     "a": 0,
+     "why": "With no gap there is no model short; the real move up came after.",
+     "src": "30@07"
+    }
+   ]
+  },
+  {
+   "id": "ep31",
+   "title": "A top-down short toward the prior low",
+   "icon": "🎖️",
+   "concept": "entry",
+   "src": [
+    "31@01",
+    "31@03",
+    "31@05",
+    "31@07"
+   ],
+   "goals": [
+    "Refine a 15-minute idea down to a 2-minute entry"
+   ],
+   "cards": [
+    {
+     "h": "Scout and sniper",
+     "md": "ICT is the **scout**: he points at the liquidity (here, the May 16 low). You're the **sniper**: you find the entry. No trade calls."
+    },
+    {
+     "h": "Not only at the open",
+     "md": "You can use a gap **later in the session** to join a move toward the draw."
+    },
+    {
+     "h": "The entry",
+     "md": "The 15-minute **bearish order block** is hit; the 5-minute gap is overshot a little (volatility). On the 2-minute a swing high forms: once the next candle closes, get short with the stop **just above that swing high**. Less risk.",
+     "ex": {
+      "d": "entryMenuMC"
+     }
+    },
+    {
+     "h": "Lunch plays",
+     "md": "Bearish: look for the **lunch high** to be taken for the next move down, then price runs into a gap. Another play follows: consolidation, stops taken, a run into a gap in OTE."
+    }
+   ],
+   "rules": [
+    "Scout the liquidity first, then snipe the entry",
+    "A fresh swing high after the gap can be the entry"
+   ],
+   "mistakes": [
+    "Waiting for someone else to call the trade"
+   ],
+   "drills": [
+    {
+     "d": "entryMenuMC",
+     "w": 2
+    },
+    {
+     "d": "twoStrategiesMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "In Ep 31, after price trades through the gap and forms a swing high, where is the stop?",
+     "o": [
+      "Just above that swing high",
+      "Below the gap",
+      "At the daily high"
+     ],
+     "a": 0,
+     "why": "He shorts once the candle closes and puts the stop just above the new swing high.",
+     "src": "31@05"
+    },
+    {
+     "q": "In ICT's scout and sniper picture, what is the student's job?",
+     "o": [
+      "Find the entry toward the liquidity he points at",
+      "Wait for his trade calls",
+      "Pick the daily target"
+     ],
+     "a": 0,
+     "why": "He scouts the liquidity; you snipe the entry. No spoon feeding.",
+     "src": "31@03"
+    }
+   ]
+  }
+ ]
+}

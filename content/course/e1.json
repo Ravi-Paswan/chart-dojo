@@ -1,0 +1,676 @@
+{
+ "id": "e1",
+ "title": "Episodes 1–5: Foundations",
+ "sub": "What the model is, the elements of a setup, the shift and displacement",
+ "color": "#d9d0ff",
+ "lessons": [
+  {
+   "id": "ep01",
+   "title": "What the mentorship is (and isn't)",
+   "icon": "🧭",
+   "concept": "mindset",
+   "src": [
+    "1@01",
+    "1@03",
+    "1@07",
+    "1@27"
+   ],
+   "goals": [
+    "Know the scope of the 2022 model",
+    "Set a realistic first-year goal"
+   ],
+   "cards": [
+    {
+     "h": "One stripped-down model",
+     "md": "The 2022 mentorship leaves most of the ICT 'candy store' out. You learn **one** framework: where price is likely to go (**liquidity**), **when** to look (time windows) and **one** entry (a **fair value gap** after a market structure shift).\n\nIt's taught on **index futures** (ES, NQ), and the same logic is shown on forex."
+    },
+    {
+     "h": "Yearner, learner, earner",
+     "md": "Wanting results is the *yearner* stage. The *learner* backtests and journals. The *earner* trades on their own, without signals or a teacher's calls. Don't become codependent on the instructor."
+    },
+    {
+     "h": "One good setup a week",
+     "md": "You don't need a trade every day. **One good setup a week** is a realistic target while learning. Consistency matters more than perfection."
+    },
+    {
+     "h": "Demo first",
+     "md": "Start on **paper or demo**. Use TradingView for charts; small accounts use **micro** contracts. Keep charts simple: mark where buy-side and sell-side liquidity sit, do the homework, backtest and journal."
+    }
+   ],
+   "rules": [
+    "Learn on demo first",
+    "Think in one repeatable setup",
+    "Aim for one quality setup a week"
+   ],
+   "mistakes": [
+    "Expecting a setup every session",
+    "Relying on someone else's calls"
+   ],
+   "drills": [],
+   "quiz": [
+    {
+     "q": "What is the core idea the 2022 mentorship teaches?",
+     "o": [
+      "One repeatable model built on liquidity, time and a fair value gap entry",
+      "Dozens of patterns to pick from each day",
+      "Indicator crossovers with ICT names"
+     ],
+     "a": 0,
+     "why": "ICT strips everything down to one model so a beginner can find the same setup again and again.",
+     "src": "1@03"
+    },
+    {
+     "q": "A realistic early target for setups is…",
+     "o": [
+      "About one good setup a week",
+      "Five trades a day",
+      "One trade every session without exception"
+     ],
+     "a": 0,
+     "why": "ICT says a trained trader should find at least one good setup a week — consistency, not volume.",
+     "src": "1@27"
+    },
+    {
+     "q": "Which instruments are the main teaching vehicle?",
+     "o": [
+      "Index futures like ES and NQ",
+      "Only crypto",
+      "Only individual stocks"
+     ],
+     "a": 0,
+     "why": "The mentorship is predominantly index futures, with forex examples showing the same logic.",
+     "src": "2@01"
+    }
+   ]
+  },
+  {
+   "id": "ep02",
+   "title": "Elements to a trade setup",
+   "icon": "🧩",
+   "concept": "model",
+   "src": [
+    "2@13",
+    "2@14",
+    "2@16",
+    "2@17",
+    "2@22",
+    "2@24",
+    "2@26",
+    "2@29",
+    "2@35",
+    "2@45",
+    "2@48"
+   ],
+   "goals": [
+    "Frame the week before you look for a trade",
+    "Read the setup in order: liquidity run, break, gap, entry, target"
+   ],
+   "cards": [
+    {
+     "h": "Start with the week",
+     "md": "Before the week opens, ask one question: is the **weekly candle** more likely to expand **higher or lower**? You're not predicting the close, only which side the range grows.\n\nWhat feeds the answer: **seasonal tendencies**, **interest rates**, **earnings season** and the tone of the **daily chart**."
+    },
+    {
+     "h": "The daily chart does the heavy lifting",
+     "md": "Most of your analysis belongs on the **daily** chart. That's where the **draw on liquidity** usually shows up, and every day's candle gives you **feedback** on the weekly idea: is it expanding the way you expected?"
+    },
+    {
+     "h": "Where the stops sit",
+     "md": "Price is drawn, like a paper clip to a magnet, to one of two things: **liquidity** or an **imbalance**.\n\n- **Buy stops** rest above old highs.\n- **Sell stops** rest below old lows.\n\nRelative equal highs look like resistance to retail traders. Here they're a **pool of buy stops** waiting to be run.",
+     "ex": {
+      "d": "liqZones"
+     }
+    },
+    {
+     "h": "Expect the stop hunt",
+     "md": "Before a **significant move lower**, anticipate a run on **buy stops**: a short-term high taken out first. Before a strong rally, expect a short-term low taken and **sell stops** run.\n\nWhen those buy stops trigger they become market buy orders, the counterparty smart money needs to sell short at a high price."
+    },
+    {
+     "h": "The imbalance",
+     "md": "A single candle moves so fast that the **previous candle's high** and the **next candle's low** don't overlap (in a rally). Price was only delivered on one side: that's inefficient.\n\nICT calls it a **fair value gap**. In a move down, mark **candle 1's low** and **candle 3's high**.",
+     "ex": {
+      "d": "fvgTap",
+      "args": {
+       "dir": "bear"
+      }
+     }
+    },
+    {
+     "h": "Drop to 1, 2 or 3 minutes",
+     "md": "After the run on buy stops, let price form a **short-term low**. When that low **breaks**, look for the gap on the **1, 2 or 3 minute** chart. Those timeframes show index imbalances best.\n\nSell as price trades **back up into the gap**. Don't wait for confirmation: once the next low is taken, you're chasing."
+    },
+    {
+     "h": "Premium and discount",
+     "md": "Put a fib on the range from low to high. The **50%** level splits it:\n\n- Above 50%: **premium** (expensive).\n- Below 50%: **discount** (cheap).\n\nShort from a premium. Once the algorithm is in a sell program and reprices toward a discount, a rush of buyers doesn't stop it; they get squeezed.",
+     "ex": {
+      "d": "pdMC"
+     }
+    },
+    {
+     "h": "The whole sequence",
+     "md": "1. Know which way you expect the **weekly** range to expand.\n2. Wait for a **run on liquidity** the *other* way (bearish week: a run up through an old high).\n3. A **short-term low breaks** on a lower timeframe.\n4. A **fair value gap** forms: that's the trigger.\n5. **Split the range** at 50% and sell in the premium.\n6. Target the **nearest** old low or imbalance. Take the low-hanging fruit."
+    }
+   ],
+   "rules": [
+    "Weekly direction first, then the daily draw",
+    "Bearish: buy stops run → short-term low breaks → FVG → sell into it",
+    "Short in premium, target the nearest opposing liquidity"
+   ],
+   "mistakes": [
+    "Treating relative equal highs as resistance",
+    "Waiting for 'confirmation' after the gap and chasing",
+    "Aiming for the lowest low instead of the nearest target"
+   ],
+   "drills": [
+    {
+     "d": "liqZones",
+     "w": 2
+    },
+    {
+     "d": "sweepTap",
+     "w": 1
+    },
+    {
+     "d": "fvgTap",
+     "args": {
+      "dir": "bear"
+     },
+     "w": 2
+    },
+    {
+     "d": "pdMC",
+     "w": 1
+    },
+    {
+     "d": "checklistOrder",
+     "w": 1
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What are you trying to determine with weekly bias?",
+     "o": [
+      "Whether the weekly candle is likely to expand higher or lower",
+      "The exact weekly close",
+      "The weekly high and low to the tick"
+     ],
+     "a": 0,
+     "why": "You're not predicting the close — just the likely expansion.",
+     "src": "2@13"
+    },
+    {
+     "q": "Price is drawn to one of two things. Which?",
+     "o": [
+      "Liquidity (stops) or an imbalance",
+      "Moving averages or trendlines",
+      "Round numbers or news"
+     ],
+     "a": 0,
+     "why": "ICT: it's drawing to stops (liquidity) or running to an imbalance.",
+     "src": "2@17"
+    },
+    {
+     "q": "Retail traders see relative equal highs as resistance. This model sees them as…",
+     "o": [
+      "A pool of buy stops likely to be run",
+      "A place to buy",
+      "Meaningless"
+     ],
+     "a": 0,
+     "why": "The books say put stops above resistance; those stops are liquidity.",
+     "src": "2@24"
+    },
+    {
+     "q": "Before a significant move lower, what should you anticipate?",
+     "o": [
+      "A stop hunt above a short-term high (buy stops)",
+      "A gap down at the open",
+      "A long consolidation"
+     ],
+     "a": 0,
+     "why": "ICT's note: anytime a significant move lower is expected, anticipate a raid on buy stops first.",
+     "src": "2@22"
+    },
+    {
+     "q": "When buy stops above a high are triggered they become…",
+     "o": [
+      "Market buy orders that smart money can sell into",
+      "Limit sell orders",
+      "Cancelled orders"
+     ],
+     "a": 0,
+     "why": "Triggered buy stops flood the market with buyers at a high price — the counterparty for shorts.",
+     "src": "2@22"
+    },
+    {
+     "q": "Which three candles mark a bearish fair value gap?",
+     "o": [
+      "Candle 1's low down to candle 3's high",
+      "Candle 2's high down to its low",
+      "Candle 1's high down to candle 3's low"
+     ],
+     "a": 0,
+     "why": "In the down move, candle one's low and candle three's high don't overlap; that gap is the FVG you sell into.",
+     "src": "2@29"
+    },
+    {
+     "q": "Price is above the 50% level of the current range. It is in…",
+     "o": [
+      "Premium",
+      "Discount",
+      "Equilibrium"
+     ],
+     "a": 0,
+     "why": "Above 50% is premium — expensive relative to the range.",
+     "src": "2@35"
+    },
+    {
+     "q": "Which target comes first under the model?",
+     "o": [
+      "The nearest opposing liquidity — low-hanging fruit",
+      "The lowest low of the year",
+      "Wherever you feel like"
+     ],
+     "a": 0,
+     "why": "Don't get fancy — take the closest target and let the market go further without you.",
+     "src": "2@48"
+    }
+   ]
+  },
+  {
+   "id": "ep03",
+   "title": "Internal range liquidity and the market structure shift",
+   "icon": "🔀",
+   "concept": "mss",
+   "src": [
+    "3@03",
+    "3@10",
+    "3@19",
+    "3@24",
+    "3@33",
+    "3@38",
+    "3@41",
+    "3@44"
+   ],
+   "goals": [
+    "Tell a real market structure shift from noise",
+    "Use internal range liquidity and the two-gap rule"
+   ],
+   "cards": [
+    {
+     "h": "Shift needs liquidity first",
+     "md": "A break of a short-term high or low only means something if price **first ran liquidity** the other way.\n\nBullish: price trades down into **sell stops** (below an old low, a double bottom, or whatever retail calls support), *then* breaks a short-term high. That's a **market structure shift (MSS)**. A break in the bigger context is a structure *break*; intraday ICT calls it a *shift*.",
+     "ex": {
+      "d": "mssTap"
+     }
+    },
+    {
+     "h": "Anticipate it, don't force it",
+     "md": "When price runs relative equal highs or dives into sell-side, you **anticipate** a shift. You don't need to know yet whether it's a buy.\n\nThe shift candle **doesn't have to close** beyond the short-term swing. Once it closes, watch the next candle: does it leave a **fair value gap**? Enter when a later candle dips back into the gap, and target the buy stops above."
+    },
+    {
+     "h": "What happens in the gap",
+     "md": "When price trades back into the gap, fast algorithms are throwing orders in, but that volume isn't what moves price. The algorithm that **offers** price keeps repricing higher. Limit orders may not fill; market orders get slippage."
+    },
+    {
+     "h": "Order block: a change in delivery",
+     "md": "ICT's definition: an **order block** is a **change in the state of delivery**. The best ones come with a **gap** and **liquidity already taken**. A run of consecutive candles can be one order block; extend it forward in time.",
+     "ex": {
+      "d": "obTap"
+     }
+    },
+    {
+     "h": "Two gaps",
+     "md": "If there are two gaps, let price trade into the **far** one and sacrifice the better entry. If price comes back into the **near** gap, enter there and don't expect the far one to be revisited.",
+     "ex": {
+      "d": "twoFvgMC"
+     }
+    },
+    {
+     "h": "Annotate every study chart",
+     "md": "In the empty space on each chart, write:\n\n- how long from the **shift** to the **gap fill**,\n- how long from **entry to target**,\n- how much **drawdown** you'd have taken.\n\nThose numbers build realistic expectations."
+    }
+   ],
+   "rules": [
+    "A shift counts only after liquidity is taken",
+    "Enter on the retrace into the gap after the shift",
+    "Two gaps: enter on the near one, stop beyond the far one"
+   ],
+   "mistakes": [
+    "Calling every swing break a shift",
+    "Trying to get in before the shift forms"
+   ],
+   "drills": [
+    {
+     "d": "mssTap",
+     "w": 3
+    },
+    {
+     "d": "mssValidMC",
+     "w": 2
+    },
+    {
+     "d": "obTap",
+     "w": 2
+    },
+    {
+     "d": "twoFvgMC",
+     "w": 2
+    },
+    {
+     "d": "irlErlTap",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why is breaking a short-term high significant in a bullish MSS?",
+     "o": [
+      "Only because sell-side liquidity was taken just before",
+      "Because any break is bullish",
+      "Because it shows buying pressure"
+     ],
+     "a": 0,
+     "why": "ICT: the break is significant only on the basis that liquidity was taken out first.",
+     "src": "3@10"
+    },
+    {
+     "q": "Which term does this playlist use for the intraday structural change?",
+     "o": [
+      "Market structure shift (MSS)",
+      "Change of character (CHoCH)",
+      "Wyckoff spring"
+     ],
+     "a": 0,
+     "why": "ICT chose 'shift' for intraday and reserves 'break' for more context; CHoCH isn't used here.",
+     "src": "3@03"
+    },
+    {
+     "q": "ICT's own definition of an order block is…",
+     "o": [
+      "A change in the state of delivery",
+      "The last opposite candle before a move",
+      "A supply/demand zone"
+     ],
+     "a": 0,
+     "why": "He says plainly: it is a change in the state of delivery.",
+     "src": "3@24"
+    },
+    {
+     "q": "Targeting an opposing FVG while short, which edge is the first objective?",
+     "o": [
+      "The near edge (its high)",
+      "The far edge (its low)",
+      "Its middle only"
+     ],
+     "a": 0,
+     "why": "The candle low that marks the high end of the gap was the first objective inside it.",
+     "src": "3@19"
+    },
+    {
+     "q": "London session in New York time is…",
+     "o": [
+      "2:00–5:00 AM",
+      "7:00–10:00 AM",
+      "8:30–11:00 AM"
+     ],
+     "a": 0,
+     "why": "He gives London 2–5 AM NY time and New York 7–10 AM, Asia 7–9 PM.",
+     "src": "3@33"
+    },
+    {
+     "q": "Ep 3 asks you to note how much drawdown a setup would have put on your position. Why?",
+     "o": [
+      "So you know what heat to expect before it reaches target",
+      "So you can avoid every setup with drawdown",
+      "Because drawdown decides the bias"
+     ],
+     "a": 0,
+     "why": "Recording duration, distance and drawdown builds realistic expectations for holding real trades.",
+     "src": "3@38"
+    }
+   ]
+  },
+  {
+   "id": "ep04",
+   "title": "Worked examples: no gap, no trade",
+   "icon": "🧪",
+   "concept": "model",
+   "src": [
+    "4@01",
+    "4@04",
+    "4@05"
+   ],
+   "goals": [
+    "Apply the gap rule strictly",
+    "Log the right numbers for each example"
+   ],
+   "cards": [
+    {
+     "h": "An ES example",
+     "md": "ES on a 2-minute chart. Put a fib on the range: 50% is **equilibrium**. Price runs the highs into a premium.\n\nThe **first** break lower leaves **no fair value gap**, so there's no trade. A later break **does** leave a gap: short into it and target the old low or imbalance below equilibrium."
+    },
+    {
+     "h": "8:30 starts the hunt",
+     "md": "On index futures the search starts at **8:30 AM** New York. Before that, you're marking levels, not trading."
+    },
+    {
+     "h": "Rules are specific",
+     "md": "In the NQ example, relative equal highs get run and price breaks lower, but **without a gap**. It doesn't meet the criteria, so you wait. **No FVG, no trade.**",
+     "ex": {
+      "d": "validSetupMC"
+     }
+    },
+    {
+     "h": "Log it",
+     "md": "For every example you study, write the entry and exit, the time from the shift to the retrace into the gap, the time from entry to target, and the **heat** (drawdown) taken."
+    }
+   ],
+   "rules": [
+    "No FVG, no trade",
+    "Start the hunt at 8:30 AM"
+   ],
+   "mistakes": [
+    "Taking the first break even though it left no gap"
+   ],
+   "drills": [
+    {
+     "d": "validSetupMC",
+     "w": 3
+    },
+    {
+     "d": "journalTemplate",
+     "w": 1
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price ran the highs and broke lower, but no FVG formed. Trade?",
+     "o": [
+      "No — no FVG, no trade",
+      "Yes, at market",
+      "Yes, with double size"
+     ],
+     "a": 0,
+     "why": "Rules are specific: without the gap it doesn't meet the criteria.",
+     "src": "4@01"
+    },
+    {
+     "q": "Which of these does ICT want logged for each backtested example?",
+     "o": [
+      "Time to retrace, time to target and the heat taken",
+      "Only the P&L",
+      "Only the date"
+     ],
+     "a": 0,
+     "why": "In Ep 4 he asks how long it took to reach the FVG and the target, and how much heat you'd weather.",
+     "src": "4@05"
+    }
+   ]
+  },
+  {
+   "id": "ep05",
+   "title": "Intraday order flow and the daily range",
+   "icon": "🐘",
+   "concept": "displacement",
+   "src": [
+    "5@09",
+    "5@10",
+    "5@14",
+    "5@17",
+    "5@18",
+    "5@20",
+    "5@26",
+    "5@27",
+    "5@32",
+    "5@45"
+   ],
+   "goals": [
+    "Find the morning swing to hunt",
+    "Recognise displacement and the 1:30 PM setup"
+   ],
+   "cards": [
+    {
+     "h": "Don't trade lunch",
+     "md": "No new trades from **12:00 to 1:00 PM** New York. Everything in this model runs on **New York local time**."
+    },
+    {
+     "h": "The morning swing",
+     "md": "Before **8:30 AM**, find the most **obvious swing high or low** on the 15-minute chart. Then drop to the **5-minute** for the entry.\n\nWatch for three pushes into the old high (ICT's 'three little Indians'). The third doesn't have to take the high: buy stops are being hit in stages, so liquidity is already being taken. If price just keeps rising steadily without those pushes, expect the high to be run.",
+     "ex": {
+      "d": "threeDrivesTap"
+     }
+    },
+    {
+     "h": "Displacement",
+     "md": "ICT's picture: an **elephant falling into a kiddie pool**. A huge splash. You want a big, energetic candle, not slow, overlapping ones. After displacement, look for the gap.",
+     "ex": {
+      "d": "dispZones"
+     }
+    },
+    {
+     "h": "The afternoon: 1:30 PM",
+     "md": "After **1:30 PM**, mark the first swing high and low of any importance. It's the same as the morning: look for a stop hunt.\n\nBullish: the **lunch lows** (sell stops) get violated, and that stop hunt is enough to start a buy program. The algorithm keeps offering higher prices, regardless of volume. Buy and hold for the close."
+    },
+    {
+     "h": "No sweep? Look for displacement",
+     "md": "If the afternoon never trades below the swing low, look for a **sudden displacement higher** instead, then buy the retrace into its gap."
+    },
+    {
+     "h": "One real move is enough",
+     "md": "Look for the **real** move in the morning and the **real** move in the afternoon. If you caught the morning one, don't trade the afternoon: practise it on demo."
+    }
+   ],
+   "rules": [
+    "No new trades 12–1 PM",
+    "Hunt the obvious swing before 8:30",
+    "Displacement must be energetic",
+    "Morning winner → afternoon on demo"
+   ],
+   "mistakes": [
+    "Treating slow, overlapping candles as displacement",
+    "Giving back a morning win in the afternoon"
+   ],
+   "drills": [
+    {
+     "d": "dispZones",
+     "w": 3
+    },
+    {
+     "d": "threeDrivesTap",
+     "w": 2
+    },
+    {
+     "d": "swingTap",
+     "w": 2,
+     "args": {
+      "type": "H"
+     }
+    },
+    {
+     "d": "sessionMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which clock do the model's time windows use?",
+     "o": [
+      "New York local time",
+      "Your local time",
+      "London time"
+     ],
+     "a": 0,
+     "why": "ICT repeats this constantly: set TradingView to New York or nothing lines up.",
+     "src": "5@09"
+    },
+    {
+     "q": "ICT's analogy for displacement is…",
+     "o": [
+      "An elephant falling into a kiddie pool",
+      "A paint roller",
+      "A bus timetable"
+     ],
+     "a": 0,
+     "why": "The water is obviously displaced — the move should be just as obvious.",
+     "src": "5@18"
+    },
+    {
+     "q": "Price took liquidity, then drifted slowly through a low with small overlapping candles. What do you have?",
+     "o": [
+      "No displacement — no setup yet",
+      "A strong short signal",
+      "A guaranteed reversal"
+     ],
+     "a": 0,
+     "why": "A weak, anemic move isn't displacement; wait for energy.",
+     "src": "5@20"
+    },
+    {
+     "q": "Three successively higher swing highs into an old high. Must the third take the old high?",
+     "o": [
+      "No — liquidity is already being taken in stages",
+      "Yes, always",
+      "Only on Fridays"
+     ],
+     "a": 0,
+     "why": "ICT says you don't need the third high to take out the old high; it's already running liquidity.",
+     "src": "5@17"
+    },
+    {
+     "q": "Which window is 'no trade' for new positions?",
+     "o": [
+      "12:00–13:00 NY (lunch)",
+      "8:30–9:30 NY",
+      "14:00–15:00 NY"
+     ],
+     "a": 0,
+     "why": "Noon to one is a no-trade period — don't trade it, not even demo.",
+     "src": "5@10"
+    },
+    {
+     "q": "When does ICT prefer to start looking for afternoon trades?",
+     "o": [
+      "About 1:30 PM",
+      "12:15 PM",
+      "3:55 PM"
+     ],
+     "a": 0,
+     "why": "He prefers 1:30 after lunch — cleaner, and an algorithmic macro runs then.",
+     "src": "5@32"
+    },
+    {
+     "q": "You hit a strong winner in the morning. ICT's rule for the afternoon?",
+     "o": [
+      "Paper/demo only — don't give it back",
+      "Trade bigger while you're hot",
+      "Trade every window"
+     ],
+     "a": 0,
+     "why": "If you get one in the morning, don't trade the afternoon live; go to demo.",
+     "src": "5@45"
+    }
+   ]
+  }
+ ]
+}

@@ -2,13 +2,14 @@
 
 A structured course on the **ICT 2022 Mentorship** playlist (41 episodes): one stripped-down model, every lesson linked to the timestamp in the source video, and deliberate practice on freshly generated charts.
 
-- **12 units, 69 lessons, 173 quiz questions.** Each lesson runs goals and sources → explanation cards with worked chart examples → rules and common mistakes → a quiz with shuffled options → chart drills.
+- **The course, episode by episode: 6 units, 40 lessons, one per episode** (28 and 29 share one), following the 2022 mentorship study notes in the episodes' order.
+- **A Topics library: 12 topics, 69 lessons** covering the same material by concept, for revising one idea across the whole playlist. 361 quiz questions across both. Each lesson runs goals and sources → explanation cards with worked chart examples → rules and common mistakes → a quiz with shuffled options → chart drills.
 - **Sources everywhere.** Each lesson, quiz explanation and glossary term links to the episode at that minute on YouTube. Videos are never embedded or transcribed.
-- **Every lesson is open.** Take them in any order; each unit ends with an optional test (score 80% to pass).
+- **Every lesson is open.** Take them in any order; each unit and topic ends with an optional test (score 80% to pass).
 - **Spaced repetition.** Every quiz item and drill goes into a Leitner queue (1, 2, 4, 8, 16 days). The daily review pulls due cards first, then weak spots.
 - **Drills on generated charts:** market structure shift, order block series, FVG edges, OTE (62–79%), session windows on a New York time axis, and the full model with the premium/discount filter.
 - **Practice:** setup simulator (long / short / no trade, scored in R), Speed spot, Survival.
-- **Reference:** a cheat sheet built from every lesson's rules, a 66-term glossary, and an episode guide.
+- **Reference:** a cheat sheet built from the topic lessons' rules, a 66-term glossary, and an episode guide.
 - XP, streaks and badges stay, toned down. Progress lives on each device; move it with a copy-paste code (Profile → Move your progress). Progress from the original Chart Dojo is migrated automatically.
 
 Unofficial study tool, not affiliated with ICT. Lesson text is paraphrased. Charts are simulated. Educational only, not financial advice; practise on paper or demo.
@@ -18,7 +19,7 @@ Unofficial study tool, not affiliated with ICT. Lesson text is paraphrased. Char
 
 ## Content
 
-The course lives in `content/units/u00–u11.json` (the source of truth). After editing it:
+The course lives in `content/course/e1–e6.json` (the main course, one lesson per episode) and `content/units/u00–u11.json` (the Topics library). These are the source of truth. After editing them:
 
 ```
 PYTHONUTF8=1 python scripts/build.py      # rebuilds content/curriculum.json + the episode → lesson map

@@ -1139,3 +1139,12 @@ details.drill-group summary { font-weight: 500; letter-spacing: -0.015em; }
 .ep-notes summary .i { color: var(--dot); }
 .ep-notes ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--text); font-size: .95rem; }
 .ep-notes li::marker { color: var(--dot); }
+.track-link { display: flex; align-items: center; gap: 14px; margin: -14px 0 26px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--text); }
+.track-link:hover { border-color: var(--line2); color: var(--ink); }
+.track-link > .i:first-child { width: 22px; height: 22px; color: var(--dot); flex: none; }
+.track-link > .i:last-child { color: var(--faint); flex: none; }
+.track-link b { display: block; color: var(--ink); font-weight: 600; }
+.track-link .muted { display: block; }
+.page-head .eyebrow a { display: inline-flex; align-items: center; gap: 6px; color: inherit; }
+.page-head .eyebrow .i { width: 14px; height: 14px; }
+.g-links .tag { white-space: normal; max-width: 100%; text-align: left; }

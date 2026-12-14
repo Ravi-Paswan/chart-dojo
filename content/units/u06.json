@@ -463,7 +463,7 @@
     },
     {
      "h": "FOMC and NFP",
-     "md": "FOMC (2:00 PM) often goes: initial leg, another leg, a fake-out leg, then the real setup (often around 2:30). NFP Friday can be wild or a dud. **As a learner, don't trade them** — study them. The day *before* a Fed speech is often quiet and small-range.",
+     "md": "FOMC (2:00 PM) often goes: initial leg, another leg, a fake-out leg, then the real setup (often around 2:30). NFP Friday can be wild or a dud. **As a learner, don't trade them** — study them.",
      "ex": {
       "d": "newsDayMC"
      }
@@ -540,17 +540,6 @@
      "a": 0,
      "why": "He repeatedly says don't try to trade them while learning.",
      "src": "37@02"
-    },
-    {
-     "q": "What does ICT expect on the day before the Fed chair speaks?",
-     "o": [
-      "Low volatility and a small range",
-      "The biggest range of the week",
-      "A guaranteed trend day"
-     ],
-     "a": 0,
-     "why": "He calls it a small-range, low-volatility day: tradable with experience, best avoided as a learner.",
-     "src": "29@3"
     }
    ]
   },

@@ -1,0 +1,935 @@
+{
+ "id": "e4",
+ "title": "Episodes 17–23: Forex, order blocks and fractals",
+ "sub": "The model on currencies, order block details, intermarket and FOMC",
+ "color": "#ffe3a6",
+ "lessons": [
+  {
+   "id": "ep17",
+   "title": "Applying the model to forex",
+   "icon": "🇪🇺",
+   "concept": "session",
+   "src": [
+    "17@01",
+    "17@04",
+    "17@05",
+    "17@08",
+    "17@11",
+    "17@12",
+    "17@14",
+    "17@18",
+    "17@20",
+    "17@24"
+   ],
+   "goals": [
+    "Run the model on EUR/USD",
+    "Find a bearish order block by its body"
+   ],
+   "cards": [
+    {
+     "h": "Unfinished business",
+     "md": "EUR/USD daily: buy-side above relative equal highs taken. The recent down-close candles haven't reached the sell-side below yet, so there's **unfinished business**: you stay **bearish**."
+    },
+    {
+     "h": "Institutional levels",
+     "md": "In forex, the big figure (**00**) and the **20, 50, 80** levels are where a lot of business gets done. A body-anchored projection that lands on a big figure and relative equal lows makes a strong target."
+    },
+    {
+     "h": "Time plus price",
+     "md": "A rally above the opening price isn't a reason to sell by itself. Combined with the right **time of day**, it becomes one. Bearish: you want a rally **above the midnight open** into an imbalance: smart money is accumulating shorts up there."
+    },
+    {
+     "h": "Finding the bearish order block",
+     "md": "Use the **body of the last up-close candle** before the displacement down. You know it's an order block because it comes with the **imbalance** and the displacement.\n\nA retrace high that leaves an imbalance in a bearish story is an **intermediate-term high**. It shouldn't be taken out.",
+     "ex": {
+      "d": "obTap"
+     }
+    },
+    {
+     "h": "Kill zones and news",
+     "md": "FX New York kill zone: **7:00–10:00 AM**. Index futures: focus on **8:30–11:00 AM**. A high-impact release at 10 AM injects volatility the algorithm uses to run stops, and can stretch the window to about 11:30.",
+     "ex": {
+      "d": "killzoneMC"
+     }
+    },
+    {
+     "h": "Add some fluff",
+     "md": "Don't aim exactly at the level. In FX, finish **a few pips early** (3–5, or about 10 while you're new) because of the spread.",
+     "ex": {
+      "d": "fluffMC"
+     }
+    }
+   ],
+   "rules": [
+    "Bearish OB = body of the last up-close candle before displacement",
+    "FX NY kill zone 7–10 AM; indices 8:30–11 AM",
+    "Exit a few pips before the level"
+   ],
+   "mistakes": [
+    "Selling every rally above the open regardless of time",
+    "Demanding the exact target price"
+   ],
+   "drills": [
+    {
+     "d": "obTap",
+     "w": 2
+    },
+    {
+     "d": "killzoneMC",
+     "w": 3
+    },
+    {
+     "d": "fluffMC",
+     "w": 2
+    },
+    {
+     "d": "pairPickMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The forex New York killzone is…",
+     "o": [
+      "7:00–10:00 AM NY",
+      "8:30–11:00 AM NY",
+      "2:00–5:00 AM NY"
+     ],
+     "a": 0,
+     "why": "FX NY is 7–10; index futures use 8:30–11.",
+     "src": "17@11"
+    },
+    {
+     "q": "Which FX price levels does ICT call institutional?",
+     "o": [
+      "00, 20, 50 and 80",
+      "13, 27, 61",
+      "Only 00"
+     ],
+     "a": 0,
+     "why": "He calls the zero, 20, 50 and 80 levels institutional price levels.",
+     "src": "17@04"
+    },
+    {
+     "q": "You're short EURUSD expecting 1.0900. Where's a sensible take-profit?",
+     "o": [
+      "Around 1.0905 (a few pips early)",
+      "Exactly 1.0900",
+      "1.0890"
+     ],
+     "a": 0,
+     "why": "Fluff exits by 3–5 pips (10 if new) to allow for spread.",
+     "src": "17@21"
+    },
+    {
+     "q": "How does Ep 17 find the bearish order block?",
+     "o": [
+      "The body of the last up-close candle before a displacement down that leaves an imbalance",
+      "The highest wick of the day",
+      "Any green candle near resistance"
+     ],
+     "a": 0,
+     "why": "The last up-close candle (its body) before the displacement, valid because of the imbalance.",
+     "src": "17@11"
+    }
+   ]
+  },
+  {
+   "id": "ep18",
+   "title": "Chart layout and the order block, again",
+   "icon": "🗂️",
+   "concept": "ob",
+   "src": [
+    "18@01",
+    "18@15",
+    "18@19",
+    "18@24",
+    "18@31",
+    "18@34",
+    "18@36",
+    "18@38",
+    "18@42",
+    "18@44",
+    "18@47",
+    "18@48"
+   ],
+   "goals": [
+    "Set up the daily, hourly and 15-minute workflow",
+    "Know what makes an order block valid"
+   ],
+   "cards": [
+    {
+     "h": "Three charts",
+     "md": "Daily top-left (**bias**), hourly bottom-left, and the **15-minute** as the biggest chart (the bellwether). Link them so your levels carry across. Set the chart to New York time."
+    },
+    {
+     "h": "The intraday target",
+     "md": "After five down days, expect a retrace into the daily gap: price only has to **trade into** it. The intraday target is the **previous day's low**, not the big daily draw.\n\nMark the **last three days'** highs and lows: there's a lot of liquidity there and a steady supply of setups. The low of the candle that **creates the gap** is often the most likely intraday target.",
+     "ex": {
+      "d": "levelMapTap"
+     }
+    },
+    {
+     "h": "Parent and child gaps",
+     "md": "The **15-minute** gap is the parent; 5-minute gaps inside it refine the entry. Once price runs the highs and displaces, it must at least reach the 15-minute gap.",
+     "ex": {
+      "d": "topDownMC"
+     }
+    },
+    {
+     "h": "Valid order block",
+     "md": "All the consecutive up-close candles form the bearish order block, and it's **only valid with an imbalance**. Without the imbalance there's no order block. Price doesn't have to reach the last up-close candle.",
+     "ex": {
+      "d": "obValidMC"
+     }
+    },
+    {
+     "h": "A change of gears",
+     "md": "Once price trades below the order block's open, the algorithm starts delivering sell-side and breaks the swing low. Any rally after that is setting up another leg lower: that high is an **intermediate-term high**, and your stop goes above it."
+    },
+    {
+     "h": "A small gap above yours",
+     "md": "Short from a gap with a **smaller gap above it**? Expect price may trade up into that one, and size your stop for it.",
+     "ex": {
+      "d": "twoFvgMC"
+     }
+    },
+    {
+     "h": "Kill zone = order time",
+     "md": "The kill zone is when you work out and **place** your order; the fill can come later. If it hasn't filled by about **11:30**, cancel it. Don't leave it good-till-cancelled."
+    }
+   ],
+   "rules": [
+    "Mark the last three days of highs and lows",
+    "No imbalance, no order block",
+    "Cancel unfilled kill-zone orders by 11:30"
+   ],
+   "mistakes": [
+    "Treating every up-close cluster as an order block",
+    "Leaving orders open all day"
+   ],
+   "drills": [
+    {
+     "d": "levelMapTap",
+     "w": 3
+    },
+    {
+     "d": "obValidMC",
+     "w": 2
+    },
+    {
+     "d": "twoFvgMC",
+     "w": 2
+    },
+    {
+     "d": "topDownMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which daily references does ICT have you mark (from his BabyPips days)?",
+     "o": [
+      "The last three days' highs and lows (open/high/low/close)",
+      "The 200-day moving average",
+      "Pivot points"
+     ],
+     "a": 0,
+     "why": "Studying the last three days' OHLC gives a fresh supply of liquidity pools.",
+     "src": "18@19"
+    },
+    {
+     "q": "Why not always wait for the deeper gap?",
+     "o": [
+      "You'll often miss the fill; consistency beats occasional perfect entries",
+      "Deeper gaps never fill",
+      "The algorithm ignores deep gaps"
+     ],
+     "a": 0,
+     "why": "He warns over-zealous orders are fleeting; the rule is designed to avoid missing trades.",
+     "src": "18@43"
+    },
+    {
+     "q": "Which gap is the 'parent'?",
+     "o": [
+      "The higher-timeframe gap (e.g., 15m)",
+      "The smallest 1m gap",
+      "Whichever formed first on the clock"
+     ],
+     "a": 0,
+     "why": "Higher-timeframe imbalances are parent to the subordinate lower-timeframe ones.",
+     "src": "18@34"
+    },
+    {
+     "q": "What must be present for an order block to be valid?",
+     "o": [
+      "An imbalance created as price leaves it",
+      "A doji",
+      "An indicator signal"
+     ],
+     "a": 0,
+     "why": "'It has to have an imbalance — without the imbalance there is no order block.'",
+     "src": "18@42"
+    },
+    {
+     "q": "Your limit order from the killzone hasn't filled by 11:30. What does ICT advise?",
+     "o": [
+      "Cancel it — don't leave it good-till-cancelled",
+      "Move it to market",
+      "Double the size"
+     ],
+     "a": 0,
+     "why": "Pull it; you want the entry on the day the setup formed.",
+     "src": "18@48"
+    }
+   ]
+  },
+  {
+   "id": "ep19",
+   "title": "Mean threshold and purge and revert",
+   "icon": "🔖",
+   "concept": "ob",
+   "src": [
+    "19@17",
+    "19@21",
+    "19@25",
+    "19@49",
+    "19@51",
+    "19@60",
+    "19@79",
+    "19@83",
+    "19@88",
+    "19@97",
+    "19@101"
+   ],
+   "goals": [
+    "Use the mean threshold of an order block",
+    "Read a purge and revert day"
+   ],
+   "cards": [
+    {
+     "h": "Don't pick tops and bottoms",
+     "md": "Institutional order flow comes from the **higher-timeframe bias**. There's a lot of opportunity between intermediate-term highs and lows: you don't need the exact top or bottom."
+    },
+    {
+     "h": "The order block is a bookmark",
+     "md": "The algorithm returns to the order block like a **bookmark**. For a bearish one, use the low and the open of the lowest up-close candle and extend them in time: those indecisive up-close candles right before the displacement are where price was delivered on the upside."
+    },
+    {
+     "h": "Mean threshold",
+     "md": "The **mean threshold** is the halfway point of an order block. For a bearish order block the levels, from easiest to hardest: the **low**, the **open**, the **mean threshold**, the **high** (least likely). As a learner, sell at the low-hanging fruit.",
+     "ex": {
+      "d": "meanThresholdTap"
+     }
+    },
+    {
+     "h": "Counter-trend OTE",
+     "md": "The 62–79% retracement is ICT's **optimal trade entry**. Buying a gap low against the higher-timeframe bias to sell at the 62% level works, but it's contrarian: not for beginners.",
+     "ex": {
+      "d": "oteTap"
+     }
+    },
+    {
+     "h": "Purge and revert",
+     "md": "The daily **purges** sell stops below a short-term low, then **reverts** toward the **high of the last three days**, where shorts keep their buy stops.\n\nSmart money bought those sell stops, so now they're net long, and they need willing buyers above: the buy stops at relative equal highs.",
+     "ex": {
+      "d": "purgeRevertMC"
+     }
+    },
+    {
+     "h": "Below both opens",
+     "md": "Bullish: you prefer to buy **below the midnight open**. If price is already above it by 8:30, use the **8:30 open**. Still below **both** after 8:30? You're in a **deep discount**: the drop is a micro Judas swing for the session, inside the bigger one for the day.",
+     "ex": {
+      "d": "openingPriceMC"
+     }
+    }
+   ],
+   "rules": [
+    "Bearish OB levels: low, open, mean threshold, high",
+    "Purge sell stops → revert to the last three days' high",
+    "Below both opens while bullish = deep discount"
+   ],
+   "mistakes": [
+    "Picking tops and bottoms",
+    "Trading contrarian OTEs as a beginner"
+   ],
+   "drills": [
+    {
+     "d": "meanThresholdTap",
+     "w": 3
+    },
+    {
+     "d": "purgeRevertMC",
+     "w": 2
+    },
+    {
+     "d": "openingPriceMC",
+     "w": 2
+    },
+    {
+     "d": "oteTap",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "After a purge of sell-side liquidity, purge-and-revert targets…",
+     "o": [
+      "The high of the last three days",
+      "The low of the week",
+      "The 200-day average"
+     ],
+     "a": 0,
+     "why": "Purge the sell stops, revert back to the high of the last three days.",
+     "src": "19@83"
+    },
+    {
+     "q": "What retracement range does ICT call optimal trade entry?",
+     "o": [
+      "62% to 79%",
+      "38% to 50%",
+      "50% to 61.8%"
+     ],
+     "a": 0,
+     "why": "He states 62 and 79 retracement levels are what he teaches as the OTE range.",
+     "src": "19@49"
+    },
+    {
+     "q": "The mean threshold of an order block is…",
+     "o": [
+      "Its 50% (median)",
+      "Its open",
+      "Its high"
+     ],
+     "a": 0,
+     "why": "Mean threshold is the half point or median of an order block.",
+     "src": "19@79"
+    },
+    {
+     "q": "Bullish bias. At 8:30 price is above the midnight open. Which open matters now?",
+     "o": [
+      "The 8:30 open",
+      "The midnight open",
+      "Neither"
+     ],
+     "a": 0,
+     "why": "If midnight is below where price is trading at 8:30, it's not a factor — use 8:30.",
+     "src": "19@97"
+    },
+    {
+     "q": "Daily chart retraces to ~50% of the swing from its low to its high. A likely expectation?",
+     "o": [
+      "Bullish days ahead, until the draw is reached",
+      "A crash",
+      "Nothing at all"
+     ],
+     "a": 0,
+     "why": "Back to equilibrium/short-term discount → bias likely bullish the next day(s).",
+     "src": "19@79"
+    },
+    {
+     "q": "Why should you use realistic leverage even in a demo account?",
+     "o": [
+      "Oversized paper trades condition you to ignore real risk",
+      "Demo accounts require it",
+      "It makes the account grow faster"
+     ],
+     "a": 0,
+     "why": "Over-leveraged demo trading for clout builds toxic habits; use the lowest realistic size.",
+     "src": "19@121"
+    }
+   ]
+  },
+  {
+   "id": "ep20",
+   "title": "A London session example",
+   "icon": "🌙",
+   "concept": "intermarket",
+   "src": [
+    "20@08",
+    "20@09",
+    "20@14",
+    "20@15"
+   ],
+   "goals": [
+    "Use the dollar to confirm a euro trade",
+    "Size risk in percent"
+   ],
+   "cards": [
+    {
+     "h": "The dollar is the mirror",
+     "md": "The dollar is **inverted** to EUR/USD. When the dollar hits its buying level, EUR/USD is at its selling level. In the example, EUR/USD ran above the **previous week's high** just as the dollar made its low.",
+     "ex": {
+      "d": "riskOnMC"
+     }
+    },
+    {
+     "h": "Displacement means moving away",
+     "md": "A gap only counts after price **moves away** from it. If the candle after the gap opens right at the low and sits there, there's no displacement yet. Wait for the break below the short-term low, then the retrace into the gap inside the kill zone."
+    },
+    {
+     "h": "London kill zone",
+     "md": "**2:00–5:00 AM** New York. On a bullish day the low is often made there (the high on a bearish day).",
+     "ex": {
+      "d": "londonMC"
+     }
+    },
+    {
+     "h": "Risk in percent",
+     "md": "Risk a fixed percentage of the account: **1% at most**, and 0.5% or 0.25% while learning. Think in percent, not dollars.",
+     "ex": {
+      "d": "sizingCalc"
+     }
+    },
+    {
+     "h": "Targets",
+     "md": "First, the **equilibrium** of the swing. Final target: the gap below."
+    }
+   ],
+   "rules": [
+    "Max 1% risk, less while learning",
+    "The gap needs displacement away from it"
+   ],
+   "mistakes": [
+    "Calling a gap valid when price never moved away from it"
+   ],
+   "drills": [
+    {
+     "d": "riskOnMC",
+     "w": 2
+    },
+    {
+     "d": "londonMC",
+     "w": 2
+    },
+    {
+     "d": "sizingCalc",
+     "w": 3
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What risk per trade does ICT recommend while learning?",
+     "o": [
+      "Under 1% — ideally 0.25–0.5%",
+      "3.5%",
+      "10%"
+     ],
+     "a": 0,
+     "why": "1% max, preferably half or a quarter of one percent.",
+     "src": "20@15"
+    },
+    {
+     "q": "Why did ICT not use the first low as the short-term low to break in Ep 20?",
+     "o": [
+      "Price never moved away from it with displacement",
+      "It was too far from the open",
+      "It formed in the Asian session"
+     ],
+     "a": 0,
+     "why": "The next candle opened right at that low: there was no energetic move away from the gap.",
+     "src": "20@09"
+    },
+    {
+     "q": "EUR/USD runs above last week's high just as the dollar hits its buying level. What does that suggest?",
+     "o": [
+      "A selling opportunity on EUR/USD",
+      "A buying opportunity on EUR/USD",
+      "Nothing; they are unrelated"
+     ],
+     "a": 0,
+     "why": "The dollar and EUR/USD move like a seesaw: a dollar buy is a euro sell.",
+     "src": "20@08"
+    }
+   ]
+  },
+  {
+   "id": "ep21",
+   "title": "Risk-off and the heavy market",
+   "icon": "⚖️",
+   "concept": "intermarket",
+   "src": [
+    "21@02",
+    "21@05",
+    "21@13",
+    "21@15",
+    "21@17",
+    "21@19",
+    "21@22",
+    "21@24",
+    "21@29",
+    "21@33"
+   ],
+   "goals": [
+    "Read risk-on and risk-off",
+    "Trade a day that is too heavy to rally"
+   ],
+   "cards": [
+    {
+     "h": "Risk-off",
+     "md": "When money pours into the **dollar**, foreign currencies and nearly every other asset class tend to fall: **risk-off**. As the dollar rose, ES fell.",
+     "ex": {
+      "d": "riskOnMC"
+     }
+    },
+    {
+     "h": "Seasonals",
+     "md": "**May** tends to be a seasonal decline for stock indices. Look for signatures that support downward pressure and a reach for the relative equal lows on the daily."
+    },
+    {
+     "h": "When the Judas never comes",
+     "md": "Bearish, but price **can't rally above the midnight open** or the **8:30 open**? That's **extremely bearish**: the market is too heavy to give you a rally to sell into.\n\nIt happens a lot. Either join with the small gaps already in motion, or miss it. You need **time and price** behind you before moving your stop.",
+     "ex": {
+      "d": "openingPriceMC"
+     }
+    },
+    {
+     "h": "Which open, which session",
+     "md": "- **Midnight open**: frames the daily Power of 3 and the London session (2–5 AM). Bearish: look for a rally above it in London.\n- **8:30 open**: frames the NY session (8:30–11)."
+    },
+    {
+     "h": "London open setup",
+     "md": "The day's only sound entry came in London: a break below a short-term low with **displacement**, a gap and a bearish order block. A spike into the upper imbalance is allowed: enter on the lower gap with a stop that survives it.",
+     "ex": {
+      "d": "twoFvgMC"
+     }
+    },
+    {
+     "h": "The 9:30 whipsaw",
+     "md": "The **9:30** open brings initial volatility: it can clear both sides before the real move. Wait for it to unfold. If you must leave the screen mid-trade, close the position."
+    }
+   ],
+   "rules": [
+    "Dollar up = risk-off",
+    "Bearish but can't rally above either open = extremely heavy",
+    "Need time and price behind you before moving the stop"
+   ],
+   "mistakes": [
+    "Waiting for a Judas rally that never comes",
+    "Buying oversold readings"
+   ],
+   "drills": [
+    {
+     "d": "riskOnMC",
+     "w": 3
+    },
+    {
+     "d": "openingPriceMC",
+     "w": 2
+    },
+    {
+     "d": "twoFvgMC",
+     "w": 2
+    },
+    {
+     "d": "stopPlaceMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The dollar index is rallying strongly. Typical effect?",
+     "o": [
+      "Risk-off: indices and foreign currencies tend to fall",
+      "Risk-on: indices rally",
+      "No effect"
+     ],
+     "a": 0,
+     "why": "Dollar up is risk-off; money pours into the dollar and out of risk assets.",
+     "src": "21@02"
+    },
+    {
+     "q": "Bearish bias, but price never rallies above either opening price. What does that tell you?",
+     "o": [
+      "The market is extremely heavy — don't wait for a Judas rally",
+      "Bias is wrong, go long",
+      "The day will be flat"
+     ],
+     "a": 0,
+     "why": "Can't rally to a short-term premium above key opens → extremely bearish.",
+     "src": "21@17"
+    },
+    {
+     "q": "You're short from a bearish FVG and see a second small FVG just above it. What does the rule say?",
+     "o": [
+      "Enter at the lower gap; your stop must allow a stab into the upper one",
+      "Only enter at the upper gap",
+      "Skip the trade"
+     ],
+     "a": 0,
+     "why": "If there are two, anticipate a run into the second; entry on the first, risk covers the second.",
+     "src": "21@20"
+    },
+    {
+     "q": "You must leave the screen mid-trade. ICT's advice?",
+     "o": [
+      "Close the position completely",
+      "Widen the stop and hope",
+      "Remove the stop"
+     ],
+     "a": 0,
+     "why": "If you're not going to be in front of the charts, simply close the entire position.",
+     "src": "21@22"
+    },
+    {
+     "q": "In June (US daylight time), NY 8:30 AM is what time in India?",
+     "o": [
+      "6:00 PM IST",
+      "7:00 PM IST",
+      "8:00 PM IST"
+     ],
+     "a": 0,
+     "why": "In June New York is on EDT (UTC−4). 08:30 EDT = 12:30 UTC = 18:00 IST, because IST is UTC+5:30.",
+     "src": "21@13"
+    }
+   ]
+  },
+  {
+   "id": "ep22",
+   "title": "Fractals of the model, SMT and fib settings",
+   "icon": "🌀",
+   "concept": "smt",
+   "src": [
+    "22@01",
+    "22@08",
+    "22@09",
+    "22@11",
+    "22@13",
+    "22@17",
+    "22@18",
+    "22@21",
+    "22@29",
+    "22@36",
+    "22@44",
+    "22@48"
+   ],
+   "goals": [
+    "See the model repeat on every timeframe",
+    "Use SMT and the fib settings ICT uses"
+   ],
+   "cards": [
+    {
+     "h": "The model, fractal",
+     "md": "On the 15-minute at the open: did it take a high? Break a low? With **displacement**? Trade back up into the gap? Yes to all, so you sell and ride the run to the relative equal lows. The same sequence repeats on the 5 and 1-minute charts."
+    },
+    {
+     "h": "Premium by liquidity",
+     "md": "Any time price trades **above an old high**, it's in a short-term **premium** (it's going into liquidity). Below an old low: a **discount**. Above the 8:30 open as well? That's Power of 3 at work.\n\nSmart money sells to the buy stops, then offloads shorts into the sell stops below relative equal lows, where retail shorts the break.",
+     "ex": {
+      "d": "pdMC"
+     }
+    },
+    {
+     "h": "Narrative over structure",
+     "md": "Market structure isn't the answer: it frames the idea, but the idea has to fit the **narrative**: why should price go there today, given the climate, the calendar and the volatility on offer?"
+    },
+    {
+     "h": "Valid short checklist",
+     "md": "On the 1-minute: short-term low broken? Displacement? Back up into the gap? Above the opening price? That's enough for a valid short.\n\nAfter **1:30 PM** on a bearish day, expect a retracement higher into an imbalance or relative equal highs: another short."
+    },
+    {
+     "h": "Two gaps, one stop",
+     "md": "Two gaps after a run on buy stops: you can enter the first, but the stop must allow a stab into the higher one. Use the gaps that sit in a **premium** of the displacement range.\n\nRefine the 5-minute order block on the 1-minute and enter near its **50%**.",
+     "ex": {
+      "d": "twoFvgMC"
+     }
+    },
+    {
+     "h": "SMT",
+     "md": "Bearish, and NQ makes a **higher high** while ES doesn't? NQ is running stops and ES is showing real weakness: distribution. Plot the comparison on the **high** for bearish SMT.",
+     "ex": {
+      "d": "smtMC"
+     }
+    },
+    {
+     "h": "Bodies for fibs",
+     "md": "Anchor fibs on the **bodies** (lowest open or close to highest). That's where the bulk of the volume is; the wicks are stop runs.\n\nICT's settings: 0, 0.5, 0.62, 0.705, 0.79, 1, and projections −0.5, −1, −1.5, −2."
+    }
+   ],
+   "rules": [
+    "Above an old high = short-term premium",
+    "Structure frames; narrative decides",
+    "Fibs on bodies in normal conditions"
+   ],
+   "mistakes": [
+    "Selling just because price is in premium",
+    "Trusting structure without a narrative"
+   ],
+   "drills": [
+    {
+     "d": "pdMC",
+     "w": 2
+    },
+    {
+     "d": "smtMC",
+     "w": 2
+    },
+    {
+     "d": "twoFvgMC",
+     "w": 2
+    },
+    {
+     "d": "anchorMC",
+     "w": 2
+    },
+    {
+     "d": "stopPlaceMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price trades into a fair value gap; wicks poke above it but every body closes inside. What does that tell you?",
+     "o": [
+      "The gap is being respected — bodies matter more than wicks",
+      "The gap is invalid because a wick went through",
+      "Nothing — candles are random"
+     ],
+     "a": 0,
+     "why": "ICT repeatedly points to bodies holding inside an imbalance while wicks reach for liquidity — that's permissible price action.",
+     "src": "22@09"
+    },
+    {
+     "q": "Price has just traded above an old high. In ICT terms it is in…",
+     "o": [
+      "A short-term premium",
+      "A deep discount",
+      "Neutral territory"
+     ],
+     "a": 0,
+     "why": "Any time price trades above an old high, that is a short-term premium.",
+     "src": "22@11"
+    },
+    {
+     "q": "Can price stay in premium and keep rising?",
+     "o": [
+      "Yes — like overbought, premium alone isn't a sell signal",
+      "No, it must reverse at once",
+      "Only in forex"
+     ],
+     "a": 0,
+     "why": "He compares it to overbought/oversold indicators — narrative decides.",
+     "src": "22@11"
+    },
+    {
+     "q": "Bearish bias: NQ makes a higher high but ES does not. What does that tell you?",
+     "o": [
+      "NQ is running stops and ES is showing real weakness",
+      "Both are bullish",
+      "ES is about to break out higher"
+     ],
+     "a": 0,
+     "why": "The failure to confirm is the crack in correlation: NQ took buy stops, ES shows distribution.",
+     "src": "22@44"
+    }
+   ]
+  },
+  {
+   "id": "ep23",
+   "title": "FOMC: sweeps, runs and wicks",
+   "icon": "🏁",
+   "concept": "sweep",
+   "src": [
+    "23@01",
+    "23@03",
+    "23@05",
+    "23@06",
+    "23@10",
+    "23@12"
+   ],
+   "goals": [
+    "Tell a sweep from a run",
+    "Know how ICT handles an FOMC afternoon"
+   ],
+   "cards": [
+    {
+     "h": "The FOMC sequence",
+     "md": "Like NFP, the 2 PM statement brings an initial leg, another leg, a **fake-out**, and only then the real setup."
+    },
+    {
+     "h": "Sweep or run",
+     "md": "- **Sweep**: trades just beyond a high or low and comes back into the range.\n- **Run**: goes straight through and doesn't look back.",
+     "ex": {
+      "d": "sweepOrRun"
+     }
+    },
+    {
+     "h": "Wicks on FOMC days",
+     "md": "In normal conditions ICT anchors fibs on **bodies**. On high-volatility events like FOMC he uses the **wick extremes** for the projection.\n\n(Some study notes say bodies here; in the video he uses the wicks.)"
+    },
+    {
+     "h": "Eight setups",
+     "md": "The 'checkered flag' is where the bears' race ends: a gap below the 50% of the range. In this one session there were **eight** possible trades, and each could be someone's unique model. As a beginner: study FOMC and NFP, don't trade them."
+    }
+   ],
+   "rules": [
+    "Sweep returns into the range; run keeps going",
+    "FOMC: wicks for projections; normal days: bodies"
+   ],
+   "mistakes": [
+    "Trading the first FOMC leg",
+    "Calling every poke above a high a run"
+   ],
+   "drills": [
+    {
+     "d": "sweepOrRun",
+     "w": 3
+    },
+    {
+     "d": "newsDayMC",
+     "w": 2
+    },
+    {
+     "d": "anchorMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Price pokes 2 points above Tuesday's high, then drops back into the range. That is a…",
+     "o": [
+      "Sweep",
+      "Run",
+      "Breakout"
+     ],
+     "a": 0,
+     "why": "A sweep goes just above/below and reverses back into the range.",
+     "src": "23@05"
+    },
+    {
+     "q": "Price trades straight through the high and never looks back. That is a…",
+     "o": [
+      "Run",
+      "Sweep",
+      "Failure swing"
+     ],
+     "a": 0,
+     "why": "A run goes right over the level and continues.",
+     "src": "23@05"
+    },
+    {
+     "q": "On an FOMC afternoon he anchors on…",
+     "o": [
+      "The wick extremes",
+      "The bodies",
+      "The opening price only"
+     ],
+     "a": 0,
+     "why": "Because FOMC is more volatile, the extremes of the range are considered.",
+     "src": "23@12"
+    },
+    {
+     "q": "Typical FOMC afternoon sequence?",
+     "o": [
+      "Initial leg, another leg, a fake-out, then the real setup",
+      "One clean move at 2:00 exactly",
+      "No movement"
+     ],
+     "a": 0,
+     "why": "Like NFP: initial leg, another leg, a fake-out leg, then a real setup.",
+     "src": "23@01"
+    }
+   ]
+  }
+ ]
+}

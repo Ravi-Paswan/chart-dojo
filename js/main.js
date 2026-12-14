@@ -5,7 +5,7 @@ import { DRILLS } from './drills.js';
 import { $, esc, icon, leave, toast } from './ui.js';
 import { makeQ, specFromKey } from './specs.js';
 import { applyTheme, themeToggle } from './theme.js';
-import { today, course, lesson, unitTest, review, daily } from './views/learn.js';
+import { today, course, topics, lesson, unitTest, review, daily } from './views/learn.js';
 import { practice, drillRun, conceptRun, sim, speed, survival } from './views/practice.js';
 import { tools } from './views/tools.js';
 import { reference, profile, more } from './views/reference.js';
@@ -53,6 +53,7 @@ function renderStats() {
 const ROUTES = {
   '': () => today(),
   course: (b) => course(b),
+  topics: (b) => topics(b),
   lesson: (b) => lesson(b),
   test: (b) => unitTest(b),
   review: () => review(),

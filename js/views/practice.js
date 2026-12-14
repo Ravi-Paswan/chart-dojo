@@ -2,7 +2,7 @@
 
 import { DRILLS } from '../drills.js';
 import { drawChart } from '../chart.js';
-import { LESSONS, CONCEPTS, lessonById } from '../content.js';
+import { ALL_LESSONS, CONCEPTS, lessonById } from '../content.js';
 import * as P from '../progress.js';
 import { runQuiz } from '../quiz.js';
 import { makeRng } from '../market.js';
@@ -19,7 +19,7 @@ const quizOpts = (o) => ({ makeQ, onAnswer: recordAnswer, gainXp, ...o });
 /** Every built drill type, with the lessons that use it. */
 export function drillCatalog() {
   const map = new Map();
-  for (const l of LESSONS) for (const d of l.drills) {
+  for (const l of ALL_LESSONS) for (const d of l.drills) {
     if (!hasDrill(d.d)) continue;
     if (!map.has(d.d)) map.set(d.d, { id: d.d, concept: l.concept, lessons: [], specs: [] });
     const e = map.get(d.d);
@@ -173,7 +173,7 @@ export function drillRun(id) {
 /** Practise one concept: all its built drills. #/drills/<concept>. */
 export function conceptRun(concept) {
   const pool = drillCatalog().filter((d) => d.concept === concept).flatMap((d) => d.specs);
-  const lessons = LESSONS.filter((l) => l.concept === concept);
+  const lessons = ALL_LESSONS.filter((l) => l.concept === concept);
   const quiz = lessons.flatMap((l) => l.quiz.map((quiz, n) => ({ quiz, lesson: l, n, key: `q:${l.id}:${n}`, w: 0.6 })));
   const all = [...pool, ...quiz];
   if (!all.length) return location.replace('#/practice');
@@ -190,7 +190,7 @@ const SPEED = ['swingTap', 'fvgTap', 'sweepTap', 'eqTap', 'liqZones', 'pdMC', 'o
 function arcadePool(filter) {
   let pool = drillPool(openLessons());
   if (filter) pool = pool.filter((d) => filter.includes(d.d));
-  if (pool.length < 3) pool = drillPool(LESSONS).filter((d) => !filter || filter.includes(d.d)).slice(0, 10);
+  if (pool.length < 3) pool = drillPool(ALL_LESSONS).filter((d) => !filter || filter.includes(d.d)).slice(0, 10);
   return pool;
 }
 

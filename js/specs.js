@@ -2,7 +2,7 @@
 // {d, args, lesson, key}. Keys feed the Leitner review queue: 'q:<lesson>:<n>' and 'd:<lesson>:<drill>'.
 
 import { DRILLS, quizQ } from './drills.js';
-import { LESSONS, lessonById } from './content.js';
+import { LESSONS, ALL_LESSONS, lessonById } from './content.js';
 import { makeRng } from './market.js';
 import * as P from './progress.js';
 import { toast, esc, icon } from './ui.js';
@@ -42,7 +42,7 @@ export const sample = (a, n) => shuffle(a).slice(0, n);
 
 export function openLessons() {
   const s = P.get();
-  const done = LESSONS.filter((l) => s.lessons[l.id]);
+  const done = ALL_LESSONS.filter((l) => s.lessons[l.id]);
   const next = P.nextLesson();
   const list = next ? [...done, next] : done;
   return list.length ? list : [LESSONS[0]];

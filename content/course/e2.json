@@ -1,0 +1,723 @@
+{
+ "id": "e2",
+ "title": "Episodes 6–10: Order flow, bias and Power of 3",
+ "sub": "Smart money narrative, daily bias, forex, Power of 3 and news",
+ "color": "#c3f1dc",
+ "lessons": [
+  {
+   "id": "ep06",
+   "title": "Market efficiency and institutional order flow",
+   "icon": "🎯",
+   "concept": "fvg",
+   "src": [
+    "6@03",
+    "6@07",
+    "6@11",
+    "6@13",
+    "6@15",
+    "6@17",
+    "6@20",
+    "6@22",
+    "6@33",
+    "6@41",
+    "6@45"
+   ],
+   "goals": [
+    "Read the day the way smart money does",
+    "Draw the gap precisely and manage the trade with IRL and ERL"
+   ],
+   "cards": [
+    {
+     "h": "What smart money asks",
+     "md": "Smart money looks at **liquidity** and the **narrative**: is the market bullish or bearish, and will today's range go lower first to sucker traders short and run sell stops, so longs can be bought before a rally into the afternoon or close?\n\nThey use the uninformed, speculative money (and the liquidity it leaves) as their counterparty. **Time** of day matters more than any indicator."
+    },
+    {
+     "h": "The bearish gap, drawn right",
+     "md": "Three candles. In a bearish gap, the top is **candle 1's low** and the bottom is **candle 3's high**.\n\nThe easiest entry is a **limit order just above candle 3's high**. The stop goes above **candle 2's high**, or above **candle 1's high** if you're still learning and want more room. Bullish is the mirror: bottom = candle 1's high, top = candle 3's low.",
+     "ex": {
+      "d": "fvgTap",
+      "args": {
+       "dir": "bear"
+      }
+     }
+    },
+    {
+     "h": "Why gaps get revisited",
+     "md": "In the gap price was offered on one side only. ICT's picture: rolling paint fast in one direction leaves **porous patches**, so you roll back over them. The best bearish gaps form **after a run into buy-side liquidity**."
+    },
+    {
+     "h": "A real bearish shift",
+     "md": "Price runs above an old high, then **displaces** lower with energy, preferably **closing** below the short-term low. A wick poking through isn't convincing. The entry gap lives **inside that displacement leg**."
+    },
+    {
+     "h": "At 8:30: mark the level",
+     "md": "At **8:30 AM** draw a vertical line, look left and mark the **first swing high** you see: that's your buy-side liquidity. When price trades into that area, drop to the 5-minute, then the 1, 2 and 3-minute for the gap.\n\nThe first run at the **9:30** equities open is often **opposite** to the real move."
+    },
+    {
+     "h": "Partials and the final target",
+     "md": "With two contracts: take one off at the **50%** level and the other at the **sell-side** target.\n\n- **Internal range liquidity** (a gap inside the range): partials.\n- **External range liquidity** (stops beyond the range): close the trade.\n\nDon't trail the stop until a significant, **intermediate-term** low is taken.",
+     "ex": {
+      "d": "irlErlTap"
+     }
+    }
+   ],
+   "rules": [
+    "Bearish gap: candle 1 low → candle 3 high; limit just above candle 3",
+    "The gap must be inside the displacement leg after a liquidity run",
+    "Partials at internal range liquidity, exit at external"
+   ],
+   "mistakes": [
+    "Accepting a wick-through as a shift",
+    "Trailing the stop before an intermediate-term low breaks"
+   ],
+   "drills": [
+    {
+     "d": "fvgTap",
+     "w": 2,
+     "args": {
+      "dir": "bear"
+     }
+    },
+    {
+     "d": "fvgTap",
+     "w": 2,
+     "args": {
+      "dir": "bull"
+     }
+    },
+    {
+     "d": "mssTap",
+     "w": 2
+    },
+    {
+     "d": "irlErlTap",
+     "w": 2
+    },
+    {
+     "d": "fvgEdgesMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "For a bearish FVG, the TOP of the gap is…",
+     "o": [
+      "Candle 1's low",
+      "Candle 1's high",
+      "Candle 3's low"
+     ],
+     "a": 0,
+     "why": "Bearish: the upper end is candle one's low, the lower end is candle three's high.",
+     "src": "6@17"
+    },
+    {
+     "q": "For a bullish FVG, the BOTTOM of the gap is…",
+     "o": [
+      "Candle 1's high",
+      "Candle 3's high",
+      "Candle 2's open"
+     ],
+     "a": 0,
+     "why": "Bullish: candle one's high is the low of the gap; candle three's low is the high.",
+     "src": "6@22"
+    },
+    {
+     "q": "ICT's analogy for why gaps get revisited is…",
+     "o": [
+      "A paint roller leaving porous patches",
+      "A rubber band snapping back",
+      "A magnet losing power"
+     ],
+     "a": 0,
+     "why": "Rolling fast one way leaves pockets; you roll back to deposit paint evenly.",
+     "src": "6@13"
+    },
+    {
+     "q": "Where are the 'optimal' bearish FVGs found?",
+     "o": [
+      "After a run into buy-side liquidity",
+      "Anywhere in a downtrend",
+      "At the session open only"
+     ],
+     "a": 0,
+     "why": "He says optimal formations come after a run above an old high (buy-side).",
+     "src": "6@15"
+    },
+    {
+     "q": "A bearish MSS needs price to…",
+     "o": [
+      "Run above an old high, then break the short-term low with energy",
+      "Make one red candle",
+      "Touch a trendline"
+     ],
+     "a": 0,
+     "why": "Run buy stops, then displace below the short-term low.",
+     "src": "6@20"
+    },
+    {
+     "q": "The bearish limit entry in the FVG is typically placed at…",
+     "o": [
+      "Just above candle 3's high (the near edge)",
+      "Candle 1's high",
+      "The day's high"
+     ],
+     "a": 0,
+     "why": "Easiest entry: trading just above candle three's high.",
+     "src": "6@17"
+    },
+    {
+     "q": "The first run at the 9:30 equities open is often…",
+     "o": [
+      "Opposite to the real move of the day",
+      "The real move every time",
+      "Irrelevant"
+     ],
+     "a": 0,
+     "why": "Usually, not always, the first run at 9:30 is opposite to the real move.",
+     "src": "6@33"
+    },
+    {
+     "q": "A sensible way to manage a short using both?",
+     "o": [
+      "Partial at the internal FVG, final at the external sell stops",
+      "Final at the internal FVG, ignore external",
+      "Exit at breakeven always"
+     ],
+     "a": 0,
+     "why": "His Ep 6 trade took a partial at the discount FVG and the rest below the equal lows.",
+     "src": "6@45"
+    }
+   ]
+  },
+  {
+   "id": "ep07",
+   "title": "Daily bias and consolidation hurdles",
+   "icon": "🧱",
+   "concept": "bias",
+   "src": [
+    "7@03",
+    "7@05",
+    "7@07",
+    "7@10",
+    "7@14",
+    "7@21",
+    "7@23",
+    "7@25",
+    "7@29"
+   ],
+   "goals": [
+    "Hold a daily bias until the draw is reached",
+    "Use the sister indices as a tell"
+   ],
+   "cards": [
+    {
+     "h": "Bias after the daily gap fills",
+     "md": "The daily chart breaks lower and trades back up into its gap. Until price reaches the **sell-side** below, you expect lower prices: **bias bearish**. Not every day closes down, but you hunt intraday with that in mind.\n\nGoing **counter-trend**? Dial the leverage back."
+    },
+    {
+     "h": "When bias gets hard",
+     "md": "Once sell-side is taken and price hangs around **equilibrium**, bias becomes very hard to read. Drop to the intraday charts and simply trade the **liquidity pools**: run old highs, run old lows. Be nimble, take precise exits and don't overstay.",
+     "ex": {
+      "d": "standAsideMC"
+     }
+    },
+    {
+     "h": "Risk while learning",
+     "md": "ICT risks more than a learner should. Students should stay **under 1%** per trade, around **0.5% or 0.25%**, and on demo, indifferent to the result."
+    },
+    {
+     "h": "Use the sister index",
+     "md": "ES, NQ and the Dow move in **tandem**. In ICT's example the NQ showed no gap on the 2-minute, but ES showed the shift, so he used ES's timing to go long NQ."
+    },
+    {
+     "h": "A crack in correlation",
+     "md": "At an old low, NQ and ES make new lows but the **Dow refuses**. That crack hints at **accumulation of longs**, but only matters if you were already looking to buy. By itself it means nothing.\n\nThe mirror tips a short: NQ and ES make higher highs, the Dow doesn't.",
+     "ex": {
+      "d": "smtMC"
+     }
+    },
+    {
+     "h": "Turtle soup and macros",
+     "md": "**Turtle soup** is ICT's name for a fake break of an old low (to buy) or an old high (to sell).\n\nA **macro** is something inside the algorithm that enables or prevents the delivery of price at a given time. Algorithms run on **time first, then price**."
+    }
+   ],
+   "rules": [
+    "Hold the daily bias until the draw is reached",
+    "Around equilibrium: trade intraday pools, be nimble",
+    "SMT only confirms an existing idea"
+   ],
+   "mistakes": [
+    "Dropping the bias after one up-close day",
+    "Trading divergence on its own"
+   ],
+   "drills": [
+    {
+     "d": "dailyBiasMC",
+     "w": 3
+    },
+    {
+     "d": "standAsideMC",
+     "w": 2
+    },
+    {
+     "d": "tandemMC",
+     "w": 2
+    },
+    {
+     "d": "smtMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How long do you hold a daily bias?",
+     "o": [
+      "Until the draw on liquidity is reached (or clearly invalidated)",
+      "One day only",
+      "Forever"
+     ],
+     "a": 0,
+     "why": "Until it gets that high or low, you stay with that bias.",
+     "src": "7@07"
+    },
+    {
+     "q": "ES shows MSS + FVG; NQ shows no FVG but is turning at the same time. What did ICT do?",
+     "o": [
+      "Used ES's timing to enter NQ",
+      "Skipped NQ forever",
+      "Shorted NQ"
+     ],
+     "a": 0,
+     "why": "He used the S&P setup as his 'indicator' for the Nasdaq long.",
+     "src": "7@21"
+    },
+    {
+     "q": "Should you trade SMT divergence by itself?",
+     "o": [
+      "No — it confirms an idea you already had",
+      "Yes, it's a complete system",
+      "Only on the 1m"
+     ],
+     "a": 0,
+     "why": "By itself it doesn't mean anything; he blew accounts trading it alone in the '90s.",
+     "src": "7@26"
+    },
+    {
+     "q": "What is 'turtle soup' in ICT's terms?",
+     "o": [
+      "A fake break of an old low (to buy) or old high (to sell)",
+      "A gap fill",
+      "A moving-average bounce"
+     ],
+     "a": 0,
+     "why": "A fake break below an old low and rally, or above an old high and drop.",
+     "src": "7@25"
+    },
+    {
+     "q": "Price has taken the daily sell-side and is hanging around equilibrium. How should you trade?",
+     "o": [
+      "Trade intraday liquidity pools, nimbly, with precise exits",
+      "Hold for a new daily trend",
+      "Add to the original bearish position"
+     ],
+     "a": 0,
+     "why": "Ep 7: around equilibrium bias is hard to read, so trade the runs on old highs and lows and take precise exits.",
+     "src": "7@10"
+    }
+   ]
+  },
+  {
+   "id": "ep08",
+   "title": "Institutional order flow in forex",
+   "icon": "💱",
+   "concept": "targets",
+   "src": [
+    "8@05",
+    "8@08",
+    "8@10",
+    "8@12"
+   ],
+   "goals": [
+    "Apply the same model to a currency pair",
+    "Project a target when there is no old high"
+   ],
+   "cards": [
+    {
+     "h": "Same model, different market",
+     "md": "EUR/JPY daily: relative equal lows swept, two upside shifts, a retrace into the gap, then a draw toward the old high. The draw doesn't have to be hit; enough range from the open is enough."
+    },
+    {
+     "h": "Forex kill zones",
+     "md": "In New York time: **London 2:00–5:00 AM** and **New York 7:00–10:00 AM**. Mark midnight. Work top-down 15 → 5 → 3 → 1 minute inside the leg.",
+     "ex": {
+      "d": "killzoneMC"
+     }
+    },
+    {
+     "h": "How far can it go?",
+     "md": "In an expansion there's no range to trade inside and no old high nearby. Anchor a fib on the **previous swing**, from the low to the high that starts the trend out of consolidation. The target is the **−1 standard deviation**.",
+     "ex": {
+      "d": "projectionMC"
+     }
+    },
+    {
+     "h": "Check the components",
+     "md": "For a cross like EUR/JPY, check the two currencies separately (euro futures vs yen). One strong, one weak gives you the bias."
+    }
+   ],
+   "rules": [
+    "FX kill zones: London 2–5 AM, NY 7–10 AM",
+    "No old level? Project −1 standard deviation from the prior swing"
+   ],
+   "mistakes": [
+    "Looking for an old high when price is in open expansion"
+   ],
+   "drills": [
+    {
+     "d": "projectionMC",
+     "w": 3
+    },
+    {
+     "d": "killzoneMC",
+     "w": 2
+    },
+    {
+     "d": "pairPickMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When are standard-deviation projections most useful?",
+     "o": [
+      "When price is expanding and there's no obvious old high/low to target",
+      "Always, instead of liquidity",
+      "Never"
+     ],
+     "a": 0,
+     "why": "In Ep 8 he used −1 SD when there was no old high nearby.",
+     "src": "8@08"
+    },
+    {
+     "q": "The forex New York killzone is…",
+     "o": [
+      "7:00–10:00 AM NY",
+      "8:30–11:00 AM NY",
+      "2:00–5:00 AM NY"
+     ],
+     "a": 0,
+     "why": "FX NY is 7–10; index futures use 8:30–11.",
+     "src": "17@11"
+    },
+    {
+     "q": "In an expansion with no old high to aim for, Ep 8 targets…",
+     "o": [
+      "The −1 standard deviation of the prior swing",
+      "The 50% of the day",
+      "The nearest round number"
+     ],
+     "a": 0,
+     "why": "Anchor a fib on the swing that starts the trend and use the −1 projection.",
+     "src": "8@08"
+    }
+   ]
+  },
+  {
+   "id": "ep09",
+   "title": "Power of 3 and the New York PM session",
+   "icon": "🔱",
+   "concept": "po3",
+   "src": [
+    "9@02",
+    "9@03",
+    "9@05",
+    "9@07",
+    "9@11",
+    "9@15",
+    "9@18",
+    "9@25"
+   ],
+   "goals": [
+    "Describe a Power of 3 day",
+    "Know when to skip the morning"
+   ],
+   "cards": [
+    {
+     "h": "An indecisive daily close",
+     "md": "Price trades back into a discount but doesn't take the recent swing low, and the daily candle closes **indecisive** under a gap. Even with a low to target below, that can mean a **retracement** up first."
+    },
+    {
+     "h": "Power of 3",
+     "md": "**Accumulation, manipulation, distribution.** On a **bullish** day the open sits near the low, price drops to make the low (the fake move), then rallies and closes near the high. Bearish is the mirror.\n\nLondon and New York both tend to start with a fake run.",
+     "ex": {
+      "d": "amdMC"
+     }
+    },
+    {
+     "h": "Buy near the open",
+     "md": "Bullish: after the open, expect a small move lower. That's the one to hunt. If you miss it, get long as close to the **opening price** as you can. You can use the **8:30** open and mark it horizontally."
+    },
+    {
+     "h": "Finding the order block",
+     "md": "The **consecutive down-close candles** right before a surge that leaves an **imbalance**. It's high probability when your narrative is bullish: mark them and anticipate a return.",
+     "ex": {
+      "d": "obTap"
+     }
+    },
+    {
+     "h": "After a big overnight run",
+     "md": "If London (2–5 AM) already ran a long way, **skip the NY morning**. Wait for the other side of lunch and expect the **lunch lows** or the morning lows to be taken, then go long.\n\nOvernight longs will have stops under those lows: that's the liquidity.",
+     "ex": {
+      "d": "standAsideMC"
+     }
+    },
+    {
+     "h": "Wicks through the gap",
+     "md": "A wick can stab through the gap while the bodies respect it. In volatile conditions that doesn't invalidate it."
+    }
+   ],
+   "rules": [
+    "Bullish Power of 3: open → drop → rally → close high",
+    "Big overnight run → skip the AM, trade after lunch"
+   ],
+   "mistakes": [
+    "Chasing a big overnight move at the NY open"
+   ],
+   "drills": [
+    {
+     "d": "amdMC",
+     "w": 3
+    },
+    {
+     "d": "openingRangeMC",
+     "w": 2
+    },
+    {
+     "d": "standAsideMC",
+     "w": 2
+    },
+    {
+     "d": "fvgFillMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "On a bullish Power-of-3 day, where is the Judas swing?",
+     "o": [
+      "A false move below the opening price",
+      "A rally above the open",
+      "At the close"
+     ],
+     "a": 0,
+     "why": "Bullish: open near the low, false move lower makes the low, then rally.",
+     "src": "9@03"
+    },
+    {
+     "q": "Nasdaq rallied hugely overnight before NY. What does the model suggest for the NY morning?",
+     "o": [
+      "Don't chase; avoid the AM and wait for the afternoon setup",
+      "Buy at the open",
+      "Short immediately"
+     ],
+     "a": 0,
+     "why": "Big overnight run → avoid the New York session, wait until after lunch.",
+     "src": "9@15"
+    },
+    {
+     "q": "A wick pierces the far side of the gap but the body closes inside. The gap is…",
+     "o": [
+      "Still being respected",
+      "Invalidated",
+      "Converted to an order block"
+     ],
+     "a": 0,
+     "why": "He calls this permissible; the bulk of the volume stays inside.",
+     "src": "9@25"
+    },
+    {
+     "q": "How does ICT find an order block in Ep 9?",
+     "o": [
+      "Consecutive down-close candles right before a surge that leaves an imbalance",
+      "Any red candle near a support line",
+      "The largest candle of the day"
+     ],
+     "a": 0,
+     "why": "The down-close candles before a displacement that leaves an imbalance, when the narrative is bullish.",
+     "src": "9@07"
+    }
+   ]
+  },
+  {
+   "id": "ep10",
+   "title": "News, the open and Power of 3",
+   "icon": "📰",
+   "concept": "po3",
+   "src": [
+    "10@01",
+    "10@08",
+    "10@09",
+    "10@14",
+    "10@16",
+    "10@18",
+    "10@29",
+    "10@36",
+    "10@38",
+    "10@40",
+    "10@57"
+   ],
+   "goals": [
+    "Read the daily candle with Power of 3",
+    "Find where setups form around the open"
+   ],
+   "cards": [
+    {
+     "h": "Every rally is a short candidate",
+     "md": "The model on the daily: price rallies, then breaks a short-term low and leaves an imbalance, pointing at the lowest lows. From then on any rally or up-close candle is a potential **short**."
+    },
+    {
+     "h": "Power of 3 on the daily candle",
+     "md": "- **Bearish**: open → rally (manipulation) → sell off → close near the low.\n- **Bullish**: open → drop → rally → close near the high.\n\nThe key to bias: **is today's range more likely to expand higher or lower than the opening price?**",
+     "ex": {
+      "d": "amdMC"
+     }
+    },
+    {
+     "h": "The opening range",
+     "md": "Bearish day: measure from the **open to the high** of the rally and project that distance **below** the open. That band is where the gaps, stop raids and OTEs form, the **close-proximity entries**.\n\n- **Accumulation**: shorts placed at and above the open.\n- **Manipulation**: the sucker rally.\n- **Distribution**: from the low of the day to the close.",
+     "ex": {
+      "d": "openingRangeMC"
+     }
+    },
+    {
+     "h": "Where setups form",
+     "md": "1. Above the opening price.\n2. At or near the opening price.\n3. Inside the projected range below.\n\nOn strong down days the low often forms late, around **3:30 PM**. Learn to submit to the daily range and hold to the close."
+    },
+    {
+     "h": "News at 8:30",
+     "md": "**8:30 AM** is when the news embargo lifts. Price pumping into a **premium** ahead of the report while the bias is bearish suggests the news will be used to sink it.\n\nTop-down from the 5-minute: the **first** gap you find (5 → 4 → 3 → 2 → 1) is the one you use. None on the 1-minute? No trade.",
+     "ex": {
+      "d": "topDownMC"
+     }
+    },
+    {
+     "h": "Breakers and margins",
+     "md": "A **breaker**: a high, a low, then a higher high, then a break lower. Price may trade back up into it; the stop goes just above the breaker candle.\n\nAnd: if the exchange **raises margins**, it's tipping its hand that huge moves are coming.",
+     "ex": {
+      "d": "breakerTap"
+     }
+    }
+   ],
+   "rules": [
+    "Bias = will the range expand above or below the open?",
+    "Shorts form in the band from the open to the Judas high, projected below",
+    "Use the first timeframe that shows a gap"
+   ],
+   "mistakes": [
+    "Chasing after price leaves the opening range",
+    "Searching every timeframe for a better gap"
+   ],
+   "drills": [
+    {
+     "d": "amdMC",
+     "w": 3
+    },
+    {
+     "d": "openingRangeMC",
+     "w": 2
+    },
+    {
+     "d": "topDownMC",
+     "w": 2
+    },
+    {
+     "d": "breakerTap",
+     "w": 2
+    },
+    {
+     "d": "newsDayMC",
+     "w": 2
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The 'key to bias' according to Ep 10 is knowing…",
+     "o": [
+      "Whether the day's range is likely to expand higher or lower than the open",
+      "The exact closing price",
+      "The day's volume"
+     ],
+     "a": 0,
+     "why": "You just need to know if the daily range is more likely to expand higher or lower than the opening price.",
+     "src": "10@18"
+    },
+    {
+     "q": "Bearish day. Open 100, Judas high 104. The opening-range band for short setups extends down to…",
+     "o": [
+      "96",
+      "100",
+      "108"
+     ],
+     "a": 0,
+     "why": "Take the open-to-high range (4) and project it below the open: 100 − 4 = 96.",
+     "src": "10@14"
+    },
+    {
+     "q": "During a sustained bearish delivery, you see one up-close day. What now?",
+     "o": [
+      "Expected occasionally — keep the bearish bias until the draw is hit",
+      "Flip to bullish",
+      "Stop trading for a month"
+     ],
+     "a": 0,
+     "why": "Not every candle is a down-close candle; don't make a big deal of one day.",
+     "src": "10@09"
+    },
+    {
+     "q": "Why is 8:30 AM the crosshair time?",
+     "o": [
+      "The news embargo lifts and the algorithm starts seeking liquidity",
+      "It's when London closes",
+      "It's the futures daily open"
+     ],
+     "a": 0,
+     "why": "News comes out at 8:30; that starts the hunt.",
+     "src": "10@01"
+    },
+    {
+     "q": "You find an FVG on the 4m in the displacement leg. Do you keep searching on 3m/2m/1m?",
+     "o": [
+      "No — stop at the first timeframe that shows one",
+      "Yes, always use the 1m",
+      "Yes, take the smallest gap"
+     ],
+     "a": 0,
+     "why": "First FVG you come to: if found on 4m you don't need to go lower.",
+     "src": "10@38"
+    },
+    {
+     "q": "No FVG on the 5, 4, 3, 2 or 1-minute inside the leg. What now?",
+     "o": [
+      "No trade",
+      "Use the 15m swing high instead",
+      "Enter at market"
+     ],
+     "a": 0,
+     "why": "If you don't have one on the 1-minute chart, you don't have a trade.",
+     "src": "10@38"
+    },
+    {
+     "q": "ICT describes a trader as…",
+     "o": [
+      "A professional manager of losing trades",
+      "Someone who never loses",
+      "A gambler with a system"
+     ],
+     "a": 0,
+     "why": "Every trade opens as a loser; traders manage losses and turn them into winners where possible.",
+     "src": "10@63"
+    }
+   ]
+  }
+ ]
+}

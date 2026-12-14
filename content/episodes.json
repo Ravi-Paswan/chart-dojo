@@ -18,6 +18,7 @@
    "topic": "Introduction: what the mentorship is and isn't",
    "summary": "Stripped-down model for index futures (also FX); demo first; consistency over perfection; one good setup a week; TradingView; independence from the teacher.",
    "lessons": [
+    "ep01",
     "orientation"
    ]
   },
@@ -31,6 +32,7 @@
    "topic": "Elements to a trade setup",
    "summary": "Weekly bias, draw on liquidity (stops or imbalance), stop hunt before big moves, relative equal highs, break of structure on 1–3m, first FVG, premium/discount of the range, nearest target.",
    "lessons": [
+    "ep02",
     "bsl-ssl",
     "equal-highs-lows",
     "futures-basics",
@@ -61,6 +63,7 @@
    "topic": "Internal range liquidity & market structure shift",
    "summary": "Intraday MSS = short-term swing broken only after liquidity is taken; FVG as earliest entry; order block = change in state of delivery; session times; internal range liquidity; the two-FVG rule; homework & journaling.",
    "lessons": [
+    "ep03",
     "equal-highs-lows",
     "index-sessions",
     "irl-erl",
@@ -91,6 +94,7 @@
    "topic": "Worked examples of MSS + FVG",
    "summary": "No FVG = no trade; journal time to retrace, time to target and heat.",
    "lessons": [
+    "ep04",
     "journal",
     "no-setup"
    ]
@@ -105,6 +109,7 @@
    "topic": "Intraday order flow & the daily range",
    "summary": "Futures month codes & rollover, 15m bellwether, AM/lunch/PM split, pre-8:30 swing highs/lows, three drives, displacement, the two patterns, afternoon trend & market-on-close.",
    "lessons": [
+    "ep05",
     "after-wins",
     "displacement",
     "equal-highs-lows",
@@ -134,6 +139,7 @@
    "topic": "Market efficiency paradigm & institutional order flow",
    "summary": "Time first; precise bullish/bearish FVG rules and candle references; displacement must close beyond the short-term swing; no FVG = no trade; stops; internal vs external liquidity targets.",
    "lessons": [
+    "ep06",
     "bsl-ssl",
     "displacement",
     "entries",
@@ -165,6 +171,7 @@
    "topic": "Daily bias & consolidation hurdles",
    "summary": "Daily bias from draw on liquidity; equilibrium consolidation = hard bias; risk 0.25–1% while learning; SMT between ES, NQ and YM; narrative first.",
    "lessons": [
+    "ep07",
     "daily-bias",
     "entries",
     "neutral",
@@ -189,6 +196,7 @@
    "topic": "Applying institutional order flow to forex",
    "summary": "FX killzones (London 2–5, NY 7–10 NY time), draw on liquidity like horseshoes, standard deviation targets, reading crosses via component currencies.",
    "lessons": [
+    "ep08",
     "fx-killzones",
     "fx-pairs",
     "projections"
@@ -207,6 +215,7 @@
    "topic": "Power of 3 & NY PM session opportunities",
    "summary": "AMD/Judas swing, buying below the opening price, order block with imbalance, don't chase big overnight moves — wait for the afternoon.",
    "lessons": [
+    "ep09",
     "fvg-respect",
     "neutral",
     "power-of-3"
@@ -228,6 +237,7 @@
    "topic": "Economic calendar events & the open",
    "summary": "8:30 news embargo; Power of 3 on the daily candle as the key to bias; opening-range projection; midnight open; top-down FVG search 5→1m; breaker; overleverage danger.",
    "lessons": [
+    "ep10",
     "breaker",
     "candles",
     "daily-bias",
@@ -258,6 +268,7 @@
    "topic": "Live trade review & mental hurdles after big wins",
    "summary": "Midnight vs 8:30 opening price; short-, intermediate- and long-term highs; don't rush back in after a big win.",
    "lessons": [
+    "ep11",
     "after-wins",
     "opening-prices",
     "swing-hierarchy",
@@ -279,6 +290,7 @@
    "topic": "Market structure for precision technicians (advanced)",
    "summary": "Parent/child timeframes; rebalanced FVG creates an intermediate-term swing; extreme weakness; order block as a series; institutional order flow; standard deviation targets; neutral days.",
    "lessons": [
+    "ep12",
     "bsl-ssl",
     "candles",
     "neutral",
@@ -306,6 +318,7 @@
    "topic": "Advanced price action theory in action",
    "summary": "Trading-plan readiness; high-probability bullish OB = down-close candle + imbalance + narrative; mean threshold; trailing stops under supporting candles; pyramiding largest-first.",
    "lessons": [
+    "ep13",
     "after-wins",
     "demo-first",
     "ob-levels",
@@ -334,6 +347,7 @@
    "topic": "Live execution",
    "summary": "Limit into FVG after a bullish MSS; half off to fund the trade; stop to breakeven.",
    "lessons": [
+    "ep14",
     "partials",
     "tandem"
    ]
@@ -348,6 +362,7 @@
    "topic": "Live execution on an FOMC day",
    "summary": "Trade early and be done on FOMC days; small overshoot below a swing doesn't negate the FVG.",
    "lessons": [
+    "ep15",
     "fvg-respect",
     "news"
    ],
@@ -366,6 +381,7 @@
    "topic": "Multiple setups inside sessions",
    "summary": "Two opening prices; body-to-body swing projections; 2–3 setups per session; partials; PM buy-side pool on Friday; old high as support; backtesting discipline; your unique model.",
    "lessons": [
+    "ep16",
     "dealing-range",
     "entries",
     "fib-anchoring",
@@ -400,6 +416,7 @@
    "topic": "Applying the model to forex",
    "summary": "Institutional price levels (00/20/50/80), midnight-open Judas, FX NY killzone 7–10, news as volatility injection, fluffing FX targets by 3–10 pips.",
    "lessons": [
+    "ep17",
     "fluff",
     "fx-killzones",
     "fx-pairs"
@@ -421,6 +438,7 @@
    "topic": "Chart layout & top-down workflow",
    "summary": "Daily/1H/15m layout; previous-day highs and lows; parent/child FVGs; order block validity needs an imbalance; killzones are for placing orders; weekly review.",
    "lessons": [
+    "ep18",
     "key-levels",
     "ny-time",
     "order-block",
@@ -445,6 +463,7 @@
    "topic": "Opening prices, purge & revert, contrarian trades",
    "summary": "OB as the algorithm's bookmark; money management does the heavy lifting; OTE 62–79%; leave choppy markets alone; purge-and-revert to the 3-day high; midnight vs 8:30 opening-price rules.",
    "lessons": [
+    "ep19",
     "candles",
     "dealing-range",
     "equal-highs-lows",
@@ -477,6 +496,7 @@
    "topic": "London session example",
    "summary": "London killzone; DXY vs EURUSD inverse relationship; displacement must move away from the FVG; risk ≤1% (0.25–0.5% while learning).",
    "lessons": [
+    "ep20",
     "displacement",
     "dxy",
     "fx-killzones",
@@ -500,6 +520,7 @@
    "topic": "Risk-on/risk-off and heavy markets",
    "summary": "Dollar up = risk-off; midnight open frames London + the daily candle, 8:30 open frames NY; when price can't rally above either open it's extremely heavy.",
    "lessons": [
+    "ep21",
     "dxy",
     "holding",
     "index-sessions",
@@ -529,6 +550,7 @@
    "topic": "Draw on liquidity achieved, SMT, fib settings",
    "summary": "Premium above an old high/discount below an old low; stop rules; pyramiding biggest-first; ES/NQ SMT; fib levels and body anchoring.",
    "lessons": [
+    "ep22",
     "candles",
     "fib-anchoring",
     "fluff",
@@ -559,6 +581,7 @@
    "topic": "Live FOMC session",
    "summary": "FOMC sequence; sweep vs run vocabulary; wick-anchored projections on volatile events; many possible entries — pick yours.",
    "lessons": [
+    "ep23",
     "fib-anchoring",
     "news",
     "sweep-vs-run",
@@ -566,7 +589,7 @@
    ],
    "notes": [
     "A sweep takes just above the level and comes back; a run goes through and doesn't look back.",
-    "On FOMC days, draw fibs from bodies to account for the extra volatility."
+    "On FOMC days, anchor fibs to the wicks to allow for the extra volatility; in normal conditions the bodies are fine. (Some written notes say bodies here; the video says wicks.)"
    ]
   },
   {
@@ -579,6 +602,7 @@
    "topic": "Responsibility; where setups form",
    "summary": "The model that didn't form; trigger = nearest short-term low; the two entry strategies (liquidity run or old FVG).",
    "lessons": [
+    "ep24",
     "demo-first",
     "displacement",
     "mindset",
@@ -602,6 +626,7 @@
    "topic": "Rebalancing the prior day; premium-only entries",
    "summary": "Seasonal May weakness; run buy-side first on a bearish day; only short at/above 50% of the displacement leg; initial stop and when to move it.",
    "lessons": [
+    "ep25",
     "demo-first",
     "initial-stop",
     "key-levels",
@@ -630,6 +655,7 @@
    "topic": "Tape-reading example (counter-bias long)",
    "summary": "After sell-side taken, buy the FVG/OB, target intraday buy-side; pyramid and manage.",
    "lessons": [
+    "ep26",
     "partials",
     "pyramiding"
    ]
@@ -644,6 +670,7 @@
    "topic": "Counter-trend ideas",
    "summary": "Friday retracement; London low taken at 9:30; buy discount FVG after lunch; positive self-talk journaling.",
    "lessons": [
+    "ep27",
     "journal"
    ],
    "notes": [
@@ -663,6 +690,7 @@
    "topic": "Silent presentation (study before Ep 29)",
    "summary": "No narration — a study exercise.",
    "lessons": [
+    "ep29",
     "journal"
    ]
   },
@@ -676,6 +704,7 @@
    "topic": "Review: SMT and close-proximity entries",
    "summary": "Low-volatility day before a Fed speech; SMT; close-proximity entries.",
    "lessons": [
+    "ep29",
     "entries",
     "news",
     "premium-rule",
@@ -698,6 +727,7 @@
    "topic": "Fed chair day, afternoon session",
    "summary": "Lunch lows swept before afternoon continuation; no model short = no short; 3 PM spooling.",
    "lessons": [
+    "ep30",
     "lunch-rules",
     "no-setup"
    ],
@@ -716,6 +746,7 @@
    "topic": "Short toward the prior low",
    "summary": "Scout & sniper; FVG later in the session; partials and limit at the draw.",
    "lessons": [
+    "ep31",
     "entries",
     "two-strategies"
    ],
@@ -735,6 +766,7 @@
    "topic": "Consolidation day and the 3–4 PM setup",
    "summary": "Outside days; consolidation-day profile; 3–4 PM run then return to the middle of the range.",
    "lessons": [
+    "ep32",
     "neutral",
     "pm-session"
    ],
@@ -755,6 +787,7 @@
    "topic": "Week review",
    "summary": "Wait for the key low to break; FVG not old support turned resistance; afternoon spooling.",
    "lessons": [
+    "ep33",
     "fvg-respect",
     "pm-session",
     "premium-rule"
@@ -775,6 +808,7 @@
    "topic": "Sunday opening gap as a dynamic level",
    "summary": "Plot the Sunday gap all week; fib the impulse leg in the direction you trade.",
    "lessons": [
+    "ep34",
     "weekly-rhythm"
    ],
    "notes": [
@@ -792,6 +826,7 @@
    "topic": "SMT at 9:30 after an early run",
    "summary": "OB sensitive levels; SMT around 9:30 after an early run; holiday-weekend caution.",
    "lessons": [
+    "ep35",
     "dealing-range",
     "ob-levels",
     "smt"
@@ -813,6 +848,7 @@
    "topic": "Discount long after sell-side cleared",
    "summary": "Contract roll; deep retracement; finish the week early on NFP weeks.",
    "lessons": [
+    "ep36",
     "holding",
     "weekly-rhythm"
    ],
@@ -832,6 +868,7 @@
    "topic": "Breaker + FVG; NFP-week discipline",
    "summary": "Breaker definition; stop by Wednesday's NY session; journal entries in detail.",
    "lessons": [
+    "ep37",
     "breaker",
     "daily-bias",
     "fluff",
@@ -854,6 +891,7 @@
    "topic": "Changing bias intraday; lunch rules; entry menu",
    "summary": "Signs to change gears; FVGs need not fully fill; lunch consolidation vs retracement; SMT on lows; OTE, turtle soup, FVG and buy-stop entries.",
    "lessons": [
+    "ep38",
     "change-gears",
     "dealing-range",
     "entries",
@@ -883,6 +921,7 @@
    "topic": "Large range day & a simple model for a new trader",
    "summary": "Afternoon rules; bearish breaker; time first; 8:30/9:30/1:30 windows; 5-point objective; one live trade per session.",
    "lessons": [
+    "ep39",
     "after-wins",
     "breaker",
     "equal-highs-lows",
@@ -912,6 +951,7 @@
    "topic": "Daily bias rules, news-driven FX, risk-on/off",
    "summary": "Weekly expansion first; trade only high/medium-impact news days; London close profit-taking 10–11; London makes the day's high/low ~70%; SMT pair selection.",
    "lessons": [
+    "ep40",
     "dealing-range",
     "dxy",
     "fvg-respect",
@@ -943,6 +983,7 @@
    "topic": "Final: risk & stop management",
    "summary": "Flagship FVG+OB+OTE; position sizing; drawdown protocol; 50%/75% stop-management rule.",
    "lessons": [
+    "ep41",
     "change-gears",
     "demo-first",
     "drawdown",

@@ -229,8 +229,10 @@ def main():
     first = (v.stdout.splitlines() or ["(no output)"])[0]
     check("scripts/validate.py passes", v.returncode == 0 and "errors=0" in v.stdout, first + v.stderr[-300:])
     cur = json.load(open(os.path.join(ROOT, "content", "curriculum.json"), encoding="utf-8"))
-    n_lessons = sum(len(u["lessons"]) for u in cur["units"])
-    n_units = len(cur["units"])
+    tracks = cur["units"] + cur["topics"]  # main course (one lesson per episode) + Topics library
+    n_lessons = sum(len(u["lessons"]) for u in tracks)
+    n_units = len(tracks)
+    n_topic_lessons = sum(len(u["lessons"]) for u in cur["topics"])
 
     srv = serve_in_thread(APP_PORT)
     errors = []
@@ -334,6 +336,31 @@ def main():
             check("unit test passed", "passed" in p.inner_text(".result").lower(), p.inner_text(".result")[:80])
             check("unit 1 still open after passing", p.evaluate(f"() => window.dojo.P.lessonUnlocked('{u1['lessons'][0]['id']}')") is True)
 
+            print("4b. Two tracks: episode course and Topics library")
+            p.evaluate("() => { location.hash = '#/course'; }")
+            p.wait_for_selector(".units")
+            check(f"course lists {len(cur['units'])} episode units", p.locator(".unit").count() == len(cur["units"]), p.locator(".unit").count())
+            ep_ids = [l["id"] for u in cur["units"] for l in u["lessons"]]
+            check("course lessons follow the episodes in order", ep_ids == sorted(ep_ids) and all(i.startswith("ep") for i in ep_ids), ep_ids[:5])
+            p.screenshot(path=os.path.join(OUT, "pro-course.png"), full_page=True)
+            p.click("[data-testid=topics-link]")
+            p.wait_for_selector(".units")
+            check("Topics page opens from the course", p.url.endswith("#/topics"), p.url)
+            check(f"Topics lists {len(cur['topics'])} topic units", p.locator(".unit").count() == len(cur["topics"]), p.locator(".unit").count())
+            p.screenshot(path=os.path.join(OUT, "pro-topics.png"), full_page=True)
+            t0 = cur["topics"][0]["lessons"]
+            p.evaluate(f"() => {{ location.hash = '#/lesson/{t0[0]['id']}'; }}")
+            p.wait_for_selector(".lesson-page")
+            check("topic lesson closes back to Topics", p.get_attribute(".f-close", "href") == "#/topics")
+            check("topic lesson labelled as a topic", "topic 00" in p.inner_text(".lesson-page").lower(), p.inner_text(".lesson-page")[:60])
+            page_through_lesson(p)
+            answer_all(p)
+            p.wait_for_selector(".result")
+            p.click("[data-testid=result-continue]")
+            p.wait_for_selector(".lesson-page")
+            check("topic lesson result goes to the next topic lesson", p.url.endswith("#/lesson/" + t0[1]["id"]), p.url)
+            check("topic progress counts on the profile", p.evaluate(f"() => !!window.dojo.P.get().lessons['{t0[0]['id']}']"))
+
             print("5. Daily review pulls due cards first")
             n_due = p.evaluate("() => { const s = window.dojo.P.get(); for (const c of Object.values(s.srs)) c.due = '2000-01-01'; return window.dojo.P.srsDue().length; }")
             p.evaluate("() => { location.hash = '#/'; }")
@@ -351,7 +378,7 @@ def main():
             print("6. Every lesson + unit test renders and completes")
             p.evaluate("() => window.dojo.P.setSetting('unlockAll', true)")
             done = 0
-            routes = [f"#/lesson/{l['id']}" for un in cur["units"] for l in un["lessons"]] + [f"#/test/{un['id']}" for un in cur["units"]]
+            routes = [f"#/lesson/{l['id']}" for un in tracks for l in un["lessons"]] + [f"#/test/{un['id']}" for un in tracks]
             for route in routes:
                 p.evaluate(f"() => {{ location.hash = '{route}'; }}")
                 p.wait_for_timeout(60)
@@ -404,9 +431,9 @@ def main():
             print("8. Reference: cheat sheet, glossary, episodes")
             p.evaluate("() => { location.hash = '#/ref/sheet'; }")
             p.wait_for_selector(".sheet-item")
-            check(f"cheat sheet lists all {n_lessons} lessons' rules", p.locator(".sheet-item").count() == n_lessons)
+            check(f"cheat sheet lists all {n_topic_lessons} topic lessons' rules", p.locator(".sheet-item").count() == n_topic_lessons)
             p.fill("[data-search]", "candle 1")
-            check("cheat sheet search filters", 0 < p.locator(".sheet-item:not([hidden])").count() < n_lessons)
+            check("cheat sheet search filters", 0 < p.locator(".sheet-item:not([hidden])").count() < n_topic_lessons)
             p.evaluate("() => { location.hash = '#/ref/glossary'; }")
             p.wait_for_selector(".g-item")
             n_terms = len(json.load(open(os.path.join(ROOT, "content", "glossary.json"), encoding="utf-8")))
