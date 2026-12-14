@@ -273,7 +273,7 @@ def main():
             print("3. First lesson: goals, sources, cards, rules, quiz, review queue")
             p.screenshot(path=os.path.join(OUT, "pro-home.png"))
             check("continue button", p.locator("[data-testid=continue]").count() == 1)
-            check("only unit 0 is open", p.locator(".unit-mini .um.locked").count() == n_units - 1, p.locator(".unit-mini .um.locked").count())
+            check("every unit is open", p.locator(".unit-mini .um.locked").count() == 0, p.locator(".unit-mini .um.locked").count())
             p.click("[data-testid=continue]")
             p.wait_for_selector(".lesson-page")
             check("intro shows goals", p.locator(".goals li").count() >= 1)
@@ -315,7 +315,7 @@ def main():
             p.wait_for_selector(".lesson-page")
             check("progress persists after reload", p.evaluate("() => window.dojo.P.totalXp()") == st["xp"])
 
-            print("4. Unit gating: finish unit 0, pass its test, unit 1 opens")
+            print("4. Everything is open; finish unit 0 and pass its optional test")
             for l in cur["units"][0]["lessons"][1:]:
                 p.evaluate(f"() => {{ location.hash = '#/lesson/{l['id']}'; }}")
                 p.wait_for_selector(".lesson-page")
@@ -325,14 +325,14 @@ def main():
             p.evaluate("() => { location.hash = '#/'; }")
             p.wait_for_selector(".today-hero")
             u1 = cur["units"][1]
-            check("unit 1 still locked before the test", p.evaluate(f"() => window.dojo.P.lessonUnlocked('{u1['lessons'][0]['id']}')") is False)
+            check("unit 1 is open before the test", p.evaluate(f"() => window.dojo.P.lessonUnlocked('{u1['lessons'][0]['id']}')") is True)
             check("home now points to the unit test", "unit test" in p.inner_text(".today-hero").lower())
             p.click("[data-testid=continue]")
             p.wait_for_selector(".quiz")
             answer_all(p)
             p.wait_for_selector(".result")
             check("unit test passed", "passed" in p.inner_text(".result").lower(), p.inner_text(".result")[:80])
-            check("unit 1 open after passing", p.evaluate(f"() => window.dojo.P.lessonUnlocked('{u1['lessons'][0]['id']}')") is True)
+            check("unit 1 still open after passing", p.evaluate(f"() => window.dojo.P.lessonUnlocked('{u1['lessons'][0]['id']}')") is True)
 
             print("5. Daily review pulls due cards first")
             n_due = p.evaluate("() => { const s = window.dojo.P.get(); for (const c of Object.values(s.srs)) c.due = '2000-01-01'; return window.dojo.P.srsDue().length; }")

@@ -81,7 +81,8 @@
     "10@08",
     "10@14",
     "10@16",
-    "10@17"
+    "10@17",
+    "38@42"
    ],
    "goals": [
     "Read a day as accumulation, manipulation, distribution"
@@ -105,6 +106,10 @@
     {
      "h": "Distribution late in the day",
      "md": "On strong trend days the low (bearish) often forms late, around 3:30–3:45 PM. From that low to the close is distribution — not important to predict."
+    },
+    {
+     "h": "The classic buy day",
+     "md": "Ep 38's shorthand for a bullish day: **open at midnight → trade down to make the low of the day → rally**. Your long comes from an OTE or a fair value gap after that low, ideally while buying the sell stops under a short-term low (with SMT as a bonus)."
     }
    ],
    "rules": [
@@ -158,6 +163,17 @@
      "a": 0,
      "why": "Take the open-to-high range (4) and project it below the open: 100 − 4 = 96.",
      "src": "10@14"
+    },
+    {
+     "q": "In ICT's 'classic buy day', what happens after the midnight open?",
+     "o": [
+      "Price trades down to make the low of the day, then rallies",
+      "Price rallies straight up from the open",
+      "Price consolidates until 3 PM"
+     ],
+     "a": 0,
+     "why": "Ep 38: open at midnight, trade down, create the low of the day, rally; buy the OTE or FVG after the low.",
+     "src": "38@42"
     }
    ]
   },
@@ -293,7 +309,9 @@
     "12@60",
     "12@62",
     "19@60",
-    "19@62"
+    "19@62",
+    "32@1",
+    "32@4"
    ],
    "goals": [
     "Recognise no-trade conditions"
@@ -318,12 +336,17 @@
     {
      "h": "The one-sided test",
      "md": "High probability = you can easily argue the trade in one direction but struggle to argue the opposite. If both sides are equally easy, it's a coin flip — skip it."
+    },
+    {
+     "h": "After an outside day",
+     "md": "An **outside day** makes a higher high *and* a lower low than the day before. Ep 32: a big down-close outside day that falls just short of an old low often leads to a **choppy** next day.\n\nWhen price trades back into the **middle of the range**, the odds move to about **50/50**: it is as likely to go up as down. Trade only what the current dealing range shows, or wait. If you are getting chopped up, wait for 3 PM."
     }
    ],
    "rules": [
     "No clear draw → no trade",
     "Big overnight move → avoid the AM, wait for PM",
-    "Only take ideas you can't easily argue the other way"
+    "Only take ideas you can't easily argue the other way",
+    "Middle of the range = 50/50: trade the current dealing range or wait"
    ],
    "mistakes": [
     "Trading because you have time in front of the charts"
@@ -367,6 +390,17 @@
      "a": 0,
      "why": "If you can easily frame bullish but it's a stretch to frame bearish, that's high probability.",
      "src": "12@61"
+    },
+    {
+     "q": "Price is back in the middle of the range after an outside day. What are the odds of the next move?",
+     "o": [
+      "About 50/50, up or down",
+      "Strongly up",
+      "Strongly down"
+     ],
+     "a": 0,
+     "why": "Ep 32: in the middle of the range it is a 50/50 probability, so you only trade the current dealing range or stand aside.",
+     "src": "32@4"
     }
    ]
   },

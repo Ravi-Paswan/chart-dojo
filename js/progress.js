@@ -174,32 +174,17 @@ export function level(xp = totalXp()) {
 }
 
 // ----------------------------------------------------------------------------------------- unlocking
-// A unit opens when the previous unit's test is passed (≥ 80%). Inside a unit, lessons open in order.
-// The unit test opens when every lesson in the unit is finished.
+// Every unit, lesson and unit test is open from the start (user choice, 2026-12-14). Unit tests are
+// optional checkpoints; passing one still counts toward progress and badges.
 
 export const PASS = 0.8;
 export const testPassed = (unitId, s = state) => (s.tests[unitId]?.score || 0) >= PASS;
-export function unitUnlocked(unitId) {
-  if (state.settings.unlockAll) return true;
-  const k = UNITS.findIndex((u) => u.id === unitId);
-  return k <= 0 || testPassed(UNITS[k - 1].id);
-}
-export function lessonUnlocked(id) {
-  if (state.settings.unlockAll) return true;
-  const l = LESSONS.find((x) => x.id === id);
-  if (!l || !unitUnlocked(l.unit)) return false;
-  const u = UNITS.find((x) => x.id === l.unit);
-  const k = u.lessons.findIndex((x) => x.id === id);
-  return k <= 0 || !!state.lessons[u.lessons[k - 1].id];
-}
-export function testUnlocked(unitId) {
-  if (state.settings.unlockAll) return true;
-  return unitUnlocked(unitId) && UNITS.find((u) => u.id === unitId).lessons.every((l) => state.lessons[l.id]);
-}
+export const unitUnlocked = () => true;
+export const lessonUnlocked = (id) => LESSONS.some((x) => x.id === id);
+export const testUnlocked = (unitId) => UNITS.some((u) => u.id === unitId);
 /** What to do next: the first unfinished open lesson, else an open unit test that isn't passed yet. */
 export function nextStep() {
   for (const u of UNITS) {
-    if (!unitUnlocked(u.id)) break;
     const l = u.lessons.find((x) => !state.lessons[x.id]);
     if (l) return { type: 'lesson', lesson: l, unit: u };
     if (!testPassed(u.id)) return { type: 'test', unit: u };

@@ -313,7 +313,9 @@
     "19@79",
     "35@03",
     "38@23",
-    "16@04"
+    "16@04",
+    "40@31",
+    "40@32"
    ],
    "goals": [
     "Choose the swing points that define the range"
@@ -330,11 +332,16 @@
     {
      "h": "Respect the opening price",
      "md": "When trading the daily range, once price is above the midnight opening price you stop referring to lows below it; use the latest swing low → swing high."
+    },
+    {
+     "h": "Ignore the whipsaw wicks",
+     "md": "Ep 40: after an FOMC-style whipsaw that takes **both** sell-side and buy-side, ignore those long wicks. That was manipulation and it's done. **The real range is the swing that follows.**\n\nAnd a gap that **overlaps equilibrium** is not a premium (or discount) gap. Wait for price to dig into the right half."
     }
    ],
    "rules": [
     "Range = latest swing that started the move",
-    "Daily range at ~50% → expect continuation in trend direction"
+    "Daily range at ~50% → expect continuation in trend direction",
+    "After a two-sided whipsaw, measure the swing that follows"
    ],
    "mistakes": [
     "Anchoring on an old swing that no longer matters"
@@ -367,6 +374,17 @@
      "a": 0,
      "why": "Back to equilibrium/short-term discount → bias likely bullish the next day(s).",
      "src": "19@79"
+    },
+    {
+     "q": "Price whipsaws both sides on a rate announcement, then swings. Which range do you measure?",
+     "o": [
+      "The swing that follows, ignoring the whipsaw wicks",
+      "From the highest wick to the lowest wick",
+      "From the day's open to the current price"
+     ],
+     "a": 0,
+     "why": "Ep 40: the whipsaw is manipulation and already done. Ignore those wicks; the real range is the swing after it.",
+     "src": "40@31"
     }
    ]
   },

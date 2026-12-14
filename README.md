@@ -4,7 +4,7 @@ A structured course on the **ICT 2022 Mentorship** playlist (41 episodes): one s
 
 - **12 units, 69 lessons, 173 quiz questions.** Each lesson runs goals and sources → explanation cards with worked chart examples → rules and common mistakes → a quiz with shuffled options → chart drills.
 - **Sources everywhere.** Each lesson, quiz explanation and glossary term links to the episode at that minute on YouTube. Videos are never embedded or transcribed.
-- **Unit tests gate the course.** Score 80% to open the next unit.
+- **Every lesson is open.** Take them in any order; each unit ends with an optional test (score 80% to pass).
 - **Spaced repetition.** Every quiz item and drill goes into a Leitner queue (1, 2, 4, 8, 16 days). The daily review pulls due cards first, then weak spots.
 - **Drills on generated charts:** market structure shift, order block series, FVG edges, OTE (62–79%), session windows on a New York time axis, and the full model with the premium/discount filter.
 - **Practice:** setup simulator (long / short / no trade, scored in R), Speed spot, Survival.

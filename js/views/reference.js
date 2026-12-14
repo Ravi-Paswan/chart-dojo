@@ -1,6 +1,6 @@
 // Reference (cheat sheet, glossary, episode guide), Profile and the phone "More" hub.
 
-import { UNITS, LESSONS, CONCEPTS, GLOSSARY, EPISODES, lessonById } from '../content.js';
+import { UNITS, LESSONS, CONCEPTS, GLOSSARY, EPISODES, PLAYLIST, lessonById } from '../content.js';
 import { inline } from '../md.js';
 import * as P from '../progress.js';
 import { $, $$, esc, icon, ring, srcChip, setChrome, view, pageHead, toast, plural, DISCLAIMER, fmtR } from '../ui.js';
@@ -20,8 +20,9 @@ export function reference(tab = 'sheet') {
     body = `<div class="search-box">${icon('search')}<input class="search" id="ref-search" type="search" placeholder="Search ${GLOSSARY.length} terms" data-search aria-label="Search the glossary"></div>
       <dl class="glossary">${sorted.map((g) => `<div class="g-item" data-text="${esc((g.term + ' ' + g.def).toLowerCase())}"><dt>${esc(g.term)}</dt><dd><p>${inline(g.def)}</p><div class="g-links">${srcChip(g.src)}${lessonById(g.lesson) ? `<a class="tag" href="#/lesson/${g.lesson}">${esc(lessonById(g.lesson).title)}</a>` : ''}</div></dd></div>`).join('')}</dl>`;
   } else if (tab === 'episodes') {
-    body = `<p class="muted">All ${EPISODES.length} episodes, each with the lessons that cite it. Watch alongside the course; links open YouTube.</p>
+    body = `<p class="muted">All ${EPISODES.length} episodes, each with the lessons that cite it and short study notes. Watch alongside the course; links open YouTube.</p>${PLAYLIST?.notesNote ? `<p class="muted small">${esc(PLAYLIST.notesNote)}</p>` : ''}
       <ol class="episodes">${EPISODES.map((e) => `<li class="ep"><div class="ep-no">${e.ep}</div><div class="ep-body"><div class="ep-topic">${esc(e.topic)}</div><div class="muted small">${esc(e.duration)} · ${esc(e.published)}</div><p>${esc(e.summary)}</p>
+        ${e.notes?.length ? `<details class="ep-notes"><summary>${icon('course')} Study notes <span class="muted">· ${e.notes.length}</span></summary><ul>${e.notes.map((n) => `<li>${inline(n)}</li>`).join('')}</ul></details>` : ''}
         <div class="g-links"><a class="src-chip" href="${esc(e.url)}" target="_blank" rel="noopener">${icon('play')}Watch</a>${(e.lessons || []).map((id) => lessonById(id)).filter(Boolean).map((l) => `<a class="tag" href="#/lesson/${l.id}">${esc(l.title)}</a>`).join('')}</div></div></li>`).join('')}</ol>`;
   } else {
     body = `<div class="search-box">${icon('search')}<input class="search" id="ref-search" type="search" placeholder="Search the rules" data-search aria-label="Search the cheat sheet"></div>
@@ -113,7 +114,6 @@ export function profile() {
         <label class="row" for="set-goal"><span>Daily XP goal</span><select id="set-goal" data-set="goal">${[30, 50, 100, 200].map((g) => `<option value="${g}" ${s.settings.goal === g ? 'selected' : ''}>${g} XP</option>`).join('')}</select></label>
         <label class="row" for="set-sound"><span>Sound effects</span><input id="set-sound" type="checkbox" class="switch" data-set="sound" ${s.settings.sound ? 'checked' : ''}></label>
         <label class="row" for="set-haptics"><span>Vibration</span><input id="set-haptics" type="checkbox" class="switch" data-set="haptics" ${s.settings.haptics ? 'checked' : ''}></label>
-        <label class="row" for="set-unlock"><span>Unlock every unit<small>Skip the unit tests if you know the material</small></span><input id="set-unlock" type="checkbox" class="switch" data-set="unlockAll" ${s.settings.unlockAll ? 'checked' : ''}></label>
         <button class="btn danger small" type="button" data-act="reset">${icon('trash')} Reset all progress</button>
       </section>
       <section class="panel transfer">

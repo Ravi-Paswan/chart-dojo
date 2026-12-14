@@ -4,7 +4,8 @@
   "channel": "The Inner Circle Trader",
   "url": "https://www.youtube.com/playlist?list=PLVgHx4Z63paYiFGQ56PjTF1PGePL3r69s",
   "count": 41,
-  "note": "Episode topics are our descriptive labels; the official titles are '2022 ICT Mentorship Episode N'."
+  "note": "Episode topics are our descriptive labels; the official titles are '2022 ICT Mentorship Episode N'.",
+  "notesNote": "Study notes are paraphrased from a set of community notes on the playlist and checked against the course; they are not ICT's words."
  },
  "episodes": [
   {
@@ -41,6 +42,13 @@
     "stop-hunt",
     "targets",
     "weekly-bias"
+   ],
+   "notes": [
+    "Weekly bias first: seasonals, interest rates, earnings and the daily chart decide which side the weekly candle is likely to expand.",
+    "Most of your analysis belongs on the daily chart; it gives feedback on the weekly idea every 24 hours.",
+    "Buy stops rest above old highs, sell stops below old lows. Before a big move down, expect a run on buy stops first (and the mirror for longs).",
+    "Bearish sequence: buy stops run, a short-term low breaks, a fair value gap forms. Look for it on the 1–3 minute charts.",
+    "Split the leg at 50%: above is premium, below is discount. Aim for the nearest old low or gap; take the low-hanging fruit."
    ]
   },
   {
@@ -63,6 +71,14 @@
     "targets",
     "two-fvgs",
     "two-strategies"
+   ],
+   "notes": [
+    "A structure shift only matters after liquidity is taken: the run must reach sell stops (or buy stops) first.",
+    "Anticipate the shift after a run on relative equal highs or lows; don't force it or get ahead of it.",
+    "The shift candle doesn't have to close beyond the swing. Watch the next candle for a gap and enter when price dips back into it.",
+    "Order block = a change in the state of delivery. The best ones come with a gap and liquidity already taken.",
+    "Two gaps: let price trade to the far one, then enter when it comes back into the near one.",
+    "Annotate each study chart: time from shift to gap fill, time from entry to target and the drawdown you'd have taken."
    ]
   },
   {
@@ -98,6 +114,14 @@
     "pm-session",
     "swings",
     "three-drives"
+   ],
+   "notes": [
+    "Don't trade 12–1 PM (lunch).",
+    "Before 8:30, find the most obvious 15-minute swing high or low, then drop to the 5-minute chart for the entry.",
+    "Three pushes into an old high ('three little indians') build liquidity even if the third doesn't take the high.",
+    "Displacement is the elephant jumping into the paddling pool: a big, energetic candle, not a slow one. Then look for the gap.",
+    "After 1:30 PM, mark the first swing high and low; the same stop-hunt logic as the morning applies.",
+    "If you got the real move in the morning, practise the afternoon on demo instead of trading it."
    ]
   },
   {
@@ -122,6 +146,13 @@
     "stop-hunt",
     "stop-management",
     "targets"
+   ],
+   "notes": [
+    "Smart money asks what the narrative is: bullish or bearish, and will the day drop first to trap shorts and run sell stops?",
+    "A simple entry: a limit order just above candle 3's high in a bearish gap, stop above candle 1 or 2.",
+    "At 8:30, draw a vertical line, look left and mark the first swing high: that's your buy-side liquidity.",
+    "With two contracts: take one off at the 50% level, the other at the sell-side target.",
+    "Partials at internal range liquidity; close the trade at external range liquidity."
    ]
   },
   {
@@ -139,6 +170,13 @@
     "neutral",
     "smt",
     "tandem"
+   ],
+   "notes": [
+    "Once a daily gap is filled and sell-side is still below, the bias is bearish until it's reached. Not every day closes down; you hunt intraday with that in mind.",
+    "Going counter-trend? Dial the leverage back.",
+    "Around equilibrium after the target is hit, bias gets hard: be nimble, trade the runs on old highs and lows and exit precisely.",
+    "Use the sister indices as a tell: when NQ and ES make new lows but the Dow doesn't, that crack in correlation hints at accumulation.",
+    "A macro is something inside the algorithm that enables or prevents price delivery at a given time."
    ]
   },
   {
@@ -154,6 +192,9 @@
     "fx-killzones",
     "fx-pairs",
     "projections"
+   ],
+   "notes": [
+    "When there's no range to trade inside, project the move: anchor a fib on the swing that starts the trend and use the −1 standard deviation as the target."
    ]
   },
   {
@@ -169,6 +210,12 @@
     "fvg-respect",
     "neutral",
     "power-of-3"
+   ],
+   "notes": [
+    "A daily gap with an indecisive close while price is back in a discount can mean a retracement before the target.",
+    "Power of 3: on a bullish day the open sits near the low, price dips to make the low, then rallies and closes near the high.",
+    "Order block: the consecutive down-close candles right before a surge that leaves an imbalance.",
+    "After a big overnight run (2–5 AM), skip the NY morning; wait for after lunch and expect lunch lows or morning lows to be taken."
    ]
   },
   {
@@ -191,6 +238,14 @@
     "parent-fvg",
     "power-of-3",
     "swings"
+   ],
+   "notes": [
+    "Power of 3 on the daily candle: bearish = open, rally (manipulation), sell off, close near the low; bullish is the mirror.",
+    "Opening range: measure from the open to the Judas extreme and project it beyond the open. Setups, stop raids and OTEs form in that band.",
+    "Setups form above the open, at the open, and inside the projected range.",
+    "Price pumping into a premium ahead of 8:30 news can be used to sink it lower on the release.",
+    "Top-down from the 5-minute: the first gap you find is the one you use.",
+    "If the exchange raises margins, it is tipping its hand that big moves are coming."
    ]
   },
   {
@@ -207,6 +262,11 @@
     "opening-prices",
     "swing-hierarchy",
     "weekly-rhythm"
+   ],
+   "notes": [
+    "Swing high: a candle with a lower high on each side.",
+    "A retracement into a gap can lull traders into expecting higher prices while the draw is still the daily level below.",
+    "At 8:30 the Judas swing rallies; you want to short above the open toward the daily draw, entering in the gap."
    ]
   },
   {
@@ -226,6 +286,14 @@
     "order-flow",
     "projections",
     "swing-hierarchy"
+   ],
+   "notes": [
+    "The daily chart carries most of the volume; lower-timeframe swings are subordinate to it.",
+    "Ask whether price wants to go up or down for stops, or up or down to rebalance, rather than just counting higher highs.",
+    "Every swing that forms on a gap rebalance is an intermediate-term high or low, and it should hold if the idea is right.",
+    "If that high isn't even above two short-term highs, the market is showing real weakness.",
+    "Targets: project from the long-term range, or anchor a fib on the swing that starts the decline and use −1.5.",
+    "When bearish, up-close candles act as speed bumps that should keep price below them."
    ]
   },
   {
@@ -246,6 +314,14 @@
     "returns",
     "stop-management",
     "tandem"
+   ],
+   "notes": [
+    "A high-probability bullish order block needs three things: the gap, the down-close candle and a narrative that price wants buy-side above.",
+    "The first move into the 9:30 equities open is often the wrong one (Judas). Don't chase higher right before it.",
+    "Exit into buy-side liquidity, where buy stops turn into willing buyers you can sell to.",
+    "Trail the stop under the down-close candles that keep supporting price; if they break, you were right to bank profits.",
+    "Pyramid with the largest size first (e.g. 3, then 2, then 1).",
+    "Don't day-trade every day. One trade like this can be the whole week."
    ]
   },
   {
@@ -274,6 +350,10 @@
    "lessons": [
     "fvg-respect",
     "news"
+   ],
+   "notes": [
+    "At the open, volatility can overshoot a low and stop you even when you're right; if price comes back into the gap, it's still a buy.",
+    "On FOMC days you can trade the morning, but be done early."
    ]
   },
   {
@@ -300,6 +380,14 @@
     "swings",
     "unique-model",
     "weekly-rhythm"
+   ],
+   "notes": [
+    "A daily close above buy-side with a fresh swing high sets up a bearish Power of 3 the next day.",
+    "Two opening prices: midnight and 8:30.",
+    "Anchor projections on candle bodies; the first and next standard deviations gave the targets, the deeper one just under a daily order block.",
+    "Precision only matters when it lines up with the narrative: liquidity taken, a PD array, a gap filled, then acceleration.",
+    "The morning usually offers 2–3 setups; missed trades are like buses, another one comes.",
+    "The algorithm moves from premium to discount and back, reaching for liquidity and imbalances, on the basis of time then price."
    ]
   },
   {
@@ -315,6 +403,12 @@
     "fluff",
     "fx-killzones",
     "fx-pairs"
+   ],
+   "notes": [
+    "If the daily hasn't reached its sell-side yet, the business is unfinished: stay bearish.",
+    "A rally above the opening price matters more when it lines up with time of day.",
+    "Bearish order block: the body of the last up-close candle before the displacement down.",
+    "For index futures, focus on 8:30–11 AM."
    ]
   },
   {
@@ -332,6 +426,13 @@
     "order-block",
     "parent-fvg",
     "two-fvgs"
+   ],
+   "notes": [
+    "The low of the candle that creates the gap is often the most likely intraday target.",
+    "Previous daily highs and lows hold a lot of liquidity; mark the last three days for a steady supply of setups.",
+    "Higher-timeframe gaps are the parent of lower-timeframe ones.",
+    "An order block is only valid if it comes with an imbalance.",
+    "If a small gap sits above your entry gap, expect price may reach it and size your stop for it."
    ]
   },
   {
@@ -357,6 +458,13 @@
     "pd-arrays",
     "purge-revert",
     "targets"
+   ],
+   "notes": [
+    "Institutional order flow is rooted in the higher-timeframe bias. Don't pick tops and bottoms; trade between intermediate swings.",
+    "Mean threshold: the halfway point of an order block. Easiest target: the candle's low (bearish OB), then the open, the mean threshold, the high.",
+    "Purge and revert: after the daily purges sell stops, price tends to revert toward a recent high where buy stops sit.",
+    "Bullish and still below the midnight open after 8:30? That's a deep discount for longs.",
+    "Buying a gap in the higher-timeframe trend's way to reach the 62% level is a counter-trend idea; not for beginners."
    ]
   },
   {
@@ -375,6 +483,11 @@
     "key-levels",
     "london-tendency",
     "sizing"
+   ],
+   "notes": [
+    "The dollar is inverted to EUR/USD: a buying opportunity on the dollar is a selling one on the euro.",
+    "A gap only counts after price moves away from it with energy.",
+    "Risk at most 1% of the account on a trade."
    ]
   },
   {
@@ -396,6 +509,14 @@
     "ob-levels",
     "opening-prices",
     "two-fvgs"
+   ],
+   "notes": [
+    "Risk-off: money goes into the dollar and almost everything else falls.",
+    "May has a seasonal tendency to be weak for stock indices.",
+    "Bearish and price can't even rally above the midnight or 8:30 open? It's extremely heavy: join with small gaps or stand aside.",
+    "Midnight open frames London and the daily candle; the 8:30 open frames the NY session.",
+    "9:30 brings whipsaw; wait for the real move to unfold.",
+    "Have time and price behind you before you move your stop."
    ]
   },
   {
@@ -419,6 +540,13 @@
     "pyramiding",
     "smt",
     "two-fvgs"
+   ],
+   "notes": [
+    "The model repeats as fractals: took a high, broke a low with displacement, retraced into the gap.",
+    "Any trade above an old high is a short-term premium; below an old low, a discount.",
+    "Market structure frames the idea, but it must agree with the day's narrative: climate, calendar and volatility.",
+    "SMT: when NQ makes a higher high and ES doesn't (while bearish), NQ is running stops and ES is weak.",
+    "Use candle bodies for fibs; wicks are stop runs."
    ]
   },
   {
@@ -435,6 +563,10 @@
     "news",
     "sweep-vs-run",
     "unique-model"
+   ],
+   "notes": [
+    "A sweep takes just above the level and comes back; a run goes through and doesn't look back.",
+    "On FOMC days, draw fibs from bodies to account for the extra volatility."
    ]
   },
   {
@@ -453,6 +585,11 @@
     "model-steps",
     "no-setup",
     "two-strategies"
+   ],
+   "notes": [
+    "No trade trigger until a short-term low breaks with strong displacement.",
+    "Ahead of NFP Friday, Thursday's price can be messy; wait for the highs to be taken and the model to form.",
+    "Checklist: did it trade beneath an old low for sell stops, and did it displace back above? If not, no trade."
    ]
   },
   {
@@ -475,6 +612,12 @@
     "stop-management",
     "unique-model",
     "weekly-rhythm"
+   ],
+   "notes": [
+    "Seasonals: late April into May the indices tend to be weak.",
+    "After smart money sells to buy stops, it must buy back lower, at sell stops: that's the draw.",
+    "Running buy-side first and then hitting the previous low is bearish; taking the low first and then running up is not.",
+    "Initial stop: 1–2 ticks above the high of the candle that creates the gap. Move it only after a larger shift in structure."
    ]
   },
   {
@@ -502,6 +645,12 @@
    "summary": "Friday retracement; London low taken at 9:30; buy discount FVG after lunch; positive self-talk journaling.",
    "lessons": [
     "journal"
+   ],
+   "notes": [
+    "Counter-trend ideas can still use the gap principle.",
+    "9:30 manipulation took the London low, then price rallied; after lunch at 1:30 the algorithm seeks liquidity again.",
+    "Fridays after a long move often squeeze positions into the weekend.",
+    "Take the first partial once price is in a premium of the range."
    ]
   },
   {
@@ -531,6 +680,12 @@
     "news",
     "premium-rule",
     "smt"
+   ],
+   "notes": [
+    "The day before the Fed chair speaks tends to be a small, low-volatility day: best avoided as a learner.",
+    "SMT: NQ made a lower low while ES held a higher low, confirming the bullish bias.",
+    "Price often gives several chances to enter the same gap; close-proximity entries are fine.",
+    "ICT's core content: price cycles through consolidation, expansion, retracement and reversal. Wait for the expansion to show the direction."
    ]
   },
   {
@@ -545,6 +700,10 @@
    "lessons": [
     "lunch-rules",
     "no-setup"
+   ],
+   "notes": [
+    "When an afternoon continuation higher is expected, the lunch lows often get swept first.",
+    "A move with no model in it (no qualifying gap) is often the manipulation before the real move."
    ]
   },
   {
@@ -559,6 +718,11 @@
    "lessons": [
     "entries",
     "two-strategies"
+   ],
+   "notes": [
+    "You don't need the open: a gap later in the session can still get you into the move toward the draw.",
+    "A fresh 3-candle swing high after price trades through the gap can be an entry, with the stop just above it.",
+    "Bearish lunch play: the lunch high gets taken, then price runs into a gap."
    ]
   },
   {
@@ -571,7 +735,14 @@
    "topic": "Consolidation day and the 3–4 PM setup",
    "summary": "Outside days; consolidation-day profile; 3–4 PM run then return to the middle of the range.",
    "lessons": [
+    "neutral",
     "pm-session"
+   ],
+   "notes": [
+    "An outside day that falls short of an old low often leads to a choppy day.",
+    "In the middle of the range the odds are about 50/50.",
+    "Consolidation days: the range holds until 3 PM, then 3–4 PM runs one side and returns toward the middle.",
+    "If you're getting chopped up, wait for 3 PM."
    ]
   },
   {
@@ -584,8 +755,14 @@
    "topic": "Week review",
    "summary": "Wait for the key low to break; FVG not old support turned resistance; afternoon spooling.",
    "lessons": [
+    "fvg-respect",
     "pm-session",
     "premium-rule"
+   ],
+   "notes": [
+    "Wait for a key low to break before engaging; don't jump on every minor break in a choppy market.",
+    "Short the gap after a level breaks, not the old 'support turned resistance'. No gap, no trust.",
+    "When price is in a hurry toward the weekly draw, the entry may only be premium on the 1-minute leg."
    ]
   },
   {
@@ -599,6 +776,10 @@
    "summary": "Plot the Sunday gap all week; fib the impulse leg in the direction you trade.",
    "lessons": [
     "weekly-rhythm"
+   ],
+   "notes": [
+    "Plot Sunday's opening gap across the week: it acts as dynamic support or resistance.",
+    "Anchor the fib on the impulse in the direction you want to trade, not on the leg against it."
    ]
   },
   {
@@ -614,6 +795,12 @@
     "dealing-range",
     "ob-levels",
     "smt"
+   ],
+   "notes": [
+    "Sensitive levels of a daily order block: the low, the open and the mean threshold.",
+    "Use the most recent leg as the dealing range when the move came in stages.",
+    "SMT appears around 8:30, 9:30 and news; only trust it with a bias.",
+    "After a strong run before about 7 AM, expect a deep retracement and look for SMT near 9:30."
    ]
   },
   {
@@ -628,6 +815,11 @@
    "lessons": [
     "holding",
     "weekly-rhythm"
+   ],
+   "notes": [
+    "An hourly drop below equilibrium into a gap is an oversold market without indicators.",
+    "A rush down with no model in it is clearing sell-side; then look for the shift and the gap to go long.",
+    "If 8:30 news didn't take the lows, a deep retracement is likely."
    ]
   },
   {
@@ -645,6 +837,11 @@
     "fluff",
     "journal",
     "weekly-rhythm"
+   ],
+   "notes": [
+    "Stop trading by Wednesday's NY session in NFP weeks; don't trade NFP as a learner.",
+    "From a swing low, stay bullish each day until the next high is taken, then expect a day or two of retracement into a gap.",
+    "The day itself is Power of 3 on a lower timeframe: open, drop into the daily gap, rally, close high."
    ]
   },
   {
@@ -665,8 +862,15 @@
     "lunch-rules",
     "ote",
     "parent-fvg",
+    "power-of-3",
     "sessions-setups",
     "smt"
+   ],
+   "notes": [
+    "Signs to change gears: lows keep being taken with no short setup, then a 15-minute shift higher with a gap.",
+    "If price is retracing (not consolidating) into lunch, the algorithm may work through lunch.",
+    "Classic buy day: open at midnight, trade down to the low of the day, rally; buy the OTE or gap after the low.",
+    "Take partials before buy-side if an imbalance sits just under it; the run could fail."
    ]
   },
   {
@@ -687,7 +891,15 @@
     "pm-session",
     "sessions-setups",
     "starter-model",
-    "stop-hunt"
+    "stop-hunt",
+    "weekly-rhythm"
+   ],
+   "notes": [
+    "Time first: time of day, day of week, week of month, month of year and seasonals.",
+    "Starter model: three windows a day (8:30, 9:30, the afternoon) and the aim of one 5-point win.",
+    "If the morning trade wins, practise the afternoon on paper.",
+    "A breaker: a run on liquidity, then a break back through the short-term swing; valid only with a narrative behind it.",
+    "Bearish days: lunch can clear the stops of morning shorts before the move continues."
    ]
   },
   {
@@ -700,6 +912,7 @@
    "topic": "Daily bias rules, news-driven FX, risk-on/off",
    "summary": "Weekly expansion first; trade only high/medium-impact news days; London close profit-taking 10–11; London makes the day's high/low ~70%; SMT pair selection.",
    "lessons": [
+    "dealing-range",
     "dxy",
     "fvg-respect",
     "fx-killzones",
@@ -711,6 +924,13 @@
     "premium-rule",
     "swings",
     "weekly-bias"
+   ],
+   "notes": [
+    "You don't need a bias every day; work out which way the weekly range is likely to expand and why.",
+    "Ask who is in the crosshairs: who has been making money, and where are their stops?",
+    "Then find the news days and kill zones where that expansion is likely to happen.",
+    "After a two-sided whipsaw, ignore the wicks; the real range is the swing that follows.",
+    "A gap overlapping equilibrium isn't a premium gap; wait for price to dig into the right half."
    ]
   },
   {
@@ -732,6 +952,13 @@
     "returns",
     "sizing",
     "stop-management"
+   ],
+   "notes": [
+    "When a smaller gap sits right above a larger one, expect price to run through it into the larger gap.",
+    "ICT prefers 1:30 PM onward for the afternoon; the price action is cleaner.",
+    "A shift at a key time back into an order block with a gap in OTE is the gold-standard pattern.",
+    "After a loss, risk 0.5% until you've made back half of it; lose again and drop to 0.25%.",
+    "Stop management: when price has covered half the way to target, trim the stop by 25%."
    ]
   }
  ]

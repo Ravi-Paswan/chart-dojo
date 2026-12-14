@@ -444,7 +444,9 @@
     "29@03",
     "40@08",
     "40@25",
-    "15@06"
+    "15@06",
+    "29@3",
+    "10@57"
    ],
    "goals": [
     "Use news to choose days",
@@ -469,11 +471,20 @@
     {
      "h": "Intervention",
      "md": "Rate decisions and similar events can bring 'manual intervention' that removes the day's normal boundaries. That's why event days are high risk."
+    },
+    {
+     "h": "The day before a big speaker",
+     "md": "Ep 29: the day **before** the Fed chair speaks tends to be **low volatility**, a small-range day. It can be traded, but it takes experience; as a learner, it's better to sit it out. The event day itself (data at 8:30 plus a 2 PM speech) is the opposite: volatile and unpredictable."
+    },
+    {
+     "h": "When margins go up",
+     "md": "Ep 10 tip for your notes: when the exchange **raises margins**, it is tipping its hand that **big moves are coming**. Size down, not up."
     }
    ],
    "rules": [
     "Trade around high/medium-impact news for your market",
-    "Don't trade FOMC/NFP while learning"
+    "Don't trade FOMC/NFP while learning",
+    "Day before a big speech: expect a small range"
    ],
    "mistakes": [
     "Ignoring the calendar and getting blindsided",
@@ -529,6 +540,17 @@
      "a": 0,
      "why": "He repeatedly says don't try to trade them while learning.",
      "src": "37@02"
+    },
+    {
+     "q": "What does ICT expect on the day before the Fed chair speaks?",
+     "o": [
+      "Low volatility and a small range",
+      "The biggest range of the week",
+      "A guaranteed trend day"
+     ],
+     "a": 0,
+     "why": "He calls it a small-range, low-volatility day: tradable with experience, best avoided as a learner.",
+     "src": "29@3"
     }
    ]
   },
@@ -544,7 +566,8 @@
     "25@12",
     "16@31",
     "34@09",
-    "11@04"
+    "11@04",
+    "39@32"
    ],
    "goals": [
     "Plan the week",
@@ -569,12 +592,17 @@
      "ex": {
       "d": "sundayGapMC"
      }
+    },
+    {
+     "h": "Time comes first",
+     "md": "In Ep 39 ICT lists the time factors he says the algorithm leans on: **time of day, day of week, week of month, month of year** and **seasonal** influences.\n\nA price level means little until the time is right, and the time means little unless price is at a key PD array. Check the clock and the calendar before the chart."
     }
    ],
    "rules": [
     "Target finishing the week by Wednesday's NY session",
     "Respect seasonals as tendencies",
-    "Plot the Sunday opening gap all week"
+    "Plot the Sunday opening gap all week",
+    "Time first: time of day, day of week, week of month, month of year, season"
    ],
    "mistakes": [
     "Forcing trades Thursday/Friday of NFP week"
@@ -633,6 +661,17 @@
      "a": 0,
      "why": "Late April into May tends to be weak for the S&P, Nasdaq, Dow and Russell.",
      "src": "25@12"
+    },
+    {
+     "q": "Which of these is NOT one of the time factors ICT lists in Ep 39?",
+     "o": [
+      "The trading volume of the previous day",
+      "Day of the week",
+      "Week of the month"
+     ],
+     "a": 0,
+     "why": "He lists time of day, day of week, week of month, month of year and seasonal influences. Volume is not on the list.",
+     "src": "39@32"
     }
    ]
   }

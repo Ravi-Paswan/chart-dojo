@@ -128,7 +128,8 @@
     "22@09",
     "38@05",
     "40@14",
-    "15@03"
+    "15@03",
+    "33@9"
    ],
    "goals": [
     "Know what 'respect' looks like",
@@ -146,6 +147,10 @@
     {
      "h": "Big one-sided candles",
      "md": "A long, one-sided candle (or a gap with missing data) is a strong candidate for a revisit. The longer and more one-sided, the more likely price comes back to offer the other side."
+    },
+    {
+     "h": "Not 'support turned resistance'",
+     "md": "Ep 33: when price breaks an old low and comes back up, ICT does **not** sell because 'old support becomes resistance'. He sells because there is a **fair value gap** at that spot.\n\n**No FVG, no trust** in the level. The levels come from liquidity (where stops sit), not from support and resistance."
     }
    ],
    "rules": [
@@ -153,7 +158,8 @@
     "Judge by bodies, not wicks"
    ],
    "mistakes": [
-    "Waiting for a full fill and missing the move"
+    "Waiting for a full fill and missing the move",
+    "Shorting a broken low just because 'support turned resistance'"
    ],
    "drills": [
     {
@@ -187,6 +193,17 @@
      "a": 0,
      "why": "He calls this permissible; the bulk of the volume stays inside.",
      "src": "9@25"
+    },
+    {
+     "q": "Price broke an old low and rallies back to it. Why would ICT short there?",
+     "o": [
+      "Because a fair value gap sits at that spot",
+      "Because old support always turns into resistance",
+      "Because the RSI is overbought"
+     ],
+     "a": 0,
+     "why": "He says the FVG is the reason. Without the gap he doesn't trust the level as broken support.",
+     "src": "33@9"
     }
    ]
   },

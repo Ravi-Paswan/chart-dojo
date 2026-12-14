@@ -61,7 +61,7 @@ export function today() {
     cta = `<a class="btn primary big" href="#/lesson/${step.lesson.id}" data-testid="continue">${doneN === 0 ? 'Start the course' : 'Continue lesson'} ${icon('arrow')}</a>`;
   } else if (step) {
     title = `${step.unit.title}: unit test`;
-    meta = `Unit ${unitNo(step.unit)} · score 80% to open the next unit`;
+    meta = `Unit ${unitNo(step.unit)} · optional checkpoint, score 80% to pass`;
     cta = `<a class="btn primary big" href="#/test/${step.unit.id}" data-testid="continue">Take the unit test ${icon('arrow')}</a>`;
   }
   // last 7 days of activity
@@ -152,7 +152,7 @@ export function course(focusUnit) {
   const doneN = LESSONS.filter((l) => s.lessons[l.id]).length;
   const current = P.nextStep()?.unit?.id;
   view().innerHTML = `
-    <header class="page-head"><div><h1>Course</h1><p class="lede">The ICT 2022 Mentorship in ${UNITS.length} units: ${LESSONS.length} lessons built from ${PLAYLIST?.episodes || EPISODES.length} episodes. Pass each unit test with 80% to open the next.</p></div>
+    <header class="page-head"><div><h1>Course</h1><p class="lede">The ICT 2022 Mentorship in ${UNITS.length} units: ${LESSONS.length} lessons built from ${PLAYLIST?.episodes || EPISODES.length} episodes. Every lesson is open: take them in any order. Each unit ends with an optional test.</p></div>
       <div class="head-stat">${ring(doneN / LESSONS.length, 64, 6, `${Math.round((doneN / LESSONS.length) * 100)}%`)}</div></header>
     <div class="units">${UNITS.map((u) => unitBlock(u, (focusUnit || current) === u.id)).join('')}</div>
     ${DISCLAIMER}`;

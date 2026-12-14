@@ -135,7 +135,8 @@
     "12@33",
     "16@10",
     "16@13",
-    "22@51"
+    "22@51",
+    "16@11"
    ],
    "goals": [
     "Project targets when there's no obvious liquidity"
@@ -151,6 +152,10 @@
      "ex": {
       "d": "projectionMC"
      }
+    },
+    {
+     "h": "First and second projection",
+     "md": "Ep 16: once price breaks the low and expands, the **first** projection level (body-anchored) is the first target; if it keeps going, the **next** standard deviation is the one after. In the example the second level sat just under a daily bullish order block and below relative equal lows, and it marked the low to the tick.\n\nScale out at the first, hold a runner for the next."
     }
    ],
    "rules": [
@@ -187,6 +192,17 @@
      "a": 0,
      "why": "Precision is only beneficial with the other narrative incorporated.",
      "src": "16@12"
+    },
+    {
+     "q": "In Ep 16, why did ICT trust the deeper projection as the target?",
+     "o": [
+      "It lined up with a daily order block and relative equal lows below",
+      "It was a round number",
+      "It was the furthest level he could draw"
+     ],
+     "a": 0,
+     "why": "Precision only counts with narrative: the level sat just beneath a daily bullish order block and under relative equal lows (liquidity).",
+     "src": "16@11"
     }
    ]
   },

@@ -456,9 +456,21 @@ From the **displacement high** (the high that ran liquidity) to the **displaceme
 
 After the gap forms, price should actually leave it. If the very next candle just sits at the gap, it hasn't shown intent yet — wait.
 
+**The four price conditions**
+
+ICT's core content (recapped in the mentorship notes) says price is always in one of **four conditions**:
+
+- **Consolidation**: a tight range while orders build on both sides.
+- **Expansion**: the impulse out of the range. This is where displacement lives.
+- **Retracement**: the pullback into the move, where you hunt entries.
+- **Reversal**: the move turns and the cycle starts again.
+
+Every move starts from consolidation. You don't need to call the breakout direction: **wait for the expansion**, then ask where price is now, where it came from and where it's likely to go.
+
 **Rules:**
 - No displacement → no trade
 - Hunt the FVG only inside the displacement leg
+- Moves start from consolidation; wait for the expansion before acting
 
 **Common mistakes:**
 - Trading a slow grind as if it were displacement
@@ -885,7 +897,7 @@ You'll also hear **BISI** (buy-side imbalance, sell-side inefficiency — a bull
 
 
 ### 🧱 How price treats a gap  `fvg-respect`
-Sources: [Ep 9 · 25:00](https://www.youtube.com/watch?v=iZLXnNiZm_s&t=1500s), [Ep 19 · 11:00](https://www.youtube.com/watch?v=IEa1N0rTtbc&t=660s), [Ep 22 · 9:00](https://www.youtube.com/watch?v=QKc_i90chVg&t=540s), [Ep 38 · 5:00](https://www.youtube.com/watch?v=36184dDAqtM&t=300s), [Ep 40 · 14:00](https://www.youtube.com/watch?v=koN1ge8bewI&t=840s), [Ep 15 · 3:00](https://www.youtube.com/watch?v=tGxuitjtO88&t=180s)
+Sources: [Ep 9 · 25:00](https://www.youtube.com/watch?v=iZLXnNiZm_s&t=1500s), [Ep 19 · 11:00](https://www.youtube.com/watch?v=IEa1N0rTtbc&t=660s), [Ep 22 · 9:00](https://www.youtube.com/watch?v=QKc_i90chVg&t=540s), [Ep 38 · 5:00](https://www.youtube.com/watch?v=36184dDAqtM&t=300s), [Ep 40 · 14:00](https://www.youtube.com/watch?v=koN1ge8bewI&t=840s), [Ep 15 · 3:00](https://www.youtube.com/watch?v=tGxuitjtO88&t=180s), [Ep 33 · 9:00](https://www.youtube.com/watch?v=8z6My18WZqA&t=540s)
 
 **Goals:** Know what 'respect' looks like; Know that gaps don't always fully fill
 
@@ -901,12 +913,19 @@ Unlike 'liquidity void' teachings that expect every gap to be fully filled, ICT'
 
 A long, one-sided candle (or a gap with missing data) is a strong candidate for a revisit. The longer and more one-sided, the more likely price comes back to offer the other side.
 
+**Not 'support turned resistance'**
+
+Ep 33: when price breaks an old low and comes back up, ICT does **not** sell because 'old support becomes resistance'. He sells because there is a **fair value gap** at that spot.
+
+**No FVG, no trust** in the level. The levels come from liquidity (where stops sit), not from support and resistance.
+
 **Rules:**
 - Entry can be at the first touch of the gap
 - Judge by bodies, not wicks
 
 **Common mistakes:**
 - Waiting for a full fill and missing the move
+- Shorting a broken low just because 'support turned resistance'
 
 **Drills:** `bodyRespect`, `fvgFillMC`
 
@@ -921,6 +940,12 @@ A long, one-sided candle (or a gap with missing data) is a strong candidate for 
    - Invalidated
    - Converted to an order block
    - *Why:* He calls this permissible; the bulk of the volume stays inside. ([Ep 9 · 25:00](https://www.youtube.com/watch?v=iZLXnNiZm_s&t=1500s))
+
+3. Price broke an old low and rallies back to it. Why would ICT short there?
+   - ✅ Because a fair value gap sits at that spot
+   - Because old support always turns into resistance
+   - Because the RSI is overbought
+   - *Why:* He says the FVG is the reason. Without the gap he doesn't trust the level as broken support. ([Ep 33 · 9:00](https://www.youtube.com/watch?v=8z6My18WZqA&t=540s))
 
 
 ### ✌️ When there are two gaps  `two-fvgs`
@@ -1190,7 +1215,7 @@ This is why people say 'ICT doesn't know how to use a fib'. He's measuring what 
 
 
 ### 🧮 Picking the dealing range  `dealing-range`
-Sources: [Ep 19 · 79:00](https://www.youtube.com/watch?v=IEa1N0rTtbc&t=4740s), [Ep 35 · 3:00](https://www.youtube.com/watch?v=MdYrslpUezU&t=180s), [Ep 38 · 23:00](https://www.youtube.com/watch?v=36184dDAqtM&t=1380s), [Ep 16 · 4:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=240s)
+Sources: [Ep 19 · 79:00](https://www.youtube.com/watch?v=IEa1N0rTtbc&t=4740s), [Ep 35 · 3:00](https://www.youtube.com/watch?v=MdYrslpUezU&t=180s), [Ep 38 · 23:00](https://www.youtube.com/watch?v=36184dDAqtM&t=1380s), [Ep 16 · 4:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=240s), [Ep 40 · 31:00](https://www.youtube.com/watch?v=koN1ge8bewI&t=1860s), [Ep 40 · 32:00](https://www.youtube.com/watch?v=koN1ge8bewI&t=1920s)
 
 **Goals:** Choose the swing points that define the range
 
@@ -1206,9 +1231,16 @@ On the daily chart: from the last swing low to the high. When price retraces to 
 
 When trading the daily range, once price is above the midnight opening price you stop referring to lows below it; use the latest swing low → swing high.
 
+**Ignore the whipsaw wicks**
+
+Ep 40: after an FOMC-style whipsaw that takes **both** sell-side and buy-side, ignore those long wicks. That was manipulation and it's done. **The real range is the swing that follows.**
+
+And a gap that **overlaps equilibrium** is not a premium (or discount) gap. Wait for price to dig into the right half.
+
 **Rules:**
 - Range = latest swing that started the move
 - Daily range at ~50% → expect continuation in trend direction
+- After a two-sided whipsaw, measure the swing that follows
 
 **Common mistakes:**
 - Anchoring on an old swing that no longer matters
@@ -1226,6 +1258,12 @@ When trading the daily range, once price is above the midnight opening price you
    - A crash
    - Nothing at all
    - *Why:* Back to equilibrium/short-term discount → bias likely bullish the next day(s). ([Ep 19 · 79:00](https://www.youtube.com/watch?v=IEa1N0rTtbc&t=4740s))
+
+3. Price whipsaws both sides on a rate announcement, then swings. Which range do you measure?
+   - ✅ The swing that follows, ignoring the whipsaw wicks
+   - From the highest wick to the lowest wick
+   - From the day's open to the current price
+   - *Why:* Ep 40: the whipsaw is manipulation and already done. Ignore those wicks; the real range is the swing after it. ([Ep 40 · 31:00](https://www.youtube.com/watch?v=koN1ge8bewI&t=1860s))
 
 
 ### 🧰 PD arrays: the toolbox  `pd-arrays`
@@ -1710,7 +1748,7 @@ Market-on-close flows often accelerate price around **3:40–3:50 PM**. On trend
 
 
 ### 📰 The economic calendar  `news`
-Sources: [Ep 10 · 1:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=60s), [Ep 10 · 2:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=120s), [Ep 23 · 3:00](https://www.youtube.com/watch?v=TV9TfwHXuqs&t=180s), [Ep 29 · 3:00](https://www.youtube.com/watch?v=QkokVv0owSE&t=180s), [Ep 40 · 8:00](https://www.youtube.com/watch?v=koN1ge8bewI&t=480s), [Ep 40 · 25:00](https://www.youtube.com/watch?v=koN1ge8bewI&t=1500s), [Ep 15 · 6:00](https://www.youtube.com/watch?v=tGxuitjtO88&t=360s)
+Sources: [Ep 10 · 1:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=60s), [Ep 10 · 2:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=120s), [Ep 23 · 3:00](https://www.youtube.com/watch?v=TV9TfwHXuqs&t=180s), [Ep 29 · 3:00](https://www.youtube.com/watch?v=QkokVv0owSE&t=180s), [Ep 40 · 8:00](https://www.youtube.com/watch?v=koN1ge8bewI&t=480s), [Ep 40 · 25:00](https://www.youtube.com/watch?v=koN1ge8bewI&t=1500s), [Ep 15 · 6:00](https://www.youtube.com/watch?v=tGxuitjtO88&t=360s), [Ep 29 · 3:00](https://www.youtube.com/watch?v=QkokVv0owSE&t=180s), [Ep 10 · 57:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=3420s)
 
 **Goals:** Use news to choose days; Know how FOMC/NFP behave
 
@@ -1730,9 +1768,18 @@ FOMC (2:00 PM) often goes: initial leg, another leg, a fake-out leg, then the re
 
 Rate decisions and similar events can bring 'manual intervention' that removes the day's normal boundaries. That's why event days are high risk.
 
+**The day before a big speaker**
+
+Ep 29: the day **before** the Fed chair speaks tends to be **low volatility**, a small-range day. It can be traded, but it takes experience; as a learner, it's better to sit it out. The event day itself (data at 8:30 plus a 2 PM speech) is the opposite: volatile and unpredictable.
+
+**When margins go up**
+
+Ep 10 tip for your notes: when the exchange **raises margins**, it is tipping its hand that **big moves are coming**. Size down, not up.
+
 **Rules:**
 - Trade around high/medium-impact news for your market
 - Don't trade FOMC/NFP while learning
+- Day before a big speech: expect a small range
 
 **Common mistakes:**
 - Ignoring the calendar and getting blindsided
@@ -1764,9 +1811,15 @@ Rate decisions and similar events can bring 'manual intervention' that removes t
    - Overnight holds
    - *Why:* He repeatedly says don't try to trade them while learning. ([Ep 37 · 2:00](https://www.youtube.com/watch?v=HuZurY0ghDI&t=120s))
 
+5. What does ICT expect on the day before the Fed chair speaks?
+   - ✅ Low volatility and a small range
+   - The biggest range of the week
+   - A guaranteed trend day
+   - *Why:* He calls it a small-range, low-volatility day: tradable with experience, best avoided as a learner. ([Ep 29 · 3:00](https://www.youtube.com/watch?v=QkokVv0owSE&t=180s))
+
 
 ### 📆 The weekly and yearly rhythm  `weekly-rhythm`
-Sources: [Ep 36 · 8:00](https://www.youtube.com/watch?v=pWnMpdN_g98&t=480s), [Ep 37 · 5:00](https://www.youtube.com/watch?v=HuZurY0ghDI&t=300s), [Ep 37 · 13:00](https://www.youtube.com/watch?v=HuZurY0ghDI&t=780s), [Ep 25 · 12:00](https://www.youtube.com/watch?v=CnTXwAuDi9Y&t=720s), [Ep 16 · 31:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=1860s), [Ep 34 · 9:00](https://www.youtube.com/watch?v=t8flQP5jy-Q&t=540s), [Ep 11 · 4:00](https://www.youtube.com/watch?v=Sqw2bww93Zo&t=240s)
+Sources: [Ep 36 · 8:00](https://www.youtube.com/watch?v=pWnMpdN_g98&t=480s), [Ep 37 · 5:00](https://www.youtube.com/watch?v=HuZurY0ghDI&t=300s), [Ep 37 · 13:00](https://www.youtube.com/watch?v=HuZurY0ghDI&t=780s), [Ep 25 · 12:00](https://www.youtube.com/watch?v=CnTXwAuDi9Y&t=720s), [Ep 16 · 31:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=1860s), [Ep 34 · 9:00](https://www.youtube.com/watch?v=t8flQP5jy-Q&t=540s), [Ep 11 · 4:00](https://www.youtube.com/watch?v=Sqw2bww93Zo&t=240s), [Ep 39 · 32:00](https://www.youtube.com/watch?v=yFpHbBnsK_c&t=1920s)
 
 **Goals:** Plan the week; Know the calendar quirks
 
@@ -1786,10 +1839,17 @@ Some months lean one way. From late April into **May**, stock indices have a ten
 
 Index futures reopen **Sunday 6 PM NY**. Plot the gap between Friday's close and Sunday's open across the whole week. Above it, it tends to act as support; below it, resistance — especially in consolidating weeks.
 
+**Time comes first**
+
+In Ep 39 ICT lists the time factors he says the algorithm leans on: **time of day, day of week, week of month, month of year** and **seasonal** influences.
+
+A price level means little until the time is right, and the time means little unless price is at a key PD array. Check the clock and the calendar before the chart.
+
 **Rules:**
 - Target finishing the week by Wednesday's NY session
 - Respect seasonals as tendencies
 - Plot the Sunday opening gap all week
+- Time first: time of day, day of week, week of month, month of year, season
 
 **Common mistakes:**
 - Forcing trades Thursday/Friday of NFP week
@@ -1819,6 +1879,12 @@ Index futures reopen **Sunday 6 PM NY**. Plot the gap between Friday's close and
    - December
    - January
    - *Why:* Late April into May tends to be weak for the S&P, Nasdaq, Dow and Russell. ([Ep 25 · 12:00](https://www.youtube.com/watch?v=CnTXwAuDi9Y&t=720s))
+
+5. Which of these is NOT one of the time factors ICT lists in Ep 39?
+   - ✅ The trading volume of the previous day
+   - Day of the week
+   - Week of the month
+   - *Why:* He lists time of day, day of week, week of month, month of year and seasonal influences. Volume is not on the list. ([Ep 39 · 32:00](https://www.youtube.com/watch?v=yFpHbBnsK_c&t=1920s))
 
 
 ## Unit 07 — Bias & narrative
@@ -1864,7 +1930,7 @@ The weekly range might expand in just one or two days. If you catch a setup in t
 
 
 ### 🔺 Power of 3 on the daily candle  `power-of-3`
-Sources: [Ep 9 · 2:00](https://www.youtube.com/watch?v=iZLXnNiZm_s&t=120s), [Ep 10 · 8:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=480s), [Ep 10 · 14:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=840s), [Ep 10 · 16:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=960s), [Ep 10 · 17:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=1020s)
+Sources: [Ep 9 · 2:00](https://www.youtube.com/watch?v=iZLXnNiZm_s&t=120s), [Ep 10 · 8:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=480s), [Ep 10 · 14:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=840s), [Ep 10 · 16:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=960s), [Ep 10 · 17:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=1020s), [Ep 38 · 42:00](https://www.youtube.com/watch?v=36184dDAqtM&t=2520s)
 
 **Goals:** Read a day as accumulation, manipulation, distribution
 
@@ -1883,6 +1949,10 @@ On a bearish day, measure from the **open to the Judas high** and project that d
 **Distribution late in the day**
 
 On strong trend days the low (bearish) often forms late, around 3:30–3:45 PM. From that low to the close is distribution — not important to predict.
+
+**The classic buy day**
+
+Ep 38's shorthand for a bullish day: **open at midnight → trade down to make the low of the day → rally**. Your long comes from an OTE or a fair value gap after that low, ideally while buying the sell stops under a short-term low (with SMT as a bonus).
 
 **Rules:**
 - Bearish: sell at/above the open; bullish: buy at/below it
@@ -1911,6 +1981,12 @@ On strong trend days the low (bearish) often forms late, around 3:30–3:45 PM. 
    - 100
    - 108
    - *Why:* Take the open-to-high range (4) and project it below the open: 100 − 4 = 96. ([Ep 10 · 14:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=840s))
+
+4. In ICT's 'classic buy day', what happens after the midnight open?
+   - ✅ Price trades down to make the low of the day, then rallies
+   - Price rallies straight up from the open
+   - Price consolidates until 3 PM
+   - *Why:* Ep 38: open at midnight, trade down, create the low of the day, rally; buy the OTE or FVG after the low. ([Ep 38 · 42:00](https://www.youtube.com/watch?v=36184dDAqtM&t=2520s))
 
 
 ### 🧭 Daily bias from the draw  `daily-bias`
@@ -1985,7 +2061,7 @@ If you wake at 7 AM and London already made a Judas move above the midnight open
 
 
 ### 🧘 When to stand aside  `neutral`
-Sources: [Ep 7 · 10:00](https://www.youtube.com/watch?v=G8-z91acgG4&t=600s), [Ep 9 · 11:00](https://www.youtube.com/watch?v=iZLXnNiZm_s&t=660s), [Ep 12 · 60:00](https://www.youtube.com/watch?v=8GkQfdAXZP0&t=3600s), [Ep 12 · 62:00](https://www.youtube.com/watch?v=8GkQfdAXZP0&t=3720s), [Ep 19 · 60:00](https://www.youtube.com/watch?v=IEa1N0rTtbc&t=3600s), [Ep 19 · 62:00](https://www.youtube.com/watch?v=IEa1N0rTtbc&t=3720s)
+Sources: [Ep 7 · 10:00](https://www.youtube.com/watch?v=G8-z91acgG4&t=600s), [Ep 9 · 11:00](https://www.youtube.com/watch?v=iZLXnNiZm_s&t=660s), [Ep 12 · 60:00](https://www.youtube.com/watch?v=8GkQfdAXZP0&t=3600s), [Ep 12 · 62:00](https://www.youtube.com/watch?v=8GkQfdAXZP0&t=3720s), [Ep 19 · 60:00](https://www.youtube.com/watch?v=IEa1N0rTtbc&t=3600s), [Ep 19 · 62:00](https://www.youtube.com/watch?v=IEa1N0rTtbc&t=3720s), [Ep 32 · 1:00](https://www.youtube.com/watch?v=hzoMJQlEv5M&t=60s), [Ep 32 · 4:00](https://www.youtube.com/watch?v=hzoMJQlEv5M&t=240s)
 
 **Goals:** Recognise no-trade conditions
 
@@ -2009,10 +2085,17 @@ If index futures made a huge run overnight (London), **don't chase it** in the N
 
 High probability = you can easily argue the trade in one direction but struggle to argue the opposite. If both sides are equally easy, it's a coin flip — skip it.
 
+**After an outside day**
+
+An **outside day** makes a higher high *and* a lower low than the day before. Ep 32: a big down-close outside day that falls just short of an old low often leads to a **choppy** next day.
+
+When price trades back into the **middle of the range**, the odds move to about **50/50**: it is as likely to go up as down. Trade only what the current dealing range shows, or wait. If you are getting chopped up, wait for 3 PM.
+
 **Rules:**
 - No clear draw → no trade
 - Big overnight move → avoid the AM, wait for PM
 - Only take ideas you can't easily argue the other way
+- Middle of the range = 50/50: trade the current dealing range or wait
 
 **Common mistakes:**
 - Trading because you have time in front of the charts
@@ -2036,6 +2119,12 @@ High probability = you can easily argue the trade in one direction but struggle 
    - Both directions look equally good
    - An indicator agrees
    - *Why:* If you can easily frame bullish but it's a stretch to frame bearish, that's high probability. ([Ep 12 · 61:00](https://www.youtube.com/watch?v=8GkQfdAXZP0&t=3660s))
+
+4. Price is back in the middle of the range after an outside day. What are the odds of the next move?
+   - ✅ About 50/50, up or down
+   - Strongly up
+   - Strongly down
+   - *Why:* Ep 32: in the middle of the range it is a 50/50 probability, so you only trade the current dealing range or stand aside. ([Ep 32 · 4:00](https://www.youtube.com/watch?v=hzoMJQlEv5M&t=240s))
 
 
 ### ⚙️ Changing gears intraday  `change-gears`
@@ -2647,7 +2736,7 @@ ICT admits many great exits escaped him because his limit was 'too perfect'. A s
 
 
 ### 📏 Standard-deviation projections  `projections`
-Sources: [Ep 8 · 8:00](https://www.youtube.com/watch?v=7rbV8aWkcqY&t=480s), [Ep 12 · 33:00](https://www.youtube.com/watch?v=8GkQfdAXZP0&t=1980s), [Ep 16 · 10:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=600s), [Ep 16 · 13:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=780s), [Ep 22 · 51:00](https://www.youtube.com/watch?v=QKc_i90chVg&t=3060s)
+Sources: [Ep 8 · 8:00](https://www.youtube.com/watch?v=7rbV8aWkcqY&t=480s), [Ep 12 · 33:00](https://www.youtube.com/watch?v=8GkQfdAXZP0&t=1980s), [Ep 16 · 10:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=600s), [Ep 16 · 13:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=780s), [Ep 22 · 51:00](https://www.youtube.com/watch?v=QKc_i90chVg&t=3060s), [Ep 16 · 11:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=660s)
 
 **Goals:** Project targets when there's no obvious liquidity
 
@@ -2658,6 +2747,12 @@ In an expansion with no old high/low nearby, project the swing. Anchor on the sw
 **Precision needs narrative**  _(worked example: `projectionMC`)_
 
 In Ep 16 a body-anchored projection hit the ES daily low to the tick — just below a daily order block and below relative equal lows. Precision only matters when it lines up with liquidity and a PD array.
+
+**First and second projection**
+
+Ep 16: once price breaks the low and expands, the **first** projection level (body-anchored) is the first target; if it keeps going, the **next** standard deviation is the one after. In the example the second level sat just under a daily bullish order block and below relative equal lows, and it marked the low to the tick.
+
+Scale out at the first, hold a runner for the next.
 
 **Rules:**
 - Projections are generic targets; confirm with liquidity/arrays
@@ -2678,6 +2773,12 @@ In Ep 16 a body-anchored projection hit the ES daily low to the tick — just be
    - It's a round number
    - It's the −4 level
    - *Why:* Precision is only beneficial with the other narrative incorporated. ([Ep 16 · 12:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=720s))
+
+3. In Ep 16, why did ICT trust the deeper projection as the target?
+   - ✅ It lined up with a daily order block and relative equal lows below
+   - It was a round number
+   - It was the furthest level he could draw
+   - *Why:* Precision only counts with narrative: the level sat just beneath a daily bullish order block and under relative equal lows (liquidity). ([Ep 16 · 11:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=660s))
 
 
 ### 💰 Partials: fund the trade  `partials`
@@ -2995,7 +3096,7 @@ Seeing a setup you *could* take and choosing not to — because your plan says y
 
 
 ### 📓 Backtesting & the study journal  `journal`
-Sources: [Ep 2 · 47:00](https://www.youtube.com/watch?v=tmeCWULSTHc&t=2820s), [Ep 3 · 37:00](https://www.youtube.com/watch?v=nQfHZ2DEJ8c&t=2220s), [Ep 4 · 4:00](https://www.youtube.com/watch?v=L-ReMHiavPM&t=240s), [Ep 16 · 40:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=2400s), [Ep 27 · 16:00](https://www.youtube.com/watch?v=gLK4Qm6jte8&t=960s), [Ep 37 · 20:00](https://www.youtube.com/watch?v=HuZurY0ghDI&t=1200s), [Ep 28 · 0:00](https://www.youtube.com/watch?v=j0Z2EbuJXGU&t=0s)
+Sources: [Ep 2 · 47:00](https://www.youtube.com/watch?v=tmeCWULSTHc&t=2820s), [Ep 3 · 37:00](https://www.youtube.com/watch?v=nQfHZ2DEJ8c&t=2220s), [Ep 4 · 4:00](https://www.youtube.com/watch?v=L-ReMHiavPM&t=240s), [Ep 16 · 40:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=2400s), [Ep 27 · 16:00](https://www.youtube.com/watch?v=gLK4Qm6jte8&t=960s), [Ep 37 · 20:00](https://www.youtube.com/watch?v=HuZurY0ghDI&t=1200s), [Ep 28 · 0:00](https://www.youtube.com/watch?v=j0Z2EbuJXGU&t=0s), [Ep 3 · 38:00](https://www.youtube.com/watch?v=nQfHZ2DEJ8c&t=2280s)
 
 **Goals:** Log setups the ICT way; Build pseudo-experience
 
@@ -3014,6 +3115,17 @@ On the weekend, review the week: when the weekly high/low formed, which day was 
 **How long**
 
 Do this for at least a year alongside everything else. ICT: give it **6 months** and you'll see things you never saw; **a year** and you'll understand them.
+
+**What to write on each chart**
+
+Ep 3 homework: for every setup you study, write down
+
+- **how long** it took from the market structure shift to the gap filling,
+- how long from entry to target,
+- how far it moved, and
+- **how much drawdown** you would have sat through.
+
+Those numbers turn a pretty chart into expectations you can trade with.
 
 **Rules:**
 - Log time-to-retrace, time-to-target and heat
@@ -3037,6 +3149,12 @@ Do this for at least a year alongside everything else. ICT: give it **6 months**
    - Critically, listing your mistakes
    - Not at all
    - *Why:* Self-talk builds pseudo-experience; never put negative comments in your annotations. ([Ep 16 · 41:00](https://www.youtube.com/watch?v=EpGQnhjXBq8&t=2460s))
+
+3. Ep 3 asks you to note how much drawdown a setup would have put on your position. Why?
+   - ✅ So you know what heat to expect before it reaches target
+   - So you can avoid every setup with drawdown
+   - Because drawdown decides the bias
+   - *Why:* Recording duration, distance and drawdown builds realistic expectations for holding real trades. ([Ep 3 · 38:00](https://www.youtube.com/watch?v=nQfHZ2DEJ8c&t=2280s))
 
 
 ### 🧠 Professional mindset  `mindset`
@@ -3075,4 +3193,3 @@ Every session is a learning experience. Have a hobby outside trading. If you're 
    - Someone who never loses
    - A gambler with a system
    - *Why:* Every trade opens as a loser; traders manage losses and turn them into winners where possible. ([Ep 10 · 63:00](https://www.youtube.com/watch?v=S9ORTYmXwdE&t=3780s))
-

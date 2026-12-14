@@ -300,7 +300,8 @@
     "16@40",
     "27@16",
     "37@20",
-    "28@00"
+    "28@00",
+    "3@38"
    ],
    "goals": [
     "Log setups the ICT way",
@@ -322,6 +323,10 @@
     {
      "h": "How long",
      "md": "Do this for at least a year alongside everything else. ICT: give it **6 months** and you'll see things you never saw; **a year** and you'll understand them."
+    },
+    {
+     "h": "What to write on each chart",
+     "md": "Ep 3 homework: for every setup you study, write down\n\n- **how long** it took from the market structure shift to the gap filling,\n- how long from entry to target,\n- how far it moved, and\n- **how much drawdown** you would have sat through.\n\nThose numbers turn a pretty chart into expectations you can trade with."
     }
    ],
    "rules": [
@@ -361,6 +366,17 @@
      "a": 0,
      "why": "Self-talk builds pseudo-experience; never put negative comments in your annotations.",
      "src": "16@41"
+    },
+    {
+     "q": "Ep 3 asks you to note how much drawdown a setup would have put on your position. Why?",
+     "o": [
+      "So you know what heat to expect before it reaches target",
+      "So you can avoid every setup with drawdown",
+      "Because drawdown decides the bias"
+     ],
+     "a": 0,
+     "why": "Recording duration, distance and drawdown builds realistic expectations for holding real trades.",
+     "src": "3@38"
     }
    ]
   },

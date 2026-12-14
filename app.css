@@ -1133,3 +1133,9 @@ kbd { font-family: var(--mono); font-weight: 500; }
 details.drill-group summary { font-weight: 500; letter-spacing: -0.015em; }
 .blob-in { opacity: .1; }
 .foot-word { margin-bottom: 0; }
+.ep-notes { margin: 10px 0 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.ep-notes summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink); }
+.ep-notes summary::-webkit-details-marker { display: none; }
+.ep-notes summary .i { color: var(--dot); }
+.ep-notes ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--text); font-size: .95rem; }
+.ep-notes li::marker { color: var(--dot); }

@@ -415,11 +415,16 @@
     {
      "h": "It must move away",
      "md": "After the gap forms, price should actually leave it. If the very next candle just sits at the gap, it hasn't shown intent yet — wait."
+    },
+    {
+     "h": "The four price conditions",
+     "md": "ICT's core content (recapped in the mentorship notes) says price is always in one of **four conditions**:\n\n- **Consolidation**: a tight range while orders build on both sides.\n- **Expansion**: the impulse out of the range. This is where displacement lives.\n- **Retracement**: the pullback into the move, where you hunt entries.\n- **Reversal**: the move turns and the cycle starts again.\n\nEvery move starts from consolidation. You don't need to call the breakout direction: **wait for the expansion**, then ask where price is now, where it came from and where it's likely to go."
     }
    ],
    "rules": [
     "No displacement → no trade",
-    "Hunt the FVG only inside the displacement leg"
+    "Hunt the FVG only inside the displacement leg",
+    "Moves start from consolidation; wait for the expansion before acting"
    ],
    "mistakes": [
     "Trading a slow grind as if it were displacement"
