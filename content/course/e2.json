@@ -29,11 +29,19 @@
    "cards": [
     {
      "h": "What smart money asks",
-     "md": "Smart money looks at **liquidity** and the **narrative**: is the market bullish or bearish, and will today's range go lower first to sucker traders short and run sell stops, so longs can be bought before a rally into the afternoon or close?\n\nThey use the uninformed, speculative money (and the liquidity it leaves) as their counterparty. **Time** of day matters more than any indicator."
+     "md": "Forget patterns, indicators and momentum for their own sake. ICT's starting point: **enter longs where retail is selling, and shorts where retail is buying**. Price seeks the opposing liquidity.\n\nSmart money (a small circle) looks at **liquidity** and the **narrative**:\n\n- Is the market bullish or bearish right now?\n- Will today's range go higher, and how? Is it likely to go **lower first**, suckering traders short and running sell stops, so longs can be bought before a rally into the afternoon or the close?\n\nThat's the **market efficiency paradigm**: smart money uses the large, constantly replenished pool of uninformed speculative money as its counterparty. And **time** of day matters more than any secret indicator; it drives the volatility and the short-term reversals."
+    },
+    {
+     "h": "The retail stop problem",
+     "md": "Here's the conundrum retail traders face with stops:\n\n- Put the stop **too shallow** and normal movement hits it.\n- Put it **too far** away and price spikes out to it anyway.\n\nEither way, those resting stops are liquidity, and smart money **cannibalises** them. That's why this course keeps asking where the stops are: above the obvious highs, below the obvious lows, over relative equal highs and under relative equal lows.\n\nFor your own trades the lesson isn't \"don't use stops\"; that would be far worse. It's to place the stop where the logic of the setup protects it, beyond the swing that started the move, and to size the position so that distance is affordable."
+    },
+    {
+     "h": "Why gaps get revisited",
+     "md": "Inside a gap, price was offered on **one side only**. In a bearish gap only sell-side was delivered; buyers were never offered those prices.\n\nICT's picture is a **paint roller**: roll fast in one direction and you leave **porous patches** on the wall, so you roll back over them to even out the coat. Price does the same with fast, one-sided candles: it comes back to rebalance them.\n\nWhen does a bearish gap matter most? **After a run into buy-side liquidity**, above an old high or a double top. Otherwise the candles before it are irrelevant. A gap that forms right after the stops were taken is the market showing its hand."
     },
     {
      "h": "The bearish gap, drawn right",
-     "md": "Three candles. In a bearish gap, the top is **candle 1's low** and the bottom is **candle 3's high**.\n\nThe easiest entry is a **limit order just above candle 3's high**. The stop goes above **candle 2's high**, or above **candle 1's high** if you're still learning and want more room. Bullish is the mirror: bottom = candle 1's high, top = candle 3's low.",
+     "md": "Three candles make the bearish gap:\n\n1. **Candle 1** sets a low.\n2. **Candle 2** trades down, extending well below candle 1's low.\n3. **Candle 3** also trades lower, and its **high doesn't reach back up to candle 1's low**.\n\nSo the gap's **top is candle 1's low** and its **bottom is candle 3's high**. The easiest entry is a **limit order just above candle 3's high** (ICT uses one tick above). The stop goes above **candle 2's high**, or above **candle 1's high** (the swing high) if you're still learning and want more room.\n\nBullish is the mirror: after a run below old lows into sell stops, the gap's **bottom is candle 1's high** and its **top is candle 3's low**.",
      "ex": {
       "d": "fvgTap",
       "args": {
@@ -42,20 +50,20 @@
      }
     },
     {
-     "h": "Why gaps get revisited",
-     "md": "In the gap price was offered on one side only. ICT's picture: rolling paint fast in one direction leaves **porous patches**, so you roll back over them. The best bearish gaps form **after a run into buy-side liquidity**."
-    },
-    {
      "h": "A real bearish shift",
-     "md": "Price runs above an old high, then **displaces** lower with energy, preferably **closing** below the short-term low. A wick poking through isn't convincing. The entry gap lives **inside that displacement leg**."
+     "md": "Price runs above an old high, then **displaces** lower: a quick, energetic move that preferably **closes** below the short-term low. A wick poking through isn't convincing; you want a big, beefy bearish candle closing beneath it. This applies on every timeframe.\n\nNow mark the leg: from the **displacement high** (the high that ran the liquidity) down to the **displacement low**. The entry gap lives **inside that leg**.\n\n- Gap in the leg: you have a setup.\n- **No gap in the leg: no trade.** Wait, or check another market.\n\nICT's point is that this forms somewhere every trading day; you don't need to force one that isn't there."
     },
     {
      "h": "At 8:30: mark the level",
-     "md": "At **8:30 AM** draw a vertical line, look left and mark the **first swing high** you see: that's your buy-side liquidity. When price trades into that area, drop to the 5-minute, then the 1, 2 and 3-minute for the gap.\n\nThe first run at the **9:30** equities open is often **opposite** to the real move."
+     "md": "At **8:30 AM** draw a vertical line on the **15-minute** chart (the bellwether), look left and mark the **first swing high** you see. That's your buy-side liquidity. It's that simple.\n\nWhen price trades up into that level, drop down: **15 → 5 → 4 → 3 → 2 → 1 minute**. The same gap tends to show on each, and the **1-minute** gives tighter entries and room for several fills.\n\nTwo timing notes:\n\n- The **9:30** equities open often brings a first run **opposite** to the real move, creating lows (and sell stops) that induce longs.\n- Practise this with **TradingView's replay**, so you see the bars arrive one at a time."
+    },
+    {
+     "h": "A live NQ example",
+     "md": "**NQ, 3 February 2022**, a jobs-report (NFP) day:\n\n1. An initial poke above the high, with **no gap and no swing low taken**: nothing to do.\n2. Then a higher high runs the 15-minute level.\n3. Price **breaks below the swing low** and leaves a gap.\n4. Short with a **limit 1 tick above candle 3's high**; stop above candle 2, or candle 1 (the swing high).\n\nThe first target is a gap **below 50%** of the range, in the discount: take a partial there. **Equal lows** below, full of sell stops, are the ideal final target. The move offered about 60 handles in around 11 minutes. ICT's actual short of 2 contracts from 14,792.5 took a partial at 14,675 and the rest at 14,647."
     },
     {
      "h": "Partials and the final target",
-     "md": "With two contracts: take one off at the **50%** level and the other at the **sell-side** target.\n\n- **Internal range liquidity** (a gap inside the range): partials.\n- **External range liquidity** (stops beyond the range): close the trade.\n\nDon't trail the stop until a significant, **intermediate-term** low is taken.",
+     "md": "With two contracts: take one off at the **50%** level and hold the other for the **sell-side** target.\n\nTwo kinds of target:\n\n- **Internal range liquidity**: a gap or short-term low *inside* the range you're trading. That's where partials go.\n- **External range liquidity**: the stops beyond the range, below the lows. That's where you close the trade.\n\nDon't trail the stop straight after the first partial. Wait until a significant **intermediate-term** low is taken out; then you can roll the stop down behind it.",
      "ex": {
       "d": "irlErlTap"
      }
@@ -212,33 +220,41 @@
    "cards": [
     {
      "h": "Bias after the daily gap fills",
-     "md": "The daily chart breaks lower and trades back up into its gap. Until price reaches the **sell-side** below, you expect lower prices: **bias bearish**. Not every day closes down, but you hunt intraday with that in mind.\n\nGoing **counter-trend**? Dial the leverage back."
+     "md": "Daily NQ: price runs the buy-side above relative equal highs, breaks a swing low and leaves a gap. Then it trades back up into that **daily gap**.\n\nFrom there, until price reaches the **sell-side liquidity** below, you expect lower prices: **bias bearish**. Not every day will close down, but you hunt intraday price action with that in mind and expect each day to work lower until the draw is reached. In a bearish delivery like this, count the up-close days: there are few of them.\n\nGoing long anyway, **counter-trend**? It can be done, but **dial the leverage back**. And accept imperfection: being right about direction isn't the same as being profitable."
+    },
+    {
+     "h": "Narrative first",
+     "md": "The quick way to a daily bias: **where is price likely to draw next?** An old high or an old low. Pick it, and **hold that bias until it's reached**.\n\nICT stresses the **narrative**: *why* should the market do this? Many smart-money learners can name the patterns but can't say why price should go anywhere. Without the why, every gap looks like a trade.\n\nTwo more things to accept:\n\n- There's a **gray area**. Some days don't fit cleanly.\n- A **small string of losses** doesn't invalidate a sound model. Daily bias won't always work; when it doesn't, adjust intraday."
+    },
+    {
+     "h": "Risk while learning",
+     "md": "ICT mentions risking about **3.5%** per trade, **4.5%** at most. That's an experienced trader's number, and he's clear it isn't for students.\n\nWhile you're learning:\n\n- Risk **under 1%** per trade, more like **0.5% or 0.25%**.\n- Or stay on **demo** until the journal says otherwise.\n- Aim to be **indifferent to the result** of any single trade.\n\nSmall risk is what makes that indifference possible. When one trade can really hurt you, you end up managing your feelings instead of the setup."
     },
     {
      "h": "When bias gets hard",
-     "md": "Once sell-side is taken and price hangs around **equilibrium**, bias becomes very hard to read. Drop to the intraday charts and simply trade the **liquidity pools**: run old highs, run old lows. Be nimble, take precise exits and don't overstay.",
+     "md": "Once the sell-side is taken and price starts hanging around **equilibrium**, bias becomes very hard to read. The daily chart has done what it promised, and the next draw isn't obvious yet.\n\nSo you change how you trade:\n\n- Rely on the **intraday** charts and simply trade the **liquidity pools**: runs on old highs, runs on old lows.\n- Be **nimble**. ICT calls it a \"surgical strike\": take the handles and leave.\n- Take your exits at **precise** spots and **don't overstay your welcome**.\n\nWhen the daily picture clears up again, go back to trading with the bias.",
      "ex": {
       "d": "standAsideMC"
      }
     },
     {
-     "h": "Risk while learning",
-     "md": "ICT risks more than a learner should. Students should stay **under 1%** per trade, around **0.5% or 0.25%**, and on demo, indifferent to the result."
-    },
-    {
      "h": "Use the sister index",
-     "md": "ES, NQ and the Dow move in **tandem**. In ICT's example the NQ showed no gap on the 2-minute, but ES showed the shift, so he used ES's timing to go long NQ."
+     "md": "**ES, NQ and the Dow (YM)** move in **tandem**, so one can time another.\n\nICT's example: on the **15-minute**, mark the 8:30 crosshair and the **first low to the left** (use the extreme of the wick); relative equal highs above are the target. On the 2-minute, NQ shows **no gap**, so by itself there's nothing to take. But **ES** shows the bullish shift and a gap, so he uses ES's timing (the 10:36 candle) to go long NQ.\n\nThe NQ long from 14,505.5, near an order block, exits at 14,622.75: about 117 handles. The first target sat around the midpoint of the range, with an imbalance."
     },
     {
      "h": "A crack in correlation",
-     "md": "At an old low, NQ and ES make new lows but the **Dow refuses**. That crack hints at **accumulation of longs**, but only matters if you were already looking to buy. By itself it means nothing.\n\nThe mirror tips a short: NQ and ES make higher highs, the Dow doesn't.",
+     "md": "At an old low, NQ and ES both make **new lows**, but the **Dow refuses** to go lower. That's a **crack in correlation**, which ICT calls SMT divergence: a fingerprint of the algorithm hinting at **accumulation of longs**.\n\nIt only matters in context:\n\n- It confirms a long **only if you were already looking to buy**. Narrative first, then the divergence.\n- **By itself it means nothing.** ICT says he blew accounts in the 1990s trading divergence alone.\n\nThe mirror tips a short: price runs above old highs, NQ and ES make **higher highs**, and the Dow doesn't.",
      "ex": {
       "d": "smtMC"
      }
     },
     {
      "h": "Turtle soup and macros",
-     "md": "**Turtle soup** is ICT's name for a fake break of an old low (to buy) or an old high (to sell).\n\nA **macro** is something inside the algorithm that enables or prevents the delivery of price at a given time. Algorithms run on **time first, then price**."
+     "md": "How do you know a break below an old low is fake and price will go higher? Or that a break above an old high will reverse? Not from the break alone: from the **narrative**, plus confirmations like the divergence above.\n\n**Turtle soup** is ICT's name for that fake break: below an old low (to buy) or above an old high (to sell). It's his own usage, not the exact pattern from Raschke and Connors.\n\nA **macro** is something inside the algorithm that **enables or prevents the delivery of price** at a given time. Algorithms run on **time first, then price**. At 8:30, go to the first low to the left."
+    },
+    {
+     "h": "Trade for money, not applause",
+     "md": "Part of the episode is about the person, not the chart:\n\n- ICT's account was up about 51% in two weeks trading one contract. That's an experienced trader's result, not a promise.\n- **Trade for money, not to impress anyone.** A good first goal is modest and concrete: cover one bill, a car payment or half the rent.\n- **Test contracts** (\"leaders\", an idea from floor traders such as George Angell): when there's no read, put on one contract to get the feel of the market. The cost is the price of the information. It's advanced, and not for beginners."
     }
    ],
    "rules": [
@@ -344,25 +360,25 @@
    "cards": [
     {
      "h": "Same model, different market",
-     "md": "EUR/JPY daily: relative equal lows swept, two upside shifts, a retrace into the gap, then a draw toward the old high. The draw doesn't have to be hit; enough range from the open is enough."
+     "md": "The model isn't only for indices. ICT walks through **EUR/JPY** on the daily chart:\n\n1. **Relative equal lows** get swept: the sell stops under them are taken.\n2. Price makes **two structure shifts** to the upside.\n3. It retraces into the **fair value gap** left by the move.\n4. Then it draws toward the **old high**, the buy-side liquidity.\n\nHis saying: it's like **horseshoes**. You aim at the draw on liquidity, but the trade doesn't have to hit it; **enough range from the open** is enough to pay."
     },
     {
      "h": "Forex kill zones",
-     "md": "In New York time: **London 2:00–5:00 AM** and **New York 7:00–10:00 AM**. Mark midnight. Work top-down 15 → 5 → 3 → 1 minute inside the leg.",
+     "md": "For currencies, use two windows in **New York time**:\n\n- **London: 2:00 to 5:00 AM.**\n- **New York: 7:00 to 10:00 AM.**\n\nMark **midnight New York** on the chart too. The Asia session and the London close can work, but these two are preferred.\n\nWork **top-down inside the leg** (from its low to its high): 15 → 5 → 3 → 1 minute. A valid sequence takes a **swing low**, then takes a **swing high**, leaving a gap in the leg. Allow price to stab into a lower gap before it goes.",
      "ex": {
       "d": "killzoneMC"
      }
     },
     {
      "h": "How far can it go?",
-     "md": "In an expansion there's no range to trade inside and no old high nearby. Anchor a fib on the **previous swing**, from the low to the high that starts the trend out of consolidation. The target is the **−1 standard deviation**.",
+     "md": "In an **expansion** there's no range to trade inside and no old high nearby to aim for. So how far will it run?\n\nAnchor a fib on the **previous swing**: from the low to the high of the move that leaves the consolidation and starts the trend. The target is the **−1 standard deviation** projection. In the episode it's hit to the pip.\n\nICT refers back to his OTE primer for the fib settings. The point for now: when there's nothing obvious to the left to aim at, a projection from the last swing gives you a target.",
      "ex": {
       "d": "projectionMC"
      }
     },
     {
      "h": "Check the components",
-     "md": "For a cross like EUR/JPY, check the two currencies separately (euro futures vs yen). One strong, one weak gives you the bias."
+     "md": "EUR/JPY is a **cross**: the euro against the yen. Before trading it, look at the two currencies separately, for example **euro futures (6E)** against the yen.\n\n- Euro strong, yen weak: a bullish case for EUR/JPY.\n- Euro weak, yen strong: a bearish case.\n\nOne strong and one weak gives you the bias for the cross, the same way the daily chart gives you the bias for an index. Then the intraday work is the same as ever: the kill zone, a run on liquidity, a shift and a gap."
     }
    ],
    "rules": [
@@ -444,36 +460,40 @@
    "cards": [
     {
      "h": "An indecisive daily close",
-     "md": "Price trades back into a discount but doesn't take the recent swing low, and the daily candle closes **indecisive** under a gap. Even with a low to target below, that can mean a **retracement** up first."
+     "md": "On the daily NQ chart, the sell-side has been taken and price has retraced. Now it trades into a **discount** but **doesn't take the recent swing low**, and Monday's candle closes **indecisive** (a doji). Above sits a daily **fair value gap**.\n\nPut together: even with a low still to target below, the market **may need a retracement** up first, and the daily gap above is the likely draw.\n\nThis is how you read the daily before the intraday: where are the open targets, which one is closer, and is the last candle confirming the direction or hesitating?"
     },
     {
      "h": "Power of 3",
-     "md": "**Accumulation, manipulation, distribution.** On a **bullish** day the open sits near the low, price drops to make the low (the fake move), then rallies and closes near the high. Bearish is the mirror.\n\nLondon and New York both tend to start with a fake run.",
+     "md": "**Accumulation, manipulation, distribution.** On a **bullish** day:\n\n1. The day **opens near its low**.\n2. Price **drops** first, the manipulation, making the low of the day. ICT calls this fake move the **Judas swing**.\n3. It **rallies**, makes the high, and **closes near the high**.\n\nOn a **bearish** day it's the mirror: open near the high, a **fake rally**, the sell-off, a close near the low.\n\nYou don't need to predict the close. What you do is **anticipate the fake move**: London and New York both tend to start with a fake run against the day's real direction. That fake run is where your entry is.",
      "ex": {
       "d": "amdMC"
      }
     },
     {
      "h": "Buy near the open",
-     "md": "Bullish: after the open, expect a small move lower. That's the one to hunt. If you miss it, get long as close to the **opening price** as you can. You can use the **8:30** open and mark it horizontally."
+     "md": "Bullish day: after the open, where you expect it to trade higher, it will most likely make a **small move lower** first. That's the move you hunt.\n\nWhere to buy, **below the opening price**:\n\n- inside an **imbalance**,\n- after a **short-term low** is taken,\n- at an **order block**,\n- at the **optimal trade entry** (OTE) level.\n\nIf you miss the drop, try to get long **as close to the opening price** as you can. For index futures you can use the **8:30 AM** open: mark it with a horizontal line."
     },
     {
      "h": "Finding the order block",
-     "md": "The **consecutive down-close candles** right before a surge that leaves an **imbalance**. It's high probability when your narrative is bullish: mark them and anticipate a return.",
+     "md": "How to find an order block: the **consecutive down-close candles** right **before a price surge** (displacement) that leaves an **imbalance**.\n\nWhat makes it high probability is your **narrative**: if your bias is bullish and you see displacement, mark the down-close candles before it and **anticipate a return** to them.\n\nIn the 1-minute example, price runs into a higher retracement. You don't yet know whether that high will become the boundary of a daily gap, and you don't need to: it's a likely scenario to go long. The afternoon trade comes at **2:00 PM**, inside an order block and a gap. ICT treats about **4:30 PM** as the end of the index day's range.",
      "ex": {
       "d": "obTap"
      }
     },
     {
      "h": "After a big overnight run",
-     "md": "If London (2–5 AM) already ran a long way, **skip the NY morning**. Wait for the other side of lunch and expect the **lunch lows** or the morning lows to be taken, then go long.\n\nOvernight longs will have stops under those lows: that's the liquidity.",
+     "md": "If London (**2:00 to 5:00 AM**) already moved a long way, **don't chase** it, and **skip the New York morning**. After a big run, expect consolidation; trading that chop is a blowtorch on your account.\n\nInstead:\n\n- Wait for the **other side of lunch** (after 1:00 PM).\n- Expect the **NY lunch lows** or the **morning session lows** to be taken.\n- Then look to go long.\n\nWhy there? Anyone who bought overnight will have jammed their stop loss **under those lows**. When a low forms and price turns up from it, those stops are the liquidity the market reaches for.",
      "ex": {
       "d": "standAsideMC"
      }
     },
     {
+     "h": "The afternoon example",
+     "md": "**NQ, 15 February 2022.** The daily had an indecisive close and a gap whose top sat near 14,620, so a move up into that range high was likely.\n\n- After lunch, **relative equal lows** (the trailed stops of the overnight longs) get swept.\n- On the 1-minute: a **shift** and a **gap**.\n- Long with a limit at **14,528.25**, stop below the short-term low.\n- About **$85 at risk** for about **$300** of target: roughly 3.5 to 1.\n\nThe trade takes about **9 points of heat** before it works. Even where the sweep itself leaves no gap, the run sets the bias: the overnight stops are gone, and the market has no reason to give those traders an easy way back in."
+    },
+    {
      "h": "Wicks through the gap",
-     "md": "A wick can stab through the gap while the bodies respect it. In volatile conditions that doesn't invalidate it."
+     "md": "Price can **wick through** the gap while the **bodies respect** it. That doesn't invalidate the gap, especially in volatile conditions.\n\nSo when you judge whether a gap held:\n\n- Look at where the candles **closed**, not only at the wicks.\n- Allow some **imperfection** when the market is fast.\n- Let your **stop** do its job. It's there for the trade that really fails, not to be moved every time a wick pokes through.\n\nA gap is even better when **sell-side liquidity rests below a short-term low** right beside it: a sweep of those stops into the gap strengthens the entry."
     }
    ],
    "rules": [
@@ -572,40 +592,56 @@
    ],
    "cards": [
     {
+     "h": "Check the calendar",
+     "md": "Every day, check the **economic calendar**. ICT uses ForexFactory: **red** is high impact, **orange** medium, **yellow** low.\n\n**8:30 AM** New York is when the news embargo lifts on the morning reports, so it's the crosshair time on your chart. A common pattern:\n\n- price **builds up**, or drops, **before** the report,\n- then makes the **real move after** it.\n\nThe news can be a smoke screen or the catalyst. In this model it's the catalyst for the move your bias already points to: the calendar tells you **when** volatility arrives, not **which way**."
+    },
+    {
      "h": "Every rally is a short candidate",
-     "md": "The model on the daily: price rallies, then breaks a short-term low and leaves an imbalance, pointing at the lowest lows. From then on any rally or up-close candle is a potential **short**."
+     "md": "Here's the model on the **daily** chart. The market has been going lower and takes sell stops below an old low. A reasonable retracement follows. Then price declines, comes back up once more and **fails to get above the recent swing high**. It breaks down, leaves an **imbalance**, and takes out the short-term low.\n\nThat's a rally, a shift lower and a gap, pointing at the **lowest lows** on the chart. From then on, **any rally or up-close candle** is a potential **short**.\n\nEven with a bearish bias, short-term longs are possible, but they're against the draw. Keep them small and quick; the main idea is selling the rallies."
     },
     {
      "h": "Power of 3 on the daily candle",
-     "md": "- **Bearish**: open → rally (manipulation) → sell off → close near the low.\n- **Bullish**: open → drop → rally → close near the high.\n\nThe key to bias: **is today's range more likely to expand higher or lower than the opening price?**",
+     "md": "Power of 3 is the core of daily bias, applied to the **daily candle** itself:\n\n- **Bearish day**: open → rally (the manipulation, a Judas swing) → sell off → close near the low.\n- **Bullish day**: open → drop → rally → close near the high.\n\nYou don't need to predict the close. The only question is:\n\n**Is today's range more likely to expand higher or lower than the opening price?**\n\nThat's the key to bias. Once you've answered it, the opening price is your reference for the day: on a bearish day you want to be selling **above** it, on a bullish day buying **below** it.",
      "ex": {
       "d": "amdMC"
      }
     },
     {
      "h": "The opening range",
-     "md": "Bearish day: measure from the **open to the high** of the rally and project that distance **below** the open. That band is where the gaps, stop raids and OTEs form, the **close-proximity entries**.\n\n- **Accumulation**: shorts placed at and above the open.\n- **Manipulation**: the sucker rally.\n- **Distribution**: from the low of the day to the close.",
+     "md": "Bearish day: measure from the **open to the high** of the early rally, and project that same distance **below** the open. That band is your **opening range**: where the gaps, stop raids and optimal trade entries form, the **close-proximity entries**. It tells you how much leeway to give price once it drops below the open while you can still get a good short.\n\n- **Accumulation**: shorts placed **at and above** the open.\n- **Manipulation**: the initial **sucker rally**, up only to go down hard.\n- **Distribution**: from the **low of the day** to the close. Smart money's shorts are what's being distributed.\n\nFor the intraday version, use the **midnight New York opening price** as \"the open\".",
      "ex": {
       "d": "openingRangeMC"
      }
     },
     {
      "h": "Where setups form",
-     "md": "1. Above the opening price.\n2. At or near the opening price.\n3. Inside the projected range below.\n\nOn strong down days the low often forms late, around **3:30 PM**. Learn to submit to the daily range and hold to the close."
+     "md": "On a bearish day the shorts form in three places:\n\n1. **Above** the opening price, during the sucker rally.\n2. **At or near** the opening price.\n3. **Inside the projected range** below the open.\n\nHow do you know the low of the day is in? Use **time**. If price has taken a beating all day and it's getting near **3:30 to 3:45 PM**, it's probably close to the low. Not always: sometimes there's a sudden continuation, and it hurts if you aren't expecting it.\n\n**Submit to the daily range** and learn to hold to the close. Why sit out most of the move when you came into the day expecting it?"
+    },
+    {
+     "h": "Reading the daily bias",
+     "md": "A checklist for the daily chart:\n\n- Which **swing highs and lows** can be taken out next?\n- Where are the **fair value gaps**?\n- Is price in a **premium or discount** relative to equilibrium?\n- Has there been a **Judas swing**?\n\nA worked read from the episode: a swing low forms with a big washout below the open, but the day closes at its high, so next day you expect bullish delivery into the gap above. After a retrace **below equilibrium**, expect days that **open near their low** and expand higher. Hold that bias until the **relative equal highs** above are taken. In sustained moves there are few candles of the opposite colour.\n\nA swing here is **3 candles**, not Bill Williams' 5-candle fractal. And long, drawn-out candles tend to be overlapped later: the paint roller again."
     },
     {
      "h": "News at 8:30",
-     "md": "**8:30 AM** is when the news embargo lifts. Price pumping into a **premium** ahead of the report while the bias is bearish suggests the news will be used to sink it.\n\nTop-down from the 5-minute: the **first** gap you find (5 → 4 → 3 → 2 → 1) is the one you use. None on the 1-minute? No trade.",
+     "md": "Back to the bearish day: before the 8:30 release, price was **pumping into a premium**. With a bearish bias, that says they're **pricing in a premium ahead of the news**, having accumulated shorts above the open, and will use the news to **sink it**.\n\nTo find the entry, search **top-down from the 5-minute**: 5 → 4 → 3 → 2 → 1. Stop at the **first** timeframe that shows a gap in the displacement leg; that's the one you use. If there's none even on the 1-minute, **no trade**.\n\nIf you could keep only one timeframe, ICT says it would be the **15-minute**, the bellwether. To study how price really moves, record your screen during the session and replay it later.",
      "ex": {
       "d": "topDownMC"
      }
     },
     {
      "h": "Breakers and margins",
-     "md": "A **breaker**: a high, a low, then a higher high, then a break lower. Price may trade back up into it; the stop goes just above the breaker candle.\n\nAnd: if the exchange **raises margins**, it's tipping its hand that huge moves are coming.",
+     "md": "On the 4-minute example the candles are beefy, and a **breaker** appears: a **high, a low, then a higher high** (the sweep), then a break lower. The breaker candle is the down-close candle before that last up move. On the way back up, price mostly stays in its **lower half**, so the stop goes **just above the breaker candle**.\n\nThe easiest entry: as soon as price trades above a candle's high, up into the gap. The target is the **relative equal lows** at 14,381.\n\nAnd a warning sign to note: if the exchange **raises margins**, it's tipping its hand that **huge moves are coming**. Size down, not up.",
      "ex": {
       "d": "breakerTap"
      }
+    },
+    {
+     "h": "Leverage will hurt you",
+     "md": "Discount brokers offer huge leverage, and that's dangerous. NQ could move **100 points in a minute** in this period, with real slippage.\n\nICT's view on account size for **one NQ mini** at that volatility: **$10,000 is the absolute minimum**, and about **$15,000** is fairer.\n\nHe shows a $10,000 paper account up **582% in two weeks** using discount-broker margin, and he's explicit that it is **not recommended**: the leverage that produced it can wipe the account just as fast. Use micros, or demo."
+    },
+    {
+     "h": "Write your model",
+     "md": "Before trading live, write your model down:\n\n- when you **buy** and when you **sell**,\n- where the **stop** goes and when you **move** it,\n- how you **size** the position,\n- which days are **no-trade** days.\n\nThen each morning write your **intentions**: the bias and the opening range. Take shorts only inside that range; if price leaves the area, **don't chase**.\n\nWhen backtesting, annotate each chart with \"**I was expecting…**\". It builds a kind of pseudo-experience, and the weekend review makes it stick. Traders are professional **loss managers**: every trade opens as a loser, after the commission and spread."
     }
    ],
    "rules": [
