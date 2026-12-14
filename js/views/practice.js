@@ -7,10 +7,11 @@ import * as P from '../progress.js';
 import { runQuiz } from '../quiz.js';
 import { makeRng } from '../market.js';
 import { $, $$, esc, icon, setChrome, view, fmtR, pageHead, onLeave, plural, toast } from '../ui.js';
-import { SYMBOLS, symbolById, MISSIONS, missionById, randomDate, nyHm } from '../replay.js';
-import { savedSession, sessionHash, missionHash, dateLabel } from './replay.js';
+import { SYMBOLS, symbolById, MISSIONS, randomDate, nyHm } from '../replay.js';
+import { savedSession, sessionHash, missionHash, findMission, dateLabel } from './replay.js';
+import { NEWS_MISSIONS, NEWS_DAYS, KINDS, daysOf } from '../news.js';
 
-const GLYPH = { nyam: '8:30', london: 'Asia', bias: 'Bias', one: '×1' };
+const GLYPH = { nyam: '8:30', london: 'Asia', bias: 'Bias', one: '×1', 'news-cpi': 'CPI', 'news-ppi': 'PPI', 'news-nfp': 'NFP', 'news-fomc': 'FOMC' };
 import { makeQ, drillSpecs, weighted, openLessons, drillPool, gainXp, badgeToasts, recordAnswer, hasDrill, rnd } from '../specs.js';
 import { sound } from '../fx.js';
 
@@ -74,7 +75,7 @@ export function practice() {
         </form>
       </div>
       <div class="rp-hero-side">
-        ${saved ? `<a class="rp-resume" href="#/replay/resume" data-testid="replay-resume">${icon('replay')}<span><b>Resume replay</b><span>${esc(symbolById(saved.symbol).short)}/USDT · ${dateLabel(saved.origin)} · ${nyHm(saved.at)} NY${saved.mission ? ` · ${esc(missionById(saved.mission)?.title || '')}` : ''}</span></span>${icon('chevron')}</a>` : ''}
+        ${saved ? `<a class="rp-resume" href="#/replay/resume" data-testid="replay-resume">${icon('replay')}<span><b>Resume replay</b><span>${esc(symbolById(saved.symbol).short)}/USDT · ${dateLabel(saved.origin)} · ${nyHm(saved.at)} NY${saved.mission ? ` · ${esc(findMission(saved.mission)?.title || '')}` : ''}</span></span>${icon('chevron')}</a>` : ''}
         <div class="rp-stats">
           <div><b>${rs.sessions}</b><span>sessions</span></div>
           <div><b>${rs.trades}</b><span>trades</span></div>
@@ -89,16 +90,23 @@ export function practice() {
     </section>
 
     <header class="sec-h"><h2>Guided missions</h2><span class="muted small">a random real day, a time window and the playlist checklist</span></header>
-    <div class="mission-grid">${MISSIONS.map((m) => `<a class="mission m-${m.id}" href="${missionHash(m.id)}" data-mission="${m.id}">
+    <div class="mission-grid" data-testid="missions">${MISSIONS.map((m) => `<a class="mission m-${m.id}" href="${missionHash(m.id)}" data-mission="${m.id}">
         <span class="art" aria-hidden="true"><span class="glyph">${GLYPH[m.id] || ''}</span></span>
         <b>${esc(m.title)}</b><span class="mission-t">${m.from}–${m.to} New York</span>
         <span class="muted small">${esc(m.desc)}</span>
         <span class="mission-go">Start ${icon('arrow')}</span></a>`).join('')}</div>
 
+    <header class="sec-h"><h2>News days</h2><a class="muted small" href="#/news" data-testid="news-all">All ${NEWS_DAYS.length} real news days ${icon('chevron')}</a></header>
+    <div class="mission-grid news-grid" data-testid="news-missions">${NEWS_MISSIONS.map((m) => `<a class="mission m-${m.id}" href="${missionHash(m.id)}" data-news="${m.kind}">
+        <span class="art" aria-hidden="true"><span class="glyph">${GLYPH[m.id]}</span></span>
+        <b>${esc(m.title)}</b><span class="mission-t">${KINDS[m.kind].time} New York · ${plural(daysOf(m.kind).length, 'real day')}</span>
+        <span class="muted small">${esc(m.desc)}</span>
+        <span class="mission-go">Random ${esc(KINDS[m.kind].name)} day ${icon('arrow')}</span></a>`).join('')}</div>
+
     ${recent.length ? `<header class="sec-h"><h2>Recent replays</h2></header>
     <div class="j-list rp-recent">${recent.map((r) => {
       const s = symbolById(r.symbol);
-      const m = missionById(r.mission);
+      const m = findMission(r.mission);
       return `<a class="j-item" href="#/replay/${r.symbol}/${r.origin}${r.mission ? `/${r.mission}` : ''}">
         <span class="j-date"><b>${dateLabel(r.origin, { day: 'numeric' })}</b><span>${dateLabel(r.origin, { month: 'short' })}</span></span>
         <span class="j-main"><span class="j-title">${esc(s?.short || r.symbol)}/USDT ${m ? `<span class="tag accent">${esc(m.title)}</span>` : ''}</span><span class="muted small">${dateLabel(r.origin, { year: 'numeric' })} · ${plural(r.n || 0, 'trade')}${r.verdict && r.bias ? ` · bias ${r.bias === r.verdict ? 'right' : 'wrong'}` : ''}</span></span>

@@ -44,7 +44,21 @@ for f in sorted(glob.glob('content/course/e*.json')) + sorted(glob.glob('content
             hit = sum(1 for w in set(kw) if w in win)
             score = hit / max(1, len(set(kw)))
             if score < 0.25: low.append((round(score, 2), L['id'], q['src'], q['q'][:70]))
-print(f"units ok; lessons={nl} quiz={nq} errors={len(errs)}")
+# News days (content/news.json, built by scripts/build_news.py): sorted, real weekdays, known kinds, one per month.
+import datetime as _dt
+NEWS = json.load(open('content/news.json', encoding='utf-8'))
+_prev, _seen = '', set()
+for _e in NEWS['days']:
+    _d, _ks = _e[0], _e[1:]
+    if _d <= _prev: errs.append(f'news {_d}: out of order or repeated')
+    _prev = _d
+    if _dt.date.fromisoformat(_d).weekday() >= 5: errs.append(f'news {_d}: weekend')
+    for _k in _ks:
+        if _k not in NEWS['kinds']: errs.append(f'news {_d}: unknown kind {_k}')
+        elif _k != 'FOMC' and (_k, _d[:7]) in _seen: errs.append(f'news {_d}: second {_k} in one month')
+        _seen.add((_k, _d[:7]))
+if len(NEWS['days']) < 200: errs.append(f"news: only {len(NEWS['days'])} days")
+print(f"units ok; lessons={nl} quiz={nq} news={len(NEWS['days'])} errors={len(errs)}")
 for e in errs: print('ERR', e)
 print('concepts', dict(concepts))
 print('drill types', len(drills)); print(sorted(drills))

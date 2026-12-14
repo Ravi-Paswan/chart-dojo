@@ -331,6 +331,8 @@ export const BADGES = [
   { id: 'day20', icon: 'day', name: 'Twenty sessions', desc: 'Finish 20 Trade the Day sessions', test: (s) => Object.keys(s.days || {}).length >= 20 },
   { id: 'replay1', icon: 'replay', name: 'Real tape', desc: 'Finish a market replay on real data', test: (s) => Object.keys(s.replays || {}).length >= 1 },
   { id: 'replay25', icon: 'replay', name: 'Screen time', desc: 'Take 25 trades in market replay', test: (s) => replayStats(s).trades >= 25 },
+  { id: 'news1', icon: 'bolt', name: 'Data day', desc: 'Finish a News day replay', test: (s) => Object.values(s.replays || {}).some((r) => String(r.mission || '').startsWith('news-')) },
+  { id: 'news4', icon: 'bolt', name: 'Calendar trader', desc: 'Finish a CPI, a PPI, an NFP and an FOMC day', test: (s) => new Set(Object.values(s.replays || {}).map((r) => r.mission).filter((m) => String(m || '').startsWith('news-'))).size >= 4 },
   { id: 'standaside', icon: 'pause', name: 'Patience pays', desc: 'Correctly stand aside on 5 no-setup days', test: (s) => Object.values(s.days || {}).filter((d) => !d.setup && d.decision === 'none').length + arcadeSum('simWaits', s) / 2 >= 5 },
   { id: 'journal5', icon: 'journal', name: 'Record keeper', desc: 'Write 5 journal entries', test: (s) => Object.values(s.journal || {}).filter((e) => !e.deleted && e.kind !== 'week').length >= 5 },
   { id: 'sim10', icon: 'trend', name: 'In the green', desc: 'Reach +10R total in the simulators', test: (s) => simR(s) + daySum('r', s) >= 10 },

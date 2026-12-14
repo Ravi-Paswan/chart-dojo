@@ -643,7 +643,7 @@ def main():
             p3.on("console", lambda m: m.type == "error" and errors.append(f"console.error (replay) {m.text}"))
             p3.goto(base + "index.html#/practice")
             p3.wait_for_selector("[data-testid=replay-hero]")
-            check("practice hub leads with market replay", p3.locator(".mission").count() == 4 and p3.locator("[data-testid=day]").count() == 1)
+            check("practice hub leads with market replay", p3.locator("[data-testid=missions] .mission").count() == 4 and p3.locator("[data-testid=day]").count() == 1)
             bt = p3.evaluate("""async () => {
               const { Broker } = await import('./js/replay.js');
               const out = {};
@@ -792,6 +792,66 @@ def main():
             p3.wait_for_function("location.hash.startsWith('#/replay/BTCUSDT/')")
             check("start form opens a replay at the chosen day", p3.evaluate("location.hash.split('/')[3]") == str(p3.evaluate("async () => (await import('./js/replay.js')).nyAt('2023-05-02', '07:00')")))
             p3.wait_for_function("window.dojo._replay && window.dojo._replay.ready", timeout=20000)
+
+            print("13b. News days: real CPI, PPI, NFP and FOMC dates in replay")
+            nd = json.load(open(os.path.join(ROOT, "content", "news.json"), encoding="utf-8"))
+            n_news = len(nd["days"])
+            n_fomc = sum(1 for e in nd["days"] if "FOMC" in e[1:])
+            p3.evaluate("() => { location.hash = '#/practice'; }")
+            p3.wait_for_selector("[data-testid=news-missions]")
+            hub = p3.evaluate("""async () => {
+              const { nyYmd, nyHm } = await import('./js/replay.js');
+              const { kindsOn } = await import('./js/news.js');
+              return [...document.querySelectorAll('[data-news]')].map((a) => {
+                const [, , sym, t, m] = a.getAttribute('href').split('/');
+                return { kind: a.dataset.news, m, ok: kindsOn(nyYmd(+t)).includes(a.dataset.news), hm: nyHm(+t) };
+              });
+            }""")
+            check("practice shows a card per release, each on a real day of that release", len(hub) == 4 and all(h["ok"] and h["m"] == "news-" + h["kind"].lower() for h in hub), hub)
+            check("8:30 releases start at 07:00, FOMC at 13:00", [h["hm"] for h in hub] == ["07:00", "07:00", "07:00", "13:00"], hub)
+            p3.click("[data-testid=news-all]")
+            p3.wait_for_selector(".news-row")
+            check("news page lists every real news day", p3.locator(".news-row").count() == n_news, (p3.locator(".news-row").count(), n_news))
+            check("news page shows the course's news rules with sources", p3.locator(".news-rules li").count() >= 6 and p3.locator(".news-rules .src-chip").count() >= 6)
+            p3.click(".news-bar [data-kind=FOMC]")
+            p3.wait_for_function(f"document.querySelectorAll('.news-row').length === {n_fomc}")
+            check("the FOMC filter keeps only FOMC days", p3.evaluate("[...document.querySelectorAll('.news-row')].every((r) => r.textContent.includes('FOMC'))"))
+            p3.select_option("#news-sym", "SOLUSDT")
+            n_sol = p3.locator(".news-row").count()
+            check("a later-listed market only offers days it has data for", 0 < n_sol < n_fomc, n_sol)
+            p3.select_option("#news-sym", "BTCUSDT")
+            p3.click(".news-row[data-day='2024-06-12']")
+            p3.wait_for_function("window.dojo._replay && window.dojo._replay.ready", timeout=20000)
+            ns = p3.evaluate("({ m: window.dojo._replay.M.id, rel: window.dojo._replay.REL.map((r) => r.label + ' ' + r.hm), marks: window.dojo._replay.chart.S.marks.map((m) => m.label), jumps: [...document.querySelectorAll('#rp-jump option')].map((o) => o.value) })")
+            check("a CPI + FOMC day opens the FOMC mission with every release", ns["m"] == "news-fomc" and ns["rel"] == ["CPI 08:30", "FOMC 14:00", "FOMC press conference 14:30"], ns)
+            check("the releases are marked on the chart and in the jump menu", len(ns["marks"]) == 3 and "14:00" in ns["jumps"] and "14:30" in ns["jumps"], ns)
+            check("study note on FOMC days", p3.locator(".rp-study").count() == 1)
+            p3.select_option("#rp-speed", "16")
+            p3.click("[data-act=play]")
+            p3.wait_for_function("!window.dojo._replay.st.playing", timeout=60000)
+            t_pause = p3.evaluate("window.dojo._replay.feed.time")
+            check("play pauses itself at the 14:00 statement", t_pause == p3.evaluate("async () => (await import('./js/replay.js')).nyAt('2024-06-12', '14:00')"), t_pause)
+            check("the panel counts down to each release", p3.inner_text("[data-rel='1']") == "now" and p3.inner_text("[data-rel='2']") == "in 30 min", p3.inner_text("[data-testid=news-releases]"))
+            p3.click("[data-act=finish]")
+            p3.wait_for_selector(".rp-result")
+            check("no trades on an FOMC day is called the learner's result", "what ICT recommends" in p3.inner_text(".rp-result"))
+            check("news day recorded and badge earned", p3.evaluate("Object.values(window.dojo.P.get().replays).some((r) => r.mission === 'news-fomc')") and "news1" in p3.evaluate("Object.keys(window.dojo.P.get().badges)"))
+            p3.click(".rp-result [data-act=new]")
+            p3.wait_for_function("window.dojo._replay && window.dojo._replay.ready", timeout=20000)
+            nx = p3.evaluate("""async () => {
+              const { nyYmd } = await import('./js/replay.js');
+              const { kindsOn } = await import('./js/news.js');
+              const r = window.dojo._replay;
+              return { m: r.M.id, fomc: kindsOn(nyYmd(r.feed.time)).includes('FOMC') };
+            }""")
+            check("'new random day' on a news mission picks another real FOMC day", nx["m"] == "news-fomc" and nx["fomc"], nx)
+            p3.evaluate("() => { localStorage.removeItem('chartdojo.replay'); location.hash = '#/news/FOMC'; }")
+            p3.wait_for_selector(".news-row")
+            check("the news page marks the day you played", p3.locator(".news-row[data-day='2024-06-12'][data-played]").count() == 1 and p3.locator(".news-row[data-played]").count() == 1 and "1" in p3.inner_text(".kind-stats"))
+            cpi_t = p3.evaluate("async () => (await import('./js/replay.js')).nyAt('2024-03-12', '07:00')")
+            p3.evaluate(f"() => {{ location.hash = '#/replay/ETHUSDT/{cpi_t}'; }}")
+            p3.wait_for_function("window.dojo._replay && window.dojo._replay.ready", timeout=20000)
+            check("a free replay on a CPI day tags and marks the release", "CPI" in p3.inner_text(".f-title") and p3.evaluate("window.dojo._replay.chart.S.marks.length") == 1)
             ctx3.close()
 
             ctx.close()

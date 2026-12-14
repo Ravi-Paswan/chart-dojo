@@ -17,6 +17,14 @@ Unofficial study tool, not affiliated with ICT. Lesson text is paraphrased. Char
 
 **Market replay** (Practice tab) replays real BTC, ETH, SOL, BNB and XRP candles from Binance's public market-data API (`data-api.binance.vision`, no key). The browser loads them directly; nothing is stored in this repo. `js/replay.js` holds the feed (1-minute bars build every timeframe, no lookahead), the broker and the missions; `js/rchart.js` is the canvas chart.
 
+**News days** (Practice tab, `#/news`) open the replay on the real day of a US release: CPI, PPI and non-farm payrolls at 08:30 New York, the FOMC statement at 14:00 (press conference 14:30). The release is marked on the chart, play pauses when it comes out, and each kind has a checklist built from the course's news rules (Episodes 10, 15, 23, 37 and 40). The dates are in `content/news.json`. To add newer releases, run:
+
+```
+python scripts/build_news.py              # CPI/PPI/NFP dates from ALFRED (St. Louis Fed), FOMC from federalreserve.gov
+```
+
+The CPI, PPI and NFP dates are the vintage dates of each report's not-seasonally-adjusted series (CPIAUCNS, PPIACO, PAYNSA), checked against ALFRED's release-date lists. Revision-only days are left out. A month with two main releases for one report is dropped rather than guessed; the script lists the months it drops. Unscheduled FOMC meetings and notation votes are left out.
+
 ## Content
 
 The course lives in `content/course/e1–e6.json` (the main course, one lesson per episode) and `content/units/u00–u11.json` (the Topics library). These are the source of truth. After editing them:

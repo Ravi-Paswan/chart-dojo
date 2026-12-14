@@ -12,6 +12,7 @@ import { reference, profile, more } from './views/reference.js';
 import { day } from './views/day.js';
 import { journal } from './views/journal.js';
 import { replay } from './views/replay.js';
+import { news } from './views/news.js';
 
 const NAV = [
   ['today', '#/', 'Today', 'today'],
@@ -67,6 +68,7 @@ const ROUTES = {
   survival: () => survival(),
   day: (b, c) => day(b, c),
   replay: (b, c, d) => replay(b, c, d),
+  news: (b) => news(b),
   journal: (b, c) => journal(b, c),
   tools: (b) => tools(b || 'clock'),
   ref: (b) => reference(b || 'sheet'),

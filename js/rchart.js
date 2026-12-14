@@ -28,6 +28,7 @@ export function createReplayChart(host, opts = {}) {
     drawings: opts.drawings || [],
     sel: null,
     lines: [],
+    marks: [], // scheduled news releases: { t, label, color }, drawn as vertical lines, also ahead of the clock
     sessions: true,
     hover: null,
     draft: null,
@@ -222,6 +223,35 @@ export function createReplayChart(host, opts = {}) {
         }
       }
       ctx.setLineDash([]);
+    }
+
+    // scheduled news releases: the calendar is known in advance, so the line shows before the bar prints
+    if (S.tf < 1440) {
+      ctx.font = '600 10px Inter, system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      let row = 0;
+      for (const m of S.marks) {
+        const x = Math.round(xOf(idxOfT(m.t)) - S.barW / 2) + 0.5;
+        if (x < 0 || x > PW) continue;
+        const c = C(m.color);
+        ctx.strokeStyle = alpha(c, 0.85);
+        ctx.lineWidth = 1.25;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, PH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const w = ctx.measureText(m.label).width + 10;
+        const lx = x + w + 4 > PW ? x - w - 3 : x + 3;
+        const y = PH - 14 - 19 * (row++ % 2); // along the bottom, clear of the price readout
+        ctx.fillStyle = alpha(c, 0.18);
+        roundRect(lx, y - 8, w, 16, 8);
+        ctx.fill();
+        ctx.fillStyle = c;
+        ctx.fillText(m.label, lx + 5, y + 0.5);
+      }
     }
 
     // grid

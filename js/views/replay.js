@@ -10,6 +10,7 @@ import { SYMBOLS, symbolById, TFS, tfMin, Feed, Broker, keyLevels, defaultStop, 
 import { createReplayChart } from '../rchart.js';
 import { equityCurve, practice } from './practice.js';
 import { themeToggle } from '../theme.js';
+import { newsMissionById, releasesOn, randomNewsDay, KINDS } from '../news.js';
 
 const SAVE_KEY = 'chartdojo.replay';
 const MIN = 60000;
@@ -24,9 +25,13 @@ export function savedSession() {
 const clearSaved = () => localStorage.removeItem(SAVE_KEY);
 
 export const sessionHash = (symbol, date, hm, mission = '') => `#/replay/${symbol}/${nyAt(date, hm)}${mission ? `/${mission}` : ''}`;
+/** Guided missions: the playlist missions and the News day missions. */
+export const findMission = (id) => missionById(id) || newsMissionById(id) || null;
+/** A random day for a mission: any weekday, or a day with that mission's kind of news release. */
 export function missionHash(id, symbol = 'BTCUSDT') {
-  const m = missionById(id);
-  return sessionHash(symbol, randomDate(symbolById(symbol)), m.from, id);
+  const m = findMission(id);
+  const sym = symbolById(symbol);
+  return sessionHash(symbol, (m.kind && randomNewsDay(m.kind, sym)) || randomDate(sym), m.from, id);
 }
 export const dateLabel = (t, o = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) => new Date(`${nyYmd(t)}T12:00:00Z`).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
 
@@ -54,9 +59,16 @@ function session(symbol, start, missionId, restore) {
   const sym = symbolById(symbol);
   if (!sym || !Number.isFinite(start)) return location.replace('#/practice');
   setChrome('focus');
-  const M = missionById(missionId) || null;
+  const M = findMission(missionId);
   const origin = restore?.origin || start;
   const ymd = nyYmd(origin);
+  // scheduled US news on this day (CPI, PPI, NFP, FOMC): marked on the chart; a News mission pauses at each one
+  const REL = releasesOn(ymd).map((r) => ({ ...r, t: nyAt(ymd, r.hm) }));
+  const marks = REL.map((r) => ({ t: r.t, label: `${r.label} ${r.hm}`, color: r.impact === 'red' ? 'dn' : 'gold' }));
+  const jumps = [...JUMPS.map(([v, l]) => {
+    const r = REL.find((x) => x.hm === v && !x.follow);
+    return [v, r ? `${l} · ${r.label}` : l];
+  }), ...REL.filter((r) => !JUMPS.some(([v]) => v === r.hm)).map((r) => [r.hm, `${r.label} ${r.hm}`])].sort((a, b) => a[0].localeCompare(b[0]));
   const missionEnd = M ? nyAt(ymd, M.to) : null;
   const id = `r${origin}${sym.id}`;
   const st = {
@@ -84,7 +96,7 @@ function session(symbol, start, missionId, restore) {
     <div class="focus rp" data-testid="replay">
       <header class="f-top rp-top">
         <a class="f-close" href="#/practice" aria-label="Leave the replay">${icon('x')}</a>
-        <div class="f-title"><span>${esc(sym.short)}/USDT · ${dateLabel(origin)}</span>${M ? ` <span class="tag accent">${esc(M.title)}</span>` : ''}</div>
+        <div class="f-title"><span>${esc(sym.short)}/USDT · ${dateLabel(origin)}</span>${M ? ` <span class="tag accent">${esc(M.title)}</span>` : ''}${!M?.kind ? [...new Set(REL.map((r) => r.kind))].map((k) => ` <span class="imp imp-${KINDS[k].impact}">${esc(KINDS[k].name)}</span>`).join('') : ''}</div>
         <span class="f-hud">${themeToggle('sm')}<span id="rp-clock">--:--</span>&nbsp;NY · <b id="rp-r">0.0R</b></span>
       </header>
       <div class="rp-main">
@@ -106,7 +118,7 @@ function session(symbol, start, missionId, restore) {
             <button type="button" class="btn primary rp-play" data-act="play" disabled>${icon('play')}<span>Play</span></button>
             <button type="button" class="btn ghost" data-act="step" disabled title="One candle (→)">${icon('step')}<span>Step</span></button>
             <label class="rp-sel"><span class="sr">Speed</span><select id="rp-speed">${SPEEDS.map((s) => `<option value="${s}" ${s === st.speed ? 'selected' : ''}>${s} bar${s > 1 ? 's' : ''}/s</option>`).join('')}</select></label>
-            <label class="rp-sel"><span class="sr">Jump to</span><select id="rp-jump"><option value="">Jump to…</option>${JUMPS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+            <label class="rp-sel"><span class="sr">Jump to</span><select id="rp-jump"><option value="">Jump to…</option>${jumps.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
             <span class="rp-time muted small" id="rp-time"></span>
           </div>
         </div>
@@ -151,7 +163,7 @@ function session(symbol, start, missionId, restore) {
 
   function render() {
     if (st.gone) return;
-    chart.set({ sessions: st.sessions, dp: sym.dp, title: `${sym.short}USDT · ${st.tf === '1d' ? 'D' : st.tf}`, lines: lines() });
+    chart.set({ sessions: st.sessions, dp: sym.dp, title: `${sym.short}USDT · ${st.tf === '1d' ? 'D' : st.tf}`, lines: lines(), marks });
     chart.setBars(feed.bars(st.tf), tfMin(st.tf));
     const t = feed.time;
     $('#rp-clock').textContent = nyHm(t);
@@ -163,6 +175,7 @@ function session(symbol, start, missionId, restore) {
     rb.textContent = fmtR(r);
     rb.className = r > 0 ? 't-bull' : r < 0 ? 't-bear' : '';
     renderPos();
+    newsStatus();
     if (st.draft && st.draft.type === 'market') ticketInfo();
     $('.rp-play').innerHTML = st.playing ? `${icon('pause')}<span>Pause</span>` : `${icon('play')}<span>Play</span>`;
   }
@@ -175,8 +188,12 @@ function session(symbol, start, missionId, restore) {
         ? `<p class="rp-bias">Your call: <span class="tag ${st.bias === 'bullish' ? 'ok' : st.bias === 'bearish' ? 'bad' : ''}">${st.bias}</span></p>`
         : `<div class="rp-ask"><p><b>Call the bias first.</b> Read the daily and 4h, then commit before the day prints.</p><div class="rp-ask-btns">${['bullish', 'bearish', 'neutral'].map((b) => `<button type="button" class="btn ghost small" data-bias="${b}">${b[0].toUpperCase() + b.slice(1)}</button>`).join('')}</div></div>`
       : '';
+    const relHtml = M.kind && REL.length
+      ? `<ul class="rp-news" data-testid="news-releases">${REL.map((r, k) => `<li><span class="imp imp-${r.impact}">${esc(KINDS[r.kind].name)}</span><span><b>${r.hm}</b> ${esc(r.follow ? 'Press conference' : KINDS[r.kind].long)}</span><span class="muted small" data-rel="${k}"></span></li>`).join('')}</ul>`
+      : '';
     el.innerHTML = `<div class="panel-h"><h2 class="h3">${icon(M.icon)} ${esc(M.title)}</h2><span class="muted small">${M.from}–${M.to} NY</span></div>
-      <p class="muted small">${esc(M.desc)}</p>${biasHtml}
+      ${relHtml}<p class="muted small">${esc(M.desc)}</p>${biasHtml}
+      ${M.study ? `<p class="rp-study small">${icon('eye')} <span><b>Study day.</b> ICT's advice while you're learning: watch it, don't trade it. Mark what you see; any trade here is practice only.</span></p>` : ''}
       <ul class="rp-checks">${M.checklist.map((c, k) => `<li><label><input type="checkbox" data-check="${k}" ${st.checks.includes(k) ? 'checked' : ''}><span>${esc(c)}</span></label></li>`).join('')}</ul>
       ${M.maxTrades ? `<p class="muted small">${icon('shield')} One trade allowed this session.</p>` : ''}`;
     $$('[data-bias]', el).forEach((b) => (b.onclick = () => {
@@ -190,6 +207,17 @@ function session(symbol, start, missionId, restore) {
       st.checks = c.checked ? [...new Set([...st.checks, k])] : st.checks.filter((x) => x !== k);
       persist();
     }));
+  }
+
+  /** 'in 42 min' / 'out' next to each release in the mission panel. */
+  function newsStatus() {
+    if (!M?.kind) return;
+    for (const [k, r] of REL.entries()) {
+      const el = $(`[data-rel="${k}"]`);
+      if (!el) continue;
+      const m = Math.round((r.t - feed.time) / MIN);
+      el.textContent = m > 0 ? `in ${m >= 60 ? `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m` : `${m} min`}` : m === 0 ? 'now' : 'out';
+    }
   }
 
   const locked = () => M?.askBias && !st.bias;
@@ -378,6 +406,7 @@ function session(symbol, start, missionId, restore) {
   async function advance(fn) {
     if (st.busy || st.gone) return 0;
     st.busy = true;
+    const before = feed.time;
     const out = [];
     let n = 0;
     try {
@@ -393,6 +422,12 @@ function session(symbol, start, missionId, restore) {
     if (st.gone) return n;
     if (out.length) closed(out);
     else render();
+    const hit = REL.filter((r) => before < r.t && feed.time >= r.t);
+    if (hit.length && M?.kind) {
+      const r = hit[hit.length - 1];
+      if (st.playing) pause();
+      toast(`${icon('bolt')}<span><b>${r.hm} · ${esc(r.label)}</b> ${r.follow ? 'starts now.' : 'is out.'} ${feed.time === r.t ? 'Paused: watch the reaction bar by bar.' : ''}</span>`);
+    }
     if (missionEnd && !st.endWarned && feed.time >= missionEnd) {
       st.endWarned = true;
       pause();
@@ -501,6 +536,7 @@ function session(symbol, start, missionId, restore) {
       </div>
       ${biasLine}
       ${!s.n && M?.maxTrades ? '<p class="muted small">No A+ setup, no trade. That is a valid, professional result.</p>' : ''}
+      ${!s.n && M?.study ? `<p class="muted small">No trades on ${M.kind === 'FOMC' ? 'an FOMC' : 'an NFP'} day: that is what ICT recommends while you are learning. Your notes are the result.</p>` : ''}
       <p class="muted small">Judge the process: was every trade on your checklist? One session of R says little.</p>
       <div class="result-actions">
         <button type="button" class="btn primary big" data-act="save">${icon('journal')} Save to journal</button>
@@ -614,7 +650,7 @@ function session(symbol, start, missionId, restore) {
     chart.destroy();
   });
 
-  window.dojo._replay = { feed, broker, chart, st, sym, step: stepOnce, finish, render, place, openDraft, lines };
+  window.dojo._replay = { feed, broker, chart, st, sym, M, REL, step: stepOnce, finish, render, place, openDraft, lines };
 
   renderMission();
   renderTicket();
